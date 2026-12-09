@@ -2,8 +2,11 @@ name: agentmem
 channels:
   - conda-forge
   - nodefaults
+variables:
+  PYTHONNOUSERSITE: "1"
 dependencies:
-  - python=3.12
+  - python=3.12.8
   - pip
   - pip:
-      - -e .[keyrooms]
+      - -r experiments/keyrooms/requirements.lock.txt
+      - -r environments/requirements.txt

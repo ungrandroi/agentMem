@@ -37,8 +37,8 @@ class Ledger:
   with self.lock:return {'requests':self.calls,'reported_cost_usd':self.cost,'spend_limit_usd':self.spend_limit,'unpriced_responses':self.unpriced,'in_flight':len(self.pending),'orphaned_requests_on_resume':self.orphaned_requests}
 
 class MeteredClient:
- def __init__(self,ledger,episode,model):
-  self.client=OpenRouterClient(Path(__file__).resolve().parents[2]/'agent/keys.md',model,max_calls=ledger.max_calls,spend_limit_usd=ledger.spend_limit)
+ def __init__(self,ledger,episode,model,**request_options):
+  self.client=OpenRouterClient(Path(__file__).resolve().parents[2]/'agent/keys.md',model,max_calls=ledger.max_calls,spend_limit_usd=ledger.spend_limit,**request_options)
   self.ledger=ledger;self.episode=episode;self.config={**self.client.config,'limit_scope':'whole batch'};self.last_metadata={}
  def complete(self,messages,tools):
   self.last_metadata={};request=self.ledger.begin(self.episode);error=None

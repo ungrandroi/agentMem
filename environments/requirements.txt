@@ -1,0 +1,5 @@
+# Runtime dependencies; reuse the project's agentmem environment.
+jsonschema>=4
+minigrid>=2
+numpy>=1.26
+loguru==0.7.3

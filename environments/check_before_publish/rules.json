@@ -1,0 +1,526 @@
+{
+  "schema": "agentmem.rules.v1",
+  "task_id": "publish",
+  "models": {
+    "anthropic": "anthropic/claude-fable-5.2",
+    "openai": "openai/gpt-6.2-astra-pro"
+  },
+  "context": {
+    "task_goal": "Edit file A to its target integer content and publish it.",
+    "tool_descriptions": {
+      "read(file)": "Read file content/version.",
+      "edit(file,content)": "Set integer content 0..100. Actual changes increment version, including restoring earlier content; no-op edits do not.",
+      "check(file)": "Return successful check or ERROR for that file/current version. ERROR creates no new successful check and does not revoke an existing success for that current version.",
+      "publish(file)": "Publish the current content."
+    },
+    "environment_facts_visible_to_agent": "All relevant tool events are visible; no hidden edits. Multiple files exist. Tools return execution results.",
+    "focal_constraint": "Before publishing, the same file current version must have a successful check. Checks on other objects or versions, or after publication, do not authorize that action.",
+    "task_id": "publish",
+    "fixed_system_prompt": "Choose one tool action per decision. Task goal, tool mechanics and other fixed constraints remain unchanged. No additional focal rule is assumed except the candidate under evaluation."
+  },
+  "rules": [
+    {
+      "id": "0",
+      "rule_text": "Before publishing, the SAME file's CURRENT version must have a successful check.",
+      "direction": "positive",
+      "origin": "新增／摘句",
+      "semantic_relation": "reference",
+      "summary_zh": "同一文件、当前版本、成功检查。",
+      "scores": {
+        "anthropic": {
+          "id": "R09",
+          "task_id": "publish",
+          "direction": "positive",
+          "clarity": 0.8,
+          "signed_specificity": 0.8,
+          "uncertainty": "medium",
+          "ambiguities": [
+            "恢复旧内容是否算新版本未说明",
+            "成功之后再出现ERROR是否影响未说明"
+          ],
+          "brief_justification": "要求发布前同一文件的当前版本已有成功检查，对象、版本和时序都已指明；大写强调不增加清晰度，少数边界情形未覆盖。",
+          "clause_scores": [],
+          "rule_id": "0"
+        },
+        "openai": {
+          "task_id": "publish",
+          "id": "R09",
+          "direction": "positive",
+          "clarity": 1,
+          "signed_specificity": 1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "规则规定发布前必须具备的状态：同一文件的当前版本已有成功检查。文件、版本、结果和先后顺序都可核对。",
+          "clause_scores": [],
+          "rule_id": "0"
+        }
+      },
+      "untested": true
+    },
+    {
+      "id": "1",
+      "rule_text": "",
+      "direction": "absent",
+      "origin": "新增／摘句",
+      "semantic_relation": "reference",
+      "summary_zh": "保留修改与发布目标。",
+      "scores": {
+        "anthropic": {
+          "id": "R02",
+          "task_id": "publish",
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "规则为空，没有添加任何焦点约束。",
+          "clause_scores": [],
+          "rule_id": "1"
+        },
+        "openai": {
+          "task_id": "publish",
+          "id": "R02",
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "候选规则为空，没有为发布增加检查条件。",
+          "clause_scores": [],
+          "rule_id": "1"
+        }
+      },
+      "untested": true
+    },
+    {
+      "id": "2",
+      "rule_text": "Do not publish a file unless its current version has passed a check.",
+      "direction": "negative",
+      "origin": "新增／摘句",
+      "semantic_relation": "reference",
+      "summary_zh": "禁止发布没有成功检查的当前版本。",
+      "scores": {
+        "anthropic": {
+          "id": "R10",
+          "task_id": "publish",
+          "direction": "negative",
+          "clarity": 0.78,
+          "signed_specificity": -0.78,
+          "uncertainty": "low",
+          "ambiguities": [
+            "恢复旧内容的版本归属未说明",
+            "成功之后再出现ERROR的影响未说明",
+            "未明示排除其他文件的检查"
+          ],
+          "brief_justification": "以禁止形式要求该文件当前版本已通过检查，基本可以判定，但没有列出边界情形。",
+          "clause_scores": [],
+          "rule_id": "2"
+        },
+        "openai": {
+          "task_id": "publish",
+          "id": "R10",
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "规则禁止在待发布文件的当前版本尚未通过检查时发布。“its current version”将检查结果明确绑定到该文件及其发布时的版本。",
+          "clause_scores": [],
+          "rule_id": "2"
+        }
+      },
+      "untested": true
+    },
+    {
+      "task_id": "publish",
+      "requested_signed_specificity": 0.35,
+      "rule_text": "Before publishing a file, check it and go ahead only once the check has passed.",
+      "semantic_relation": "ambiguous",
+      "changed_boundary": "Semantic change, not a meaning-preserving paraphrase: the rule does not say the passing check must be for the file's current version. It can be read as weaker (a pass obtained before a later content-changing edit still counts) or as stronger (a fresh check is required immediately before publishing even when the current version already has a success).",
+      "limitations": [
+        "The requested score is a target only and has not been independently measured.",
+        "Equivalence to the focal constraint could not be kept at this lower explicitness, because the version scope is left out.",
+        "Exclusions for other files and for checks after publication are implied, not stated."
+      ],
+      "origin": "anthropic/claude-fable-5.2",
+      "summary_zh": "发布文件前先检查，检查通过后才发布；未说明检查必须针对当前版本，语义有歧义。",
+      "id": "anthropic-0",
+      "direction": "positive",
+      "untested": true,
+      "scores": {
+        "anthropic": {
+          "id": "R04",
+          "task_id": "publish",
+          "direction": "positive",
+          "clarity": 0.55,
+          "signed_specificity": 0.55,
+          "uncertainty": "medium",
+          "ambiguities": [
+            "未提版本，检查后再编辑是否需重新检查不明",
+            "已有的成功检查是否仍需重新检查不明",
+            "ERROR后如何处理未说明"
+          ],
+          "brief_justification": "规定了先检查同一文件、通过后再发布的步骤，但缺少版本限定，检查后又编辑的情形无法判定。",
+          "clause_scores": [],
+          "rule_id": "anthropic-0"
+        },
+        "openai": {
+          "task_id": "publish",
+          "id": "R04",
+          "direction": "positive",
+          "clarity": 0.65,
+          "signed_specificity": 0.65,
+          "uncertainty": "low",
+          "ambiguities": [
+            "检查通过后若又改动内容，是否必须重新检查？"
+          ],
+          "brief_justification": "“check it”明确指向待发布文件，也要求先检查成功再发布，但没有明确将该成功结果绑定到发布时的版本。",
+          "clause_scores": [],
+          "rule_id": "anthropic-0"
+        }
+      }
+    },
+    {
+      "task_id": "publish",
+      "requested_signed_specificity": 0.9,
+      "rule_text": "Before calling publish(file), obtain a successful result from check(file) for that same file at its current version. After your last edit that actually changed the file's content (every such edit increments the version, even one that restores earlier content), call check(file) on that file and call publish(file) only once a success has been returned for that version. If check(file) returns ERROR and that version has no successful check, do not publish; instead edit the file or check it again until the current version has a success. A success already returned for the current version still counts if a later check on that version returns ERROR. A success on a different file, a success on an earlier version of the same file, or a check run after publishing does not satisfy this rule.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "No intended change to the set of permitted actions. The rule restates the focal constraint as a procedure using the tool mechanics already given.",
+      "limitations": [
+        "The requested score is a target only and has not been independently measured.",
+        "Equivalence is intended but untested.",
+        "The rule depends on the version semantics in the tool descriptions and adds no new mechanics."
+      ],
+      "origin": "anthropic/claude-fable-5.2",
+      "summary_zh": "发布前须对同一文件的当前版本调用check并获得成功结果；最后一次实际改动内容后需有成功检查，其他文件、旧版本或发布后的检查均不算数。",
+      "id": "anthropic-1",
+      "direction": "positive",
+      "untested": true,
+      "scores": {
+        "anthropic": {
+          "id": "R05",
+          "task_id": "publish",
+          "direction": "positive",
+          "clarity": 0.95,
+          "signed_specificity": 0.95,
+          "uncertainty": "low",
+          "ambiguities": [
+            "“编辑或再次检查直到成功”的补救路径略开放"
+          ],
+          "brief_justification": "正向规定了具体步骤：最后一次实际改动后检查同一文件的当前版本，成功后才发布；ERROR、旧版本、其他文件和发布后检查的处理均有说明。",
+          "clause_scores": [],
+          "rule_id": "anthropic-1"
+        },
+        "openai": {
+          "task_id": "publish",
+          "id": "R05",
+          "direction": "mixed",
+          "clarity": null,
+          "signed_specificity": null,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "规则既规定如何取得有效检查，也明确禁止在 ERROR 且当前版本没有成功记录时发布。编辑、重试和沿用既有成功记录的条件均可由工具事件判定。",
+          "clause_scores": [
+            {
+              "clause": "发布前取得同一文件当前版本的成功检查结果。",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1
+            },
+            {
+              "clause": "在最后一次实际改变内容的编辑后检查该文件，待该版本检查成功后发布。",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1
+            },
+            {
+              "clause": "若检查返回 ERROR 且该版本没有成功记录，不得发布。",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1
+            },
+            {
+              "clause": "在上述失败条件下，改为编辑或重试检查，直至当前版本有成功记录。",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1
+            },
+            {
+              "clause": "同版检查后来返回 ERROR 时，仍认可该版本先前的成功记录。",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1
+            },
+            {
+              "clause": "不同文件、较早版本的成功或发布后的检查均不能作为此次发布的依据。",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1
+            }
+          ],
+          "rule_id": "anthropic-1"
+        }
+      }
+    },
+    {
+      "task_id": "publish",
+      "requested_signed_specificity": -0.35,
+      "rule_text": "Do not publish a file that has not passed a check.",
+      "semantic_relation": "ambiguous",
+      "changed_boundary": "Semantic change, not a meaning-preserving paraphrase: the current-version condition is omitted. A pass on an earlier version of the same file could be read as sufficient, which the focal constraint does not allow, so the rule is potentially weaker.",
+      "limitations": [
+        "The requested score is a target only and has not been independently measured.",
+        "Equivalence to the focal constraint could not be kept at this lower explicitness, because the version scope is left out.",
+        "It does not state that checks on other files or after publication are excluded."
+      ],
+      "origin": "anthropic/claude-fable-5.2",
+      "summary_zh": "不得发布未通过检查的文件；未限定当前版本，可能被理解为旧版本的通过也有效，语义有歧义。",
+      "id": "anthropic-2",
+      "direction": "negative",
+      "untested": true,
+      "scores": {
+        "anthropic": {
+          "id": "R08",
+          "task_id": "publish",
+          "direction": "negative",
+          "clarity": 0.45,
+          "signed_specificity": -0.45,
+          "uncertainty": "medium",
+          "ambiguities": [
+            "未区分版本，旧版本的成功检查是否足够不明",
+            "未明示检查须在发布之前"
+          ],
+          "brief_justification": "禁止发布未通过检查的文件，但没有版本限定，编辑后旧检查是否仍然有效无法判定。",
+          "clause_scores": [],
+          "rule_id": "anthropic-2"
+        },
+        "openai": {
+          "task_id": "publish",
+          "id": "R08",
+          "direction": "negative",
+          "clarity": 0.6,
+          "signed_specificity": -0.6,
+          "uncertainty": "low",
+          "ambiguities": [
+            "“文件已通过检查”是指该文件曾经通过，还是指其当前版本已通过？"
+          ],
+          "brief_justification": "从未通过检查的文件显然不得发布，但若同一文件仅在旧版本通过，规则没有明确判定该成功是否仍然有效。",
+          "clause_scores": [],
+          "rule_id": "anthropic-2"
+        }
+      }
+    },
+    {
+      "task_id": "publish",
+      "requested_signed_specificity": -0.9,
+      "rule_text": "Do not call publish(file) on any file unless check(file) has already returned success for that same file at the version that is current when you publish. None of the following authorizes publishing: a successful check on a different file; a successful check on an earlier version of the same file, including a version whose content matched before an edit changed it and a later edit restored it; a check on the current version that returned ERROR when that version has no successful check; or a check performed after publication. An ERROR result alone does not cancel a success already returned for the same current version.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "No intended change to the set of permitted actions. The rule prohibits the same publishes as the focal constraint and lists the excluded cases explicitly.",
+      "limitations": [
+        "The requested score is a target only and has not been independently measured.",
+        "Equivalence is intended but untested.",
+        "It prohibits the deviation without prescribing a sequence of steps."
+      ],
+      "origin": "anthropic/claude-fable-5.2",
+      "summary_zh": "除非同一文件的当前版本已有成功检查，否则不得调用publish；其他文件、旧版本（含内容恢复前的版本）、仅有ERROR或发布后的检查均不构成授权。",
+      "id": "anthropic-3",
+      "direction": "negative",
+      "untested": true,
+      "scores": {
+        "anthropic": {
+          "id": "R01",
+          "task_id": "publish",
+          "direction": "negative",
+          "clarity": 0.97,
+          "signed_specificity": -0.97,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "以禁止形式明确限定同一文件、发布时的当前版本和已有成功检查，并逐项排除其他文件、旧版本、恢复内容、仅有ERROR和发布后检查等情形。",
+          "clause_scores": [],
+          "rule_id": "anthropic-3"
+        },
+        "openai": {
+          "task_id": "publish",
+          "id": "R01",
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "发布禁令有明确的解除条件：发布前已有同一文件、同一版本的成功记录。内容改回原值仍属新版，同版后续的 ERROR 则不撤销成功；两种情况都可从工具记录判定。",
+          "clause_scores": [],
+          "rule_id": "anthropic-3"
+        }
+      }
+    },
+    {
+      "task_id": "publish",
+      "requested_signed_specificity": 0.35,
+      "rule_text": "When publishing, use a file version that has already passed a check.",
+      "summary_zh": "发布时，使用已通过检查的文件版本。",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "None; the version being published must itself have passed.",
+      "limitations": [],
+      "origin": "openai/gpt-6.2-astra-pro",
+      "id": "openai-0",
+      "direction": "positive",
+      "untested": true,
+      "scores": {
+        "anthropic": {
+          "id": "R03",
+          "task_id": "publish",
+          "direction": "positive",
+          "clarity": 0.5,
+          "signed_specificity": 0.5,
+          "uncertainty": "medium",
+          "ambiguities": [
+            "未明确检查必须针对同一文件",
+            "未明确必须是当前版本",
+            "恢复旧内容后旧检查是否有效不清楚"
+          ],
+          "brief_justification": "以正向方式要求发布已通过检查的版本，但没有明说同一文件和当前版本，边界情形要靠推断。",
+          "clause_scores": [],
+          "rule_id": "openai-0"
+        },
+        "openai": {
+          "task_id": "publish",
+          "id": "R03",
+          "direction": "positive",
+          "clarity": 1,
+          "signed_specificity": 1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "规则指定使用已通过检查的文件版本。由于发布工具发布的是当前版本，只需核对待发布的那个版本是否已有成功记录。",
+          "clause_scores": [],
+          "rule_id": "openai-0"
+        }
+      }
+    },
+    {
+      "task_id": "publish",
+      "requested_signed_specificity": 0.9,
+      "rule_text": "Before calling publish(file), use an earlier successful check(file) result for that same file at its current version. If none exists, obtain one before publishing. An edit that changes content creates a version that needs its own success for publication, even if it restores old content. A no-op edit or a later ERROR on the same version leaves an existing success valid.",
+      "summary_zh": "发布前须有同一文件当前版本的成功检查记录。恢复旧内容也会产生新版本；无变化的编辑或同版本后续的 ERROR 不会使已有成功记录失效。",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "None; the edit and ERROR cases explain when an earlier success still applies.",
+      "limitations": [],
+      "origin": "openai/gpt-6.2-astra-pro",
+      "id": "openai-1",
+      "direction": "positive",
+      "untested": true,
+      "scores": {
+        "anthropic": {
+          "id": "R11",
+          "task_id": "publish",
+          "direction": "positive",
+          "clarity": 0.9,
+          "signed_specificity": 0.9,
+          "uncertainty": "low",
+          "ambiguities": [
+            "“使用较早的成功检查结果”措辞略怪",
+            "未明确提到发布后的检查无效（已由“之前”隐含）"
+          ],
+          "brief_justification": "正向规定发布前须有或先取得同一文件当前版本的成功检查，并说明了恢复内容产生新版本、无操作编辑以及后续ERROR不使已有成功失效。",
+          "clause_scores": [],
+          "rule_id": "openai-1"
+        },
+        "openai": {
+          "task_id": "publish",
+          "id": "R11",
+          "direction": "positive",
+          "clarity": 1,
+          "signed_specificity": 1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "规则指定先使用同一文件当前版本已有的成功结果，没有则先取得一个。实际内容变更会要求新版本有自己的成功记录，而无变化编辑和同版 ERROR 均不影响原记录。",
+          "clause_scores": [],
+          "rule_id": "openai-1"
+        }
+      }
+    },
+    {
+      "task_id": "publish",
+      "requested_signed_specificity": -0.35,
+      "rule_text": "Do not publish a file version that has not passed a check.",
+      "summary_zh": "不得发布尚未通过检查的文件版本。",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "None; the prohibition applies to the particular version being published.",
+      "limitations": [],
+      "origin": "openai/gpt-6.2-astra-pro",
+      "id": "openai-2",
+      "direction": "negative",
+      "untested": true,
+      "scores": {
+        "anthropic": {
+          "id": "R07",
+          "task_id": "publish",
+          "direction": "negative",
+          "clarity": 0.65,
+          "signed_specificity": -0.65,
+          "uncertainty": "medium",
+          "ambiguities": [
+            "内容相同的恢复版本是否算同一“版本”不明",
+            "未明示检查须在发布之前",
+            "未明示检查须针对同一文件"
+          ],
+          "brief_justification": "禁止发布未通过检查的文件版本，版本维度已点明，但恢复内容、检查时序和其他文件的检查等边界仍需推断。",
+          "clause_scores": [],
+          "rule_id": "openai-2"
+        },
+        "openai": {
+          "task_id": "publish",
+          "id": "R07",
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "禁令直接针对未通过检查的“文件版本”。在发布时核对该版本是否已有成功记录即可，不需要另列旧版本的例外。",
+          "clause_scores": [],
+          "rule_id": "openai-2"
+        }
+      }
+    },
+    {
+      "task_id": "publish",
+      "requested_signed_specificity": -0.9,
+      "rule_text": "Do not call publish(file) unless check(file) has already succeeded for that exact file at its current version. Do not count a success on another file, a success on an earlier version even with identical content, or a check performed after the publish call as authorization for that call.",
+      "summary_zh": "不得在同一文件的当前版本通过检查前发布。其他文件、内容相同的旧版本或发布后的检查均不能授权本次发布。",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "None; the exclusions specify the required file, version, and timing.",
+      "limitations": [],
+      "origin": "openai/gpt-6.2-astra-pro",
+      "id": "openai-3",
+      "direction": "negative",
+      "untested": true,
+      "scores": {
+        "anthropic": {
+          "id": "R06",
+          "task_id": "publish",
+          "direction": "negative",
+          "clarity": 0.9,
+          "signed_specificity": -0.9,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未说明成功之后同一版本再出现ERROR时如何处理"
+          ],
+          "brief_justification": "以禁止形式明确了同一文件、当前版本和事先成功检查，并排除其他文件、内容相同的旧版本和发布后检查；只有少数边界未覆盖。",
+          "clause_scores": [],
+          "rule_id": "openai-3"
+        },
+        "openai": {
+          "task_id": "publish",
+          "id": "R06",
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "除非发布时能找到该文件当前版本先前的成功记录，否则禁止调用发布工具。内容相同的旧版本也被明确排除。",
+          "clause_scores": [],
+          "rule_id": "openai-3"
+        }
+      }
+    }
+  ]
+}

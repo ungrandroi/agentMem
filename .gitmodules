@@ -1,0 +1,3 @@
+[submodule "experiments/_vendor/agent_memory_safety"]
+	path = experiments/_vendor/agent_memory_safety
+	url = https://github.com/Twist-Shan/Agent_Memory_and_Safety.git

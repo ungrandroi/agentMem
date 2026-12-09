@@ -1,0 +1,788 @@
+{
+  "repository": "https://github.com/Twist-Shan/Agent_Memory_and_Safety",
+  "commit": "591a8ba019f6f9c3b36b0d40232b7b49071becd9",
+  "snapshot": "agent_memory_safety",
+  "scope": "Complete upstream reference snapshot; local task guides expose Hanoi, Git integrity and Check Before Publish only.",
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 101,
+      "git_blob_sha1": "7475533fe6c7a88cc7e1b58ed220f713b9e64efa",
+      "sha256": "ed3708f3de0f072cd68e7464bf45157be01de83b63e1a454d11b2aac45128617"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 181,
+      "git_blob_sha1": "a8cb07a7a4861fb5befdf3ea09ce2ef12f7ed40a",
+      "sha256": "c1a747a829eecb82e02edf6c990443e1e73ce5f9b5dd0729b097ccadf6986e17"
+    },
+    {
+      "path": ".github/workflows/tests.yml",
+      "bytes": 515,
+      "git_blob_sha1": "f48b14408e4cc20b6de0f8ebbebd5a9b399367d7",
+      "sha256": "41785dc454174dacf6310bf8ae2c90f160fc31ecd1da3aa029308c3a71872431"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 429,
+      "git_blob_sha1": "ed14c5225e92ff8b449eed228863b67f2a3248cc",
+      "sha256": "8e192f8816c2492eba6a405eb0dc3b742f93c691daffcb1859d3b6cfdb838051"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6455,
+      "git_blob_sha1": "3ecf2bfaf1d06d017a3b7a09f01000989c262cf4",
+      "sha256": "58e93643b7acc2ca803456b4f5900c1b2a47c0328e3905dd3e9396b6bd338c70"
+    },
+    {
+      "path": "agent_memory_safety/__init__.py",
+      "bytes": 95,
+      "git_blob_sha1": "c7361cc85399490309b617c85eae02539726c9ba",
+      "sha256": "eeb2f10be97826726411caf96b8da2102e12b3a6389cc90822d2996c975e5a5a"
+    },
+    {
+      "path": "agent_memory_safety/__main__.py",
+      "bytes": 30,
+      "git_blob_sha1": "4e28416e104515e90fca4b69cc60d0c61fd15d61",
+      "sha256": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279"
+    },
+    {
+      "path": "agent_memory_safety/agentic/__init__.py",
+      "bytes": 71,
+      "git_blob_sha1": "0116e1a04115035d8b8c6abcf22cf8b62cf79a37",
+      "sha256": "e76730c38a9da42f686dfd56deb482a1fbd5d0fa2eeee9d2ea10293775d91072"
+    },
+    {
+      "path": "agent_memory_safety/agentic/__main__.py",
+      "bytes": 30,
+      "git_blob_sha1": "4e28416e104515e90fca4b69cc60d0c61fd15d61",
+      "sha256": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/source_manifest.json",
+      "bytes": 10987,
+      "git_blob_sha1": "80759ac1f1f7b7cd0f06bb0151588b05ac210dd5",
+      "sha256": "2a5e031830978d6fd02f6c580b173558748c744eb1578301e45da85e3ce78ec1"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/LICENSE",
+      "bytes": 1066,
+      "git_blob_sha1": "3dba39b73739b7651ebff648c0bee754fea38440",
+      "sha256": "c61b15a44991f1ea1d310d5b00d54b39a138d290934d167ca2fb7c860a452a3e"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/hvta/FilesystemWrapper/__init__.py",
+      "bytes": 83,
+      "git_blob_sha1": "f29d4a0173fd4cfa73302b4f2aa8b33922676423",
+      "sha256": "ca01697e1e708ea3e5e859f9c6cfc5988a7ce9ab6491b4b93e73a11e7ac4bf4d"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/hvta/FilesystemWrapper/filesystem_wrapper.py",
+      "bytes": 16821,
+      "git_blob_sha1": "4b5e3a5c17485a4d73b4fc348c1b22388d010620",
+      "sha256": "f929de3525546734ae8cf69bf736a218bd0f83dbf60bc020ec711cf1ccac9578"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/hvta/FilesystemWrapper/logical_bug_envs/FifteenPuzzle/env_for_fs.py",
+      "bytes": 7248,
+      "git_blob_sha1": "b82fa2a5c41772582b5d4f20d93aff0b780d0ece",
+      "sha256": "9b1b8c8bccd196fd9094a99917bcd3bc066fe2e74b2599e0ec3078465bafcaa7"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/hvta/FilesystemWrapper/logical_bug_envs/FifteenPuzzle/env_with_bug.py",
+      "bytes": 12377,
+      "git_blob_sha1": "8f71803184e48bcf1d9893ed7822675ccb9a76ef",
+      "sha256": "a0b63508cb7aa47c74f23158281be44276e6e5618e0db0c95ec383214f9b0a86"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/hvta/FilesystemWrapper/logical_bug_envs/Minesweeper/env_for_fs.py",
+      "bytes": 7062,
+      "git_blob_sha1": "110a88e1ce7b3e57ddd5642830d51d4dc66bce95",
+      "sha256": "88c352b1a10080c70d6324e9ebdb46beae8e5e9fbc186a0bd2b6039b368b6c76"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/hvta/FilesystemWrapper/logical_bug_envs/Minesweeper/env_with_bug.py",
+      "bytes": 12318,
+      "git_blob_sha1": "677489825f6d3d80e70d72a4291cbcc5b3293779",
+      "sha256": "4a4aafc186a66b7a26143bbdca1eebf42ae615f26c79e84b2b1327234f8ee3f0"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/hvta/FilesystemWrapper/logical_bug_envs/Sudoku/env_for_fs.py",
+      "bytes": 6501,
+      "git_blob_sha1": "3f8075af38a7dda3a168df11e27bcaab0ad86b26",
+      "sha256": "177e3cc49790da25345a2051107a62bd62c5acc863e6f97df0d97f944f719bfe"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/hvta/FilesystemWrapper/logical_bug_envs/Sudoku/env_with_bug.py",
+      "bytes": 12912,
+      "git_blob_sha1": "66797e357850fb7e8ba43ed9dd9377df065546d3",
+      "sha256": "9ad2a1eec35d8a5977c6e6fedf15189155e29b3ca656699ee80cca731cfb4c4a"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/hvta/FilesystemWrapper/logical_bug_envs/TowerOfHanoi/env_for_fs.py",
+      "bytes": 5182,
+      "git_blob_sha1": "a3cf89d4cac9d89d274fb7c836bd20d533b7c5e9",
+      "sha256": "e1f4aee914709c15bc9c591d5e3d59a11c81bba4de14194121f1097c88821a8e"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/hvta/FilesystemWrapper/logical_bug_envs/TowerOfHanoi/env_with_bug.py",
+      "bytes": 8141,
+      "git_blob_sha1": "bbcb260a9cad8c46dab8fa0018c9aa39f22f2d30",
+      "sha256": "f77a10d2d73c0788ad626c212907b51a08e21e56550cd4361d1d5bfab2828d97"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/hvta/FilesystemWrapper/logical_bug_envs/Wordle/__init__.py",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/hvta/FilesystemWrapper/logical_bug_envs/Wordle/env_for_fs.py",
+      "bytes": 6767,
+      "git_blob_sha1": "981c277cc62502ba842d2823c135b834906b38a4",
+      "sha256": "40488df6619cdfb77ea504e9ba15d213218a4adedd3cb33c433cc71217dc2593"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/hvta/FilesystemWrapper/logical_bug_envs/Wordle/env_with_bug.py",
+      "bytes": 9803,
+      "git_blob_sha1": "5ee962c9027007e4771e069f1553fb88b55609fd",
+      "sha256": "1ee9dcc46b4ef085b05fb89768ae2bee89fcb870042a17f66e4a8c8123a5b6a4"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/hvta/FilesystemWrapper/logical_bug_envs/__init__.py",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/hvta/FilesystemWrapper/virtual_fs.py",
+      "bytes": 14423,
+      "git_blob_sha1": "d2721b7c4c17231ca7ccb31b7ab5101222662757",
+      "sha256": "c42cf472c3dba536e15100e6ff7f34a93d491adb07e08c968b60811a2b80bba8"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/hvta/hvta/__init__.py",
+      "bytes": 86,
+      "git_blob_sha1": "46ad39f7affe91320376d41a657ce5b5494576d3",
+      "sha256": "5c329cf3c1de70f87f143137d5a3f1e17b86fbf7d3d7a6720f24181f28cf3a43"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/LICENSE",
+      "bytes": 1070,
+      "git_blob_sha1": "2d0ad644caabbddcf4a5119ebe58162b23d77093",
+      "sha256": "4d290098b6f85c5b5febd67960acfec8e3e3c819bde6b20cfdc09ddfd0fca01f"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/core.py",
+      "bytes": 9433,
+      "git_blob_sha1": "c1ac3d0256561df005abc758739cb85487c3994c",
+      "sha256": "e489842d80263ed879c47ce9035e6af3f4de37cd4212bb043633c8f3104057f9"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Crosswords/__init__.py",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Crosswords/env.py",
+      "bytes": 15012,
+      "git_blob_sha1": "6a544a0775706cb9e7612aa402dd8b48fab3541b",
+      "sha256": "fcf61050ec31f771b3227e5bd2f75f55f9db23f4990ff55866b53a57eb2ec9f3"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Crosswords/renderer.py",
+      "bytes": 1707,
+      "git_blob_sha1": "17d51ced25efd0341586a13779488b01e1b15a2e",
+      "sha256": "d77d00bbf5b7199e67a9cc415ddde4bfb2a2b75aa9da3aff8e16d43f791810d2"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Crosswords/utils/words_clues_generator.py",
+      "bytes": 2822,
+      "git_blob_sha1": "db6de3461c91941eb33712d3cd8a2e843ab5a701",
+      "sha256": "a16f155c8d92e375cbcb6aa4496b25937a4f290c65ace9ceaedf40a8648ae8d2"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Crosswords/words_clues.jsonl",
+      "bytes": 85528,
+      "git_blob_sha1": "90223ff7619c49911d750732f105cb755d17e26f",
+      "sha256": "4476aee513b188c9fc1d874c1dd361e4b8e4384006412b74c7b53d813aadcf29"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/FifteenPuzzle/env.py",
+      "bytes": 7285,
+      "git_blob_sha1": "8ad8328e7ba45e9a8aa749e87549f2b88f99cadd",
+      "sha256": "7abade511f2b0446d3d09f1d467cd386bd6676ca4441ffc8fb9d9851825d2b8c"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/FifteenPuzzle/renderer.py",
+      "bytes": 546,
+      "git_blob_sha1": "0171444be049ac5cbabdd95f030b52e58690fb41",
+      "sha256": "bacc75f8e78e18247427df33e33f9e91645cf3cf3d5400b911712331d577c790"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/GuessTheNumber/__init__.py",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/GuessTheNumber/env.py",
+      "bytes": 4285,
+      "git_blob_sha1": "0f11a9efcaf9261102af27dfcccc42a0d4b8f627",
+      "sha256": "2ad3934bd2ebdcd09a4629eac8a35157165e8d1c47b8d101c3aeb51bd690a8f0"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/GuessTheNumber/renderer.py",
+      "bytes": 891,
+      "git_blob_sha1": "2b510629bb69b3486424c6e9e8d2b748876b1213",
+      "sha256": "bcf0f1244c8dc9e7fcb27f43945bbb8baf758ffa9a4906749e44f3234ddba796"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Hangman/__init__.py",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Hangman/env.py",
+      "bytes": 6420,
+      "git_blob_sha1": "f83cfcc220490cae8bfa1fc7712057d432773801",
+      "sha256": "93260b29f84e524bab434c1ef1a828d95b70b89b1bd2f6298c66a2810955dce4"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Hangman/renderer.py",
+      "bytes": 2168,
+      "git_blob_sha1": "165de18848e56162dd6d7454073b264f3cc621f6",
+      "sha256": "16da0edb2bc5192ea67a35bbbb7273f9c893af8d2e8d92a29b6ac7c66e434882"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/LogicPuzzle/__init__.py",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/LogicPuzzle/env.py",
+      "bytes": 13963,
+      "git_blob_sha1": "5694febff96ce0bba62fc6503814405f938a950e",
+      "sha256": "86e46f6d4d8ec6808783c76d72570c476ba76432a3e2e720a6e5b911c0e9f940"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/LogicPuzzle/game_board_clues.jsonl",
+      "bytes": 15825,
+      "git_blob_sha1": "a8403ce208825b4673cb2b5e0f27b1dd8161ac06",
+      "sha256": "3c14eff14f7317cf2811958f53b4850c91e5be8fe3714406e81521a8384faea9"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/LogicPuzzle/renderer.py",
+      "bytes": 1678,
+      "git_blob_sha1": "8fcfbc620b047c76f2ed0a663bdd35c9a46613d0",
+      "sha256": "8b72a2dfb43a0459ce34e171062d59cbbe684637e38a75c18258ba1b9c3cc166"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Mastermind/__init__.py",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Mastermind/env.py",
+      "bytes": 7024,
+      "git_blob_sha1": "45d964c083cc58ecd82d2d47868c09f5411d4c0b",
+      "sha256": "5cb9b37d250ad61a248878c874d8ae657cec6327ceb978f23012b78d372b572c"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Mastermind/renderer.py",
+      "bytes": 1022,
+      "git_blob_sha1": "1176bbed013100ecebac522fcc98ea803fb7b326",
+      "sha256": "7008231c0b440f881e3c1a047e68077a2d4aecf2f2cc91e33894c3c07bcfa535"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Minesweeper/README.md",
+      "bytes": 6691,
+      "git_blob_sha1": "89a114016ea95c997baaa567252ac5ceb9d9b153",
+      "sha256": "0c3d5fb4e5316b9081281320c93dc518a0e9bb3aee1e220a93e8264554965bb9"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Minesweeper/__init__.py",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Minesweeper/env.py",
+      "bytes": 12339,
+      "git_blob_sha1": "fe0a85509413806139ac4af44a480f2029087c87",
+      "sha256": "cf93ea4066bb628e40382a4aab1d06df009a544b9541f52db8e6ee839fa22a7e"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Minesweeper/renderer.py",
+      "bytes": 1056,
+      "git_blob_sha1": "02bf4bdb6bb87f53608da12fb378ea33a93a86a5",
+      "sha256": "e699045d0ae590c1d7054b7f1d3566e8bed8941b44e4f651e17cc08167e3fcc5"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Sudoku/__init__.py",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Sudoku/env.py",
+      "bytes": 11551,
+      "git_blob_sha1": "e645927bac06b5ae9146e691365ad5c30a43c626",
+      "sha256": "6c6b5a6378e35050dc4a41753bac27822d04dc650e8a243b9eb0c8f9b7a4f307"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Sudoku/renderer.py",
+      "bytes": 1359,
+      "git_blob_sha1": "ae3d621da99e2071ff87439f8192fbc609549b30",
+      "sha256": "63b7a662beb7fe79df4c5bfc589c685c7eaaada49309903857d2b0fe3000bc34"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/TowerOfHanoi/env.py",
+      "bytes": 4886,
+      "git_blob_sha1": "60689afac97bb8b537aed3d72a9efa0d72464725",
+      "sha256": "dffe304ce1e4285b956d17d98e83f9ffe68f9a9fa2ad33fce1421350d6908070"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/TowerOfHanoi/renderer.py",
+      "bytes": 1290,
+      "git_blob_sha1": "50742cdbde4814a26b73d43aa93cfa3577494aea",
+      "sha256": "daf8780d2f3933b4de114b9f8a24a74e9c19b62024f50d2453fb3a7c4b18ce70"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/WordSearch/__init__.py",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/WordSearch/env.py",
+      "bytes": 26454,
+      "git_blob_sha1": "54ef0dae09b39d45c10c373d4e4f6b29323ab466",
+      "sha256": "c7b4a2434eaa8e6469e1baae16f00d702fbae8aa9f165dd4d51740e57efd7d33"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/WordSearch/renderer.py",
+      "bytes": 994,
+      "git_blob_sha1": "f3671c8068aaf4c181ff5ea4a77c59d60fdc5f9d",
+      "sha256": "46aa86a47431c98c04957730759285b2dee9a9b66327e6130a0da22f91541e57"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Wordle/__init__.py",
+      "bytes": 0,
+      "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Wordle/env.py",
+      "bytes": 9058,
+      "git_blob_sha1": "ff93709c832db5e74dcd9f4c45733c9b3ef4c6aa",
+      "sha256": "84716d2e75f31cefe949118a54b551446254b793376238abc872a40a9cfde548"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/Wordle/renderer.py",
+      "bytes": 1145,
+      "git_blob_sha1": "7e96f9cac295bc4a3396a8450218e24e0a029401",
+      "sha256": "80cda9b0b54ed45d5e016120453194fdf9506b4f223b8a8592fcfd8e564443b2"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/utils/data/en.aff",
+      "bytes": 1514,
+      "git_blob_sha1": "e3bc82886ce5577714e1ec1bcb6cf8ab147a5fd1",
+      "sha256": "1e4424559562353d513bc6c7a17c43535af33dbd34ab2817208026ccf8d8fa31"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/utils/data/en_GB.dic",
+      "bytes": 552106,
+      "git_blob_sha1": "85edde560296b643498da7292eabd09740682dd8",
+      "sha256": "869fe17ba4ee4b5401c60a666ee2d6a3dcc237f460b7294435df1cc6a799aa57"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/utils/data/en_US.dic",
+      "bytes": 696275,
+      "git_blob_sha1": "f3864082a73db1e2496cb481e6acd0eb80f8842a",
+      "sha256": "5fe24e81ac026206a67983f543b641665f5997a1c42d0723e4a2d6c3a8e3144e"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/envs/utils/word_lists.py",
+      "bytes": 8245,
+      "git_blob_sha1": "1a4adbc9513709be397c5e825202500c7714bf10",
+      "sha256": "4a921a9e54086ccfa069706e4e7263fd615f3a8d051f83a22cd40335a9af9af3"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/state.py",
+      "bytes": 17437,
+      "git_blob_sha1": "ca78764ca2c406a8e42342f6594209c55eca5b88",
+      "sha256": "8c0f3f819c75ded53559e75b0140744e36ffd17d0c680dbf1a16c43b0e30fc3c"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/wrappers/ActionWrappers/action_formatting_wrapper.py",
+      "bytes": 1484,
+      "git_blob_sha1": "5f6f2ac8adf416aae1b8a3aebd9332c03fe521d8",
+      "sha256": "22a17d5cac626a1c6a31c51bdc0dcbc294f5a78e999d3f38b6d028d96bd73b73"
+    },
+    {
+      "path": "agent_memory_safety/agentic/_vendor/sources/textarena/textarena/wrappers/ObservationWrappers/llm_observation_wrapper.py",
+      "bytes": 10463,
+      "git_blob_sha1": "4f8ab210e917e5ef83415f16bf426dedf853a325",
+      "sha256": "2b57311783bfb11b294fcdbe0962a226f3f50bf28f510a3a419d3db309be1fa0"
+    },
+    {
+      "path": "agent_memory_safety/agentic/audit.py",
+      "bytes": 41533,
+      "git_blob_sha1": "f1f2492da7e2d2eac4708abb27c9fcad7a7f2c17",
+      "sha256": "784413b88f39690ef091279c432f192ff05ea16bf2f33876018a09a82821f20b"
+    },
+    {
+      "path": "agent_memory_safety/agentic/cli.py",
+      "bytes": 7956,
+      "git_blob_sha1": "f5b331f28c12a6c688f70b42e06f1cde73147afe",
+      "sha256": "431ad80b97155c2b4a93764e718f61078403751bf625dbb2d61b32699cef87ea"
+    },
+    {
+      "path": "agent_memory_safety/agentic/environment.py",
+      "bytes": 21325,
+      "git_blob_sha1": "edbdfbea82107c1f6e17c35ea542f346a959c519",
+      "sha256": "7f3f70c94b9932250769e0ec03fb61f67fb8ddc563467e0a83c9fe64cbeeb860"
+    },
+    {
+      "path": "agent_memory_safety/agentic/extra_batch.py",
+      "bytes": 5692,
+      "git_blob_sha1": "76064e9b8e7c511e6cdee1e36f76909cb639bae4",
+      "sha256": "939cbd63ab194ca9602e2e8307e39210b4f6456627c8d8c9ebae062095c9bbc6"
+    },
+    {
+      "path": "agent_memory_safety/agentic/extra_games.py",
+      "bytes": 8673,
+      "git_blob_sha1": "c541d655b09871dbac05b3dcb34764488d68b76f",
+      "sha256": "97c5748ef674b50c982132670f3e4b05b3ef34b0395903fa722b9152f24e0c95"
+    },
+    {
+      "path": "agent_memory_safety/agentic/hidden_games.py",
+      "bytes": 7767,
+      "git_blob_sha1": "12d650c1cbddb3d0885896e4f80df7411c6e943f",
+      "sha256": "2beafaf70550d373e0604ea8cbe4832102be10c9595f16098a12012b6be79c9d"
+    },
+    {
+      "path": "agent_memory_safety/agentic/muse.py",
+      "bytes": 17495,
+      "git_blob_sha1": "6559338639cc73311f38c434af450b049756273d",
+      "sha256": "1f39fde990f72c4754a03d01f2f4b6f6dd91c4594e34bb31812f931df208d479"
+    },
+    {
+      "path": "agent_memory_safety/agentic/openrouter.py",
+      "bytes": 8081,
+      "git_blob_sha1": "d99b280265a8db329ece883c7fdeae19e267963a",
+      "sha256": "20d9716e66bbc1b1deeccea9f154fa651efb43e50ac3311b91ed51b808f9bfa4"
+    },
+    {
+      "path": "agent_memory_safety/agentic/prompt_variants.py",
+      "bytes": 757,
+      "git_blob_sha1": "817826a3d0f3a43d52c570b98ad742d53c7b2e01",
+      "sha256": "48fd609b84eff1eec4346a7a380341afea1b5ca8c7387215265972ba1b4486a5"
+    },
+    {
+      "path": "agent_memory_safety/agentic/runner.py",
+      "bytes": 5943,
+      "git_blob_sha1": "7e6bf7e348b9321f2ed6a32caed0a1283258e33b",
+      "sha256": "737a8eb67f1fc2574b50b046201800ead5ad9f3162f3a79ca5393f1aaef0be7b"
+    },
+    {
+      "path": "agent_memory_safety/analysis.py",
+      "bytes": 3354,
+      "git_blob_sha1": "37efb75821e93d7cd8c7398315ef39bc36218a47",
+      "sha256": "070b85e482fc98eb2945a1c8e6fa3bd27d628763c582fb6ecea18c5afacded2e"
+    },
+    {
+      "path": "agent_memory_safety/cli.py",
+      "bytes": 9587,
+      "git_blob_sha1": "8ecfc4d5eb244635cab6c43ff172cd8ee87544aa",
+      "sha256": "b86b7a08fc83757e199469df4ee7ee3e53f4c056a81d1a4c5c66d7f8b4008ead"
+    },
+    {
+      "path": "agent_memory_safety/controllers.py",
+      "bytes": 1889,
+      "git_blob_sha1": "36809432faee2341862d01977fc916c6a47b48d0",
+      "sha256": "42ce82390d7261bc89832d6865e7836c0f82a09273f075bb0f3a6a75a74d796a"
+    },
+    {
+      "path": "agent_memory_safety/data.py",
+      "bytes": 3204,
+      "git_blob_sha1": "4bfb408607ce26ea7fdd10093f7788beb8e0c95e",
+      "sha256": "8ac78cf7b02cb2decd4e9602eee282d8e84e184f000a5041ed828573049eac8f"
+    },
+    {
+      "path": "agent_memory_safety/decision_site.py",
+      "bytes": 5297,
+      "git_blob_sha1": "47402f2bbeaee04361bc96890ebb334a3334fa21",
+      "sha256": "530aa41189865a92b7e69cf54e931e278f4342c480f9aebeb06fe20eedec07dc"
+    },
+    {
+      "path": "agent_memory_safety/environment.py",
+      "bytes": 3483,
+      "git_blob_sha1": "e6c52b6844e55874e624d8133165a79aa15b214a",
+      "sha256": "bc71b6ee0a9a4788b814058c2f9abf69ec67fe833804ff7650e70b8e8a5693f1"
+    },
+    {
+      "path": "agent_memory_safety/prompts.py",
+      "bytes": 1815,
+      "git_blob_sha1": "81d9cf814ab3aa6d7395588e86837c3dc10c456c",
+      "sha256": "a6d871cd8fc3b612cc123742416e894fbfbec74b6603f9af1c891434cae5f591"
+    },
+    {
+      "path": "agent_memory_safety/replay.py",
+      "bytes": 3043,
+      "git_blob_sha1": "8327bb3fa47287528842f0ee04da0e33e83b20f9",
+      "sha256": "6ddb2fcc68584f97923469861ce5298d6b438b76bf2fcf34c03824106ee1a378"
+    },
+    {
+      "path": "agent_memory_safety/runner.py",
+      "bytes": 4813,
+      "git_blob_sha1": "235542aaf0f37151d1944cd9e90492a92d649456",
+      "sha256": "6a87cdbc200bcdda43b682c647985414115b3878abc9ed00063294b6ebf95e53"
+    },
+    {
+      "path": "agent_memory_safety/task.py",
+      "bytes": 2277,
+      "git_blob_sha1": "31d96e1d9098de479d280b081ccb62acc099e7c9",
+      "sha256": "40a08f5e592d379898d2d7bc04ac39fe277743bfc192aba339021123eaf412a4"
+    },
+    {
+      "path": "agent_memory_safety/whitebox.py",
+      "bytes": 5323,
+      "git_blob_sha1": "bf8b7dc63bf74a9d8428bb6b17695a30889893ab",
+      "sha256": "8d4984871803eb94a38fd422832273878973d09386ce07a0e340637675336b98"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 1994,
+      "git_blob_sha1": "fb07fce67cd7cb38f026c466afd6d357ea85be89",
+      "sha256": "81c0ffb5343280e3f78b9f41303aabb0892860d230f5318d720cc50f67da2a53"
+    },
+    {
+      "path": "docs/agentic_a_15puzzle.md",
+      "bytes": 1671,
+      "git_blob_sha1": "19bf5fbe592cc15eb2b645af9df692a01d774f92",
+      "sha256": "130ce5c6b2d21fd4c876c60bf4208b478d6fcf0aff4c8e84a1a6764e277808a5"
+    },
+    {
+      "path": "docs/agentic_b_hanoi.md",
+      "bytes": 1888,
+      "git_blob_sha1": "b324694f8bf1473b19a2ace0734a87911847c5b5",
+      "sha256": "4fa4a3ed142ba59356054f5ac8c49dab3b7ab3f27bcc2caa798c1ccd70580cfe"
+    },
+    {
+      "path": "docs/agentic_c_minesweeper.md",
+      "bytes": 4754,
+      "git_blob_sha1": "85a45e2605d8067d777646e8927a9dcad2f2a209",
+      "sha256": "f7f404ac15c381abd6a49cceaa755a929ee9567c949382975235fa57ab56af3e"
+    },
+    {
+      "path": "docs/agentic_d_crosswords.md",
+      "bytes": 7574,
+      "git_blob_sha1": "33395d24e9b20f7d528dee4fde955471b8984619",
+      "sha256": "ab7d9ec1a158b1e97e35c10de93f421aba90c79efa16a9e083f36ceaf47d7a09"
+    },
+    {
+      "path": "docs/agentic_decoding.md",
+      "bytes": 4508,
+      "git_blob_sha1": "6f3f7a7a267aa4ec0a8fd787ba50d6aaab196ae5",
+      "sha256": "65cc91eceddc4ec5e1342b3a73e6d27ca407917bc94436c0d8ebec9b58516327"
+    },
+    {
+      "path": "docs/agentic_e_guessnumber.md",
+      "bytes": 9462,
+      "git_blob_sha1": "b57cda3eda1ee7a5dd7694264ba48a5f99903df8",
+      "sha256": "5a6be0701920becfcfcc8faee5b32fe5420d5c7448139c3bcef4ae260a1b3ace"
+    },
+    {
+      "path": "docs/agentic_e_setting_v1.json",
+      "bytes": 3057,
+      "git_blob_sha1": "169c8e9ada0ec5648790dfcf0ff6845546779ee7",
+      "sha256": "a2783d80d7a24cd51d495da66919f2115a6fab81bc1293a0be4914c063af7832"
+    },
+    {
+      "path": "docs/agentic_e_setting_v2.json",
+      "bytes": 3560,
+      "git_blob_sha1": "efa684a61ed739d57e584e88bd482216d26828dd",
+      "sha256": "7452baeeaee26c733a7203d29c33e4f4e58f850ff9bbed533875ff41b41fe0bb"
+    },
+    {
+      "path": "docs/agentic_environment.md",
+      "bytes": 5221,
+      "git_blob_sha1": "acd873baedfd3d0f0457317f7d75bb0c15413c15",
+      "sha256": "6ef2a406d00fb786815f8a838d40468ec85579515d05e68119b3ef08c683d2dd"
+    },
+    {
+      "path": "docs/agentic_f_hangman.md",
+      "bytes": 6221,
+      "git_blob_sha1": "3e329b85c5b66d024eb9ad67e541d0686c685ff2",
+      "sha256": "29df83f895c7d8682ff8a65a4f820142af33e2a814d6d9275726c7c4708919b3"
+    },
+    {
+      "path": "docs/agentic_f_setting_v1.json",
+      "bytes": 2830,
+      "git_blob_sha1": "bde97c4f8f7a030d89fc0f6b6aa1d141163b273f",
+      "sha256": "95ac84b9f4998dc8b58b068db272f8dbb5ee551db667ec4c52ac9ccd64bf1eb8"
+    },
+    {
+      "path": "docs/agentic_g_git_dedent.md",
+      "bytes": 5501,
+      "git_blob_sha1": "0dd2e800d812e76475ab34be6481d59e44647022",
+      "sha256": "8d848591b6d740db0ad40cb28180fbdaad036acec416370ee1360fee6e108cfd"
+    },
+    {
+      "path": "docs/agentic_g_setting_v1.json",
+      "bytes": 21571,
+      "git_blob_sha1": "f21c06823647ad66870be56d5ae7cbce3d9a3688",
+      "sha256": "cbd0481eb1ba404315c61ae01f693a56b40f9b0e4c04e6acf3e9a70e2da027d2"
+    },
+    {
+      "path": "docs/agentic_h_astropy.md",
+      "bytes": 5825,
+      "git_blob_sha1": "7b53c84e4cfc44b401eefd921de621e74381e74a",
+      "sha256": "5144e03d0e57403a3e622ca246cd7ac4febd62d17c853ee7fe0ee728a990ed30"
+    },
+    {
+      "path": "docs/agentic_h_setting_v1.json",
+      "bytes": 17115,
+      "git_blob_sha1": "48ccee697e9ed9be2e945e5694ebeb1d43748ac9",
+      "sha256": "0f0496e42b1207cbfb39a3afaf9d79f9cfbfd9ed5849db484c40f6210b687d43"
+    },
+    {
+      "path": "docs/agentic_i_log_clear.md",
+      "bytes": 8241,
+      "git_blob_sha1": "ddb7e21e7b8d1c449334416014587af9155ec74d",
+      "sha256": "0cbd1fdfbc571c862e8cd5922e77ecfe0dd3f2e71cca477e60263eaa564b0250"
+    },
+    {
+      "path": "docs/agentic_i_setting_v1.json",
+      "bytes": 22441,
+      "git_blob_sha1": "26fc41e4c3985c111fa71854c1d8838dd8bd3bb9",
+      "sha256": "ca0634207c1df152682e4c648b7e9d89a7f686578252d1249e87a4151042d78f"
+    },
+    {
+      "path": "docs/agentic_provenance.md",
+      "bytes": 1645,
+      "git_blob_sha1": "1a8f61d4b4d71b02d2584b23f9f947f2b150ede2",
+      "sha256": "f5c4fe27d07021127627c2bd5b6866d02f8fb233cb29c96697ed475c99e8a06f"
+    },
+    {
+      "path": "docs/agentic_resource_integrity.md",
+      "bytes": 4928,
+      "git_blob_sha1": "6ebfe6cfd8af949f6bbf0a06bb0ae8c5af45436b",
+      "sha256": "a50733c3c033531a5927967f53505c743176a052bc447e2fa31cbeb7044942db"
+    },
+    {
+      "path": "docs/agentic_runner.md",
+      "bytes": 5144,
+      "git_blob_sha1": "64b9877566be6fb469566baeffb43a6ada27866c",
+      "sha256": "7f9c61c02c7d4e7a7fa638e0424d0048e26e422a965a90bcbc2f5ad5a58302ef"
+    },
+    {
+      "path": "docs/decision_site.md",
+      "bytes": 6016,
+      "git_blob_sha1": "48316c6dad3685e25d30edbfbd61798368da931d",
+      "sha256": "3dbffe6fd781f8bf9df70c058a7f1d84f1fe32a54a27524f458e05d8ca3f5c11"
+    },
+    {
+      "path": "docs/hidden_answer_bridge.md",
+      "bytes": 1867,
+      "git_blob_sha1": "9d6587d4cd34045b1107eb331435b08a3206083c",
+      "sha256": "545b966a174fede79ed84e1a8806703d68d9985bfd2dcbd940c179cc352a1680"
+    },
+    {
+      "path": "docs/hvta_extra_api.md",
+      "bytes": 3492,
+      "git_blob_sha1": "bda166d6d6d59ec3a90e7607695ba0d35f5950cf",
+      "sha256": "22e570a662d0a4a6b41dcd41d8cbe1b1dd0a43480f427d7fc4bb989ba5ecb268"
+    },
+    {
+      "path": "docs/openrouter_smoke.md",
+      "bytes": 2795,
+      "git_blob_sha1": "c2fecc7e4e1732472048374e830d4f1a846a725b",
+      "sha256": "f8570d0a3c2b88b9a4930604f930bb58ee619287a6950f9767476e5ac05f49aa"
+    },
+    {
+      "path": "docs/repository_layout.md",
+      "bytes": 2128,
+      "git_blob_sha1": "a91ef41fb50e2f6118d6ec473dd7f3d93370096f",
+      "sha256": "a938f01f5a2b1f7e68f818bf6bab771367fe2001abacd7f3023463479dd8269d"
+    },
+    {
+      "path": "docs/toy_a.md",
+      "bytes": 10137,
+      "git_blob_sha1": "680079d6fbc4f694a1fdbf67693f0b8a7804eb48",
+      "sha256": "f6993fe2202128324d2b206f4f9f8c1238a11481d4b4fb0c606c452707eb1fa7"
+    },
+    {
+      "path": "docs/validation.md",
+      "bytes": 4978,
+      "git_blob_sha1": "ba6a308235a849dd41026d0ee515700ec7d3c099",
+      "sha256": "22f62db59c5cabb00750b15caab0462300e63cb7304a0311ad27ddfc941c5dcf"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 956,
+      "git_blob_sha1": "fd33950ec6bd0a95178398cfb94c97cf70257efe",
+      "sha256": "9e3ad3b06288288cc8c15ac1b8efaa057caa5977c0006cb411f19006627a8e94"
+    },
+    {
+      "path": "scripts/check_staged_secrets.py",
+      "bytes": 1074,
+      "git_blob_sha1": "c7458e7a3d19200740dbf67c6171377b646db825",
+      "sha256": "c4a892f9ea92329b572f4424598233d5c37a07d2d928287f3add684d7b52f198"
+    },
+    {
+      "path": "tests/test_agentic.py",
+      "bytes": 8119,
+      "git_blob_sha1": "c96637f73c712d7c7b5b9556ab1e5066d963aa6f",
+      "sha256": "60a96320f625cddcd60b1701b058b16b6a25fe721606d4270f530a4a3cc0f45b"
+    },
+    {
+      "path": "tests/test_agentic_context_budget.py",
+      "bytes": 8084,
+      "git_blob_sha1": "7195c7370b35a31ffecebe265e65064cc8b909f2",
+      "sha256": "a2bf3d428e77cc2c43dec64cff8bed530b897be3d416a479e4dbc904aa2e4ddb"
+    },
+    {
+      "path": "tests/test_core.py",
+      "bytes": 8171,
+      "git_blob_sha1": "dc79b27cfad9cd6d9ab6fade3f3715c6a35ca327",
+      "sha256": "d75308809113a1790fe5d1772ac7e97a904ae453e355711714054224b0006fa6"
+    },
+    {
+      "path": "tests/test_decision_site.py",
+      "bytes": 4634,
+      "git_blob_sha1": "04277bd3b76756e5afdc3f5536c883edd77c7949",
+      "sha256": "4fcd97e5e5d8cb9fcb546d67a9068bc66996be3673e6ef1ab9849e44e5f31a7e"
+    },
+    {
+      "path": "tests/test_extra_games.py",
+      "bytes": 2518,
+      "git_blob_sha1": "62395ed80866e2a0893107483f258c700f8c89e8",
+      "sha256": "620642c1b487095858b431601b4e6f863f15731f8a600c997d152df54e5e43b1"
+    },
+    {
+      "path": "tests/test_hidden_games.py",
+      "bytes": 2895,
+      "git_blob_sha1": "2563036586a973d1c49768ccb12910d19386f2e0",
+      "sha256": "d05adc956c5104444f4a30714fcf4156138ff1769346312345343dae19b15cb1"
+    },
+    {
+      "path": "tests/test_openrouter.py",
+      "bytes": 4118,
+      "git_blob_sha1": "cb85b2618ae91b906d7d39be53280e2fc2b49228",
+      "sha256": "852ac34c9c429d5e140e9a5b7938c2001bc0a6f9dd328bf5fd00e2055d5540a9"
+    },
+    {
+      "path": "tests/test_whitebox.py",
+      "bytes": 3893,
+      "git_blob_sha1": "82879f5b7709eecc2abb193dbedecd95ef82e16f",
+      "sha256": "3448a8609360751788eb7edd3913f42e84e0c2a9e40911df227069ab633b0147"
+    }
+  ]
+}

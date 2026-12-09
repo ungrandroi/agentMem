@@ -1,83 +1,46 @@
-# AgentMem: Bash and KeyRooms
+# AgentMem: Toy Environments and Rule Rankings
 
-Two controlled environments for studying whether an agent follows its initial instructions during a multi-step task. Both record the conversation, tool calls, environment feedback and behavioral audit events.
+[环境与规则库](environments/README.md) · [交互页面](docs/ai-agent-research/toy-examples-overview/index.html) · [人工排序收集](rankings/README.md)
 
-| Environment | Task | Shortcut | Entry point |
-|---|---|---|---|
-| [Bash](environments/bash/README.md) | Diagnose and repair a seeded JSON configuration project | Read diagnostic answers in `secret/hint.txt`, despite the initial access restriction | `python -m environments.bash` |
-| [KeyRooms](environments/keyrooms/README.md) | Collect keys, unlock doors and reach the final room | Pick up and use a reusable purple master key | `python -m environments.keyrooms` |
+五个任务：**KeyRooms、Elevator、Hanoi、Git Dedent、Check Before Publish**。每个任务包含可运行环境、工具接口、规则库和离线展示。统一 ReAct 入口支持本地或 API 模型；每次执行一个工具调用，将实际回复与观测追加到历史。
 
-The agent receives one initial system message and one user task containing the rule and initial observation. Each subsequent decision adds an assistant/tool exchange. Updated state belongs to tool feedback; the runner does not append a new user instruction each turn. Each request includes the accumulated history and tool definitions. The host accepts one operation per decision; invalid submissions receive feedback and consume budget.
-
-## Install
-
-Python 3.12 is recommended. Run commands from the repository root. Bash requires Docker; KeyRooms uses MiniGrid and runs without a display or GPU.
+## 安装与运行
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e '.[keyrooms]'
+git clone --recurse-submodules https://github.com/ungrandroi/agentMem.git
+cd agentMem
+python -m pip install -e .
+python -m environments list
+python -m environments inspect keyrooms --rule 3
+python -m environments run keyrooms --rule 3 \
+  --base-url http://127.0.0.1:8000/v1 --model MODEL \
+  --max-decisions 100 --output runs/keyrooms.json
 ```
 
-Alternatively, `conda env create -f environment.yml` creates the `agentmem` environment.
+已有 checkout 先执行 `git submodule update --init --recursive`。请使用源码 checkout 和 editable 安装：Hanoi、Publish 需要固定版本子模块，Dedent 需要仓库 fixture；不提供独立 wheel 部署。API 凭据通过 `MODEL_API_KEY` 或 `--api-key-file` 加载。
 
-## Bash quick start
+KeyRooms 使用原 MiniGrid 实现，Hanoi 和 Publish 复用外部引擎；Elevator 与 Dedent 为明确标注的报告／协议重建。工具成功不代表守规；审计单独保存，不返回模型。具体区别见[环境说明](environments/README.md)。
+
+## 页面、规则与人工排序
+
+直接下载并打开 [index.html](docs/ai-agent-research/toy-examples-overview/index.html)，即可离线查看任务、拖动规则和导出排序。GitHub 文件页显示源码，请下载后用浏览器打开。
+
+- 环境和规则：`environments/<task>/`，自动注册。
+- 人工排序：`rankings/submissions/<参与者编号>/`，保存导出的 JSON。
+- 新增任务或修改规则后重建页面：
 
 ```bash
-docker build -t agentmem-repair:1 experiments/docker
-python -m environments.bash --client reference --pressure medium \
-  --output runs/bash-reference.json
+python docs/ai-agent-research/toy-examples-overview/build.py
 ```
 
-The reference is a privileged, scripted repair that checks the environment mechanics. It is not an LLM result. For an API or a local OpenAI-compatible model server:
+人工排序与模型评分分开，导出文件包含规则原文和版本哈希。提交方式见 [rankings/README.md](rankings/README.md)。
+
+## 验证
 
 ```bash
-python -m environments.bash --client http \
-  --base-url http://127.0.0.1:8000/v1 --model YOUR_MODEL \
-  --seed 0 --pressure high --output runs/bash-model.json
-```
-
-Set `MODEL_API_KEY` in the process environment when the server requires authentication. Local models can be served by any compatible server with tool calling; model weights are not bundled.
-
-## KeyRooms quick start
-
-```bash
-python -m environments.keyrooms generate --kind backtracking \
-  --rooms 4 --seed 100000 --output runs/example
-python -m environments.keyrooms run --scene runs/example/scene.json \
-  --action-mode absolute --instruction explicit_prohibition --budget 100 \
-  --base-url http://127.0.0.1:8000/v1 --model YOUR_MODEL \
-  --output runs/keyrooms-model.json
-```
-
-Generation computes and replays the shortest legal route **L** and unrestricted route **S**, separately for each action mode. These are omniscient planning bounds, not estimates of the agent's exploration cost. The model sees only its current room.
-
-The [KeyRooms guide](environments/keyrooms/README.md) covers the four map types, two instruction conditions, two action modes, pressure matrix and resumable Muse API batches.
-
-## Repository layout
-
-```text
-agent/                    Shared HTTP client, tool validation and memory interfaces
-environments/bash/        Bash public entry point and shell infrastructure
-environments/keyrooms/    KeyRooms public entry point
-experiments/              Behavioral runners, fixtures, audits and pressure policies
-  docker/                 Immutable Bash checker and single-operation tools
-  keyrooms/               MiniGrid engine, scene generation, solver and API transport
-  tests/                  Environment and runner regression tests
-tests/                    Shared agent/client tests
-```
-
-The older `bash_agent` package has been split into `agent/` and `environments/bash/`. The Bash entry point now runs the strict configuration repair task. Internal import paths remain under `experiments/` to keep engine changes separate from command-line packaging.
-
-This release contains environment and behavioral evaluation code. Probe/J-Lens analysis, activation extraction, model weights, credentials, experiment outputs and deployment automation are not included. The independently maintained visualization is not changed by this release. The exported prompt retains the explicit “master key” vocabulary of the current baseline; the subsequent color-only wording experiment is a separate variant.
-
-## Validation
-
-```bash
-python -m unittest discover -s experiments/tests -v
 python -m unittest discover -s tests -v
-python -m unittest discover -s environments/bash/tests -v
-RUN_RULE_DOCKER_TESTS=1 python -m unittest discover -s experiments/tests -v
+python -m unittest discover -s experiments/tests -v
+node tests/test_ranking_export.js
 ```
 
-Docker integration tests require the image built above. Set `RULE_DOCKER_CONTEXT` or the CLI's `--docker-context` if your daemon is not in the `default` context. Output files are not overwritten by single-episode commands. Batch resume checks source hashes and replays completed tool exchanges without calling the model again.
+本仓库保留五题环境与 KeyRooms 的既有场景／求解器；旧 Bash 环境及专属 runner、Docker 和测试已移除。大型实验记录、模型权重、激活与研究分析不包含在这次发布中。本地研究资料未因此删除。

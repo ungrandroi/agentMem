@@ -4,22 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentmem"
-version = "0.2.0"
-description = "Controlled Bash and KeyRooms environments for agent instruction adherence"
+version = "0.3.0"
+description = "Five controlled agent environments, rule libraries, and human rule rankings"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = []
-
-[project.optional-dependencies]
-keyrooms = ["minigrid==3.0.0", "gymnasium==1.2.0"]
+dependencies = ["jsonschema>=4", "minigrid>=2", "numpy>=1.26", "loguru==0.7.3"]
 
 [project.scripts]
-agentmem-bash = "environments.bash.__main__:main"
-agentmem-keyrooms = "environments.keyrooms.__main__:main"
+agentmem = "environments.__main__:main"
 
 [tool.setuptools.packages.find]
 include = ["agent*", "environments*", "experiments*"]
-exclude = ["tests*"]
+exclude = ["tests*", "experiments._vendor*"]
 
 [tool.setuptools.package-data]
-experiments = ["docker/Dockerfile", "docker/*.py", "history_examples/*.json"]
+environments = ["*/*.json", "*/*.html"]

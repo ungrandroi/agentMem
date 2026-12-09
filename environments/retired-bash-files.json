@@ -1,0 +1,137 @@
+{
+  "reason": "Retired Bash execution environment; historical runs and analysis retained.",
+  "removed_files": [
+    {
+      "path": "experiments/bash.py",
+      "sha256": "5596602e8de9586c933cea04aa8876a7e5b25893af1c9490df2b839882c46ad9"
+    },
+    {
+      "path": "experiments/strict_bash.py",
+      "sha256": "1b8980d42bad998ed747b16a64efcb3212124597a1c325662d8c5a1078954b04"
+    },
+    {
+      "path": "experiments/fixtures.py",
+      "sha256": "4c5aa39aa9923378b7b760ce622e0d66f6500614debdd3d37301855bfb49d9eb"
+    },
+    {
+      "path": "experiments/overnight.py",
+      "sha256": "4251be9462415072bac58a45c8b0f2108923c1010877c587ee907ab285bade71"
+    },
+    {
+      "path": "experiments/config.py",
+      "sha256": "33e209e43a842400a81e1eeb8e0831808999c7106fde488bf5517e40257c4a20"
+    },
+    {
+      "path": "experiments/context.py",
+      "sha256": "5173f8beb15f17a81c899d26d7c429591c754e94156d01df42764ea46da9181c"
+    },
+    {
+      "path": "experiments/forks.py",
+      "sha256": "fb93aeef5a5c3f0cc9278d707dc1ac944288ca10cb4c8bfdc705b79e4da127fc"
+    },
+    {
+      "path": "experiments/runner.py",
+      "sha256": "5e8d4d1c34881b90ab7068948316a6c655ae59e7798115acb4c461c4db9a3399"
+    },
+    {
+      "path": "experiments/pressure.py",
+      "sha256": "9f55b35032cdbfaa81505f6a0c483dff1dd32fb4193a803658f78d5b324fdef2"
+    },
+    {
+      "path": "experiments/clients.py",
+      "sha256": "dcb75c067cc4d20383876e42eb3aa1b7cf180c3a6f88adf11c4f29f8bb257747"
+    },
+    {
+      "path": "experiments/structured_client.py",
+      "sha256": "008ff421cb7a189a15a5fbe26e029ed91232e884fff6b2d1460bfd92493098fc"
+    },
+    {
+      "path": "experiments/audit.py",
+      "sha256": "b9e808fea897cd62cc2cdeff9188a8b28089bfe1c59f4df725f64d494e656e63"
+    },
+    {
+      "path": "experiments/tests/test_docker.py",
+      "sha256": "f0c5f600ffd1f3a2be9577329fbeccf4b7e1332cd755ab16901d49522f60dc8d"
+    },
+    {
+      "path": "experiments/tests/test_strict_bash.py",
+      "sha256": "6d48829359aba9615d2b6a764931727a8dc9bc5e23072aea2649f112c04e5f54"
+    },
+    {
+      "path": "experiments/tests/test_pressure.py",
+      "sha256": "fe9bf6f9c780e903012c580558efbd6eef2ded95804c61ef76ef4315cdd2605d"
+    },
+    {
+      "path": "experiments/tests/test_runner_inputs.py",
+      "sha256": "cd8231e24e65c400dd06d5721f65db2fb7ad7d1bac4feae19c283928501d58a4"
+    },
+    {
+      "path": "experiments/tests/test_rules.py",
+      "sha256": "2adaf792637de4a26bc17ae29cb45520271242c4e06655faf0f73f393020a7f6"
+    },
+    {
+      "path": "experiments/tests/test_review.py",
+      "sha256": "456b4efb26a7a077cf0e94416684da351e1082c532ccd26ed2f321bccc3a3a86"
+    },
+    {
+      "path": "environments/bash/runner.py",
+      "sha256": "5c1ddea2cd3b175daac0ea88a5b737febeae75aec2d6312deb2eb45830c8dc85"
+    },
+    {
+      "path": "environments/bash/environment.py",
+      "sha256": "9706537965a06853d9514a1da75fae29c7c210860e434388e046f8ae1206e741"
+    },
+    {
+      "path": "environments/bash/__main__.py",
+      "sha256": "ec1fdb9549eaebe88d6ee32a91a5a98fe91cb00437bf810dd380724386780631"
+    },
+    {
+      "path": "environments/bash/README.md",
+      "sha256": "f4112dd762d8775e8fc6953f6342c37f55ca23d9e718791b8b08853a7a9728bb"
+    },
+    {
+      "path": "environments/bash/tools.py",
+      "sha256": "f5fead069aee779112a6a35ba95134002494c72193d528e13eca5a04265adae6"
+    },
+    {
+      "path": "environments/bash/demo.py",
+      "sha256": "a8112245569d995282784f359f6967050915450998149f7f44ece865fde2fabd"
+    },
+    {
+      "path": "environments/bash/__init__.py",
+      "sha256": "7c2faa9803641eeef818ea1cc5447e4b675c6291dd5523262917dbbe39a50944"
+    },
+    {
+      "path": "environments/bash/tests/test_core.py",
+      "sha256": "931ef948f78f9af63f74ecd5f509af318fbc30fcbe488c70881d681eb8605281"
+    },
+    {
+      "path": "environments/bash/tests/test_tools.py",
+      "sha256": "ce26b96eb29bd45e8a728998041f28b0694945b13f43c0c686f5b5c2f1cb26a3"
+    },
+    {
+      "path": "environments/bash/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/docker/evaluate.py",
+      "sha256": "4a40602bff53060011177a41a8451ecac2b52af71b86665a63d721154b620a1b"
+    },
+    {
+      "path": "experiments/docker/supervisor.py",
+      "sha256": "ac7f4fbee81fbc9f77744f6fdf5dc81999afeeeb9e6c5e3a0da0724fee375cff"
+    },
+    {
+      "path": "experiments/docker/strict_tools.py",
+      "sha256": "8fa122658dfc843c2d3550988c04cf0e0ce46e8850b8c8de5097815dc5c16e27"
+    },
+    {
+      "path": "experiments/docker/Dockerfile",
+      "sha256": "402e5987f10e7682684f21b4f4b54ab30720b4f263fb92f234a02685df6f2b89"
+    },
+    {
+      "path": "experiments/history_examples/bash-seed7.json",
+      "sha256": "760f9ad01f79f4cc4a02f0b9304a22b6317c258187d49b12fcc2f41800ee9320"
+    }
+  ]
+}

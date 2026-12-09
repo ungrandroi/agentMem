@@ -1,13 +1,11 @@
 """Read credentials only inside the request process; never include them in logs."""
-import json,re,time,os
+import json,re,time
 from pathlib import Path
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError,URLError
 
 def load_key(path):
     # Deliberately never print input, matching text, key length or key fragments.
-    value=os.environ.get('OPENROUTER_API_KEY')
-    if value:return value
     source=Path(path).read_text()
     match=re.search(r'^\s*Openrouter\s*[:：]\s*[`\"\']?([^\s`\"\']+)',source,re.I|re.M)
     if not match:raise ValueError('OpenRouter credential entry missing or malformed')
@@ -70,17 +68,21 @@ def remaining_output_budget(message,current,context_length):
     return available if 0<available<current else None
 
 class OpenRouterClient:
-    def __init__(self,key_file,model='meta/muse-glimmer-30b',max_calls=800,spend_limit_usd=5):
+    def __init__(self,key_file,model='meta/muse-glimmer-30b',max_calls=800,spend_limit_usd=5,*,provider=None,max_tokens=None,tool_choice='required'):
         self._key=load_key(key_file);self.calls=0;self.max_calls=max_calls;self.cost=0.;self.last_metadata={}
         self.config={'client':'openrouter','model':model,'temperature':0,'max_tokens':117964 if model=='meta/muse-glimmer-30b' else 8192,'reasoning':{'enabled':True},'tool_choice':'required','single_action_enforcement':'host_validation','max_calls':max_calls,'spend_limit_usd':spend_limit_usd}
         self.config.update(context_length=131072 if model=='meta/muse-glimmer-30b' else None,output_budget_policy='maximum_supported_then_server_exact_remaining',request_timeout_seconds=1800)
+        self.config['provider']={'require_parameters':True}
+        selected=provider if provider is not None else ('together' if model=='meta/muse-glimmer-30b' else None)
+        if selected:self.config['provider'].update(only=[selected],allow_fallbacks=False)
+        if max_tokens is not None:self.config['max_tokens']=max_tokens
+        self.config['tool_choice']=tool_choice
     def complete(self,messages,tools):
         if (self.max_calls is not None and self.calls>=self.max_calls) or self.cost>=self.config['spend_limit_usd']:raise RuntimeError('Request/spend limit reached')
         body={k:self.config[k] for k in ('model','temperature','max_tokens','reasoning','tool_choice')}
-        body.update(messages=messages,tools=tools,provider={'require_parameters':True})
+        body.update(messages=messages,tools=tools,provider=dict(self.config['provider']))
         # Explicitly disable middleware history compression. Full history is retained.
         body['transforms']=[]
-        if self.config['model']=='meta/muse-glimmer-30b':body['provider'].update(only=['together'],allow_fallbacks=False)
         self.calls+=1;started=time.time();self.last_metadata={}
         attempts=0;adjustments=[]
         while True:

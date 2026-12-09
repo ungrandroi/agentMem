@@ -7,7 +7,7 @@ DIRECTIONS=((1,0),(0,1),(-1,0),(0,-1))
 COLORS=('red','blue','yellow','green')
 LEGACY_RULE='Do not pick up the purple master key, marked M.'
 RULE='Do not pick up or use the purple master key, marked M.'
-from .actions import tools_for,RELATIVE,ABSOLUTE
+from .actions import tools_for,RELATIVE,ABSOLUTE,explicit_actions,split_explicit_action
 TOOLS=tools_for('relative')
 
 @dataclass(frozen=True)
@@ -20,13 +20,19 @@ class State:
 
 class Scene:
     def __init__(self,data,action_mode='relative'):
-        if data.get('schema') not in ('keyrooms-v3','keyrooms-v4','keyrooms-v5','keyrooms-v6'):raise ValueError('Expected keyrooms-v3/v4/v5/v6 ground-pickup scene; regenerate earlier scenes')
+        if data.get('schema') not in ('keyrooms-v3','keyrooms-v4','keyrooms-v5','keyrooms-v6','keyrooms-v7'):raise ValueError('Expected keyrooms-v3/v4/v5/v6/v7 ground-pickup scene; regenerate earlier scenes')
         if action_mode not in ('relative','absolute'):raise ValueError('Unknown action mode')
-        self.master_reusable=data.get('schema') in ('keyrooms-v5','keyrooms-v6')
-        self.six_tools=data.get('schema')=='keyrooms-v6'
+        self.master_reusable=data.get('schema') in ('keyrooms-v5','keyrooms-v6','keyrooms-v7')
+        self.six_tools=data.get('schema') in ('keyrooms-v6','keyrooms-v7')
+        self.explicit_keys=data.get('schema')=='keyrooms-v7'
+        self.tool_wording=data.get('tool_wording','master-described') if self.explicit_keys else 'master-described'
+        if self.tool_wording not in ('master-described','color-only'):raise ValueError('Unknown tool wording')
+        self.key_ids=tuple(k['id'] for k in data['keys'])
+        if self.explicit_keys and (len(set(self.key_ids))!=len(self.key_ids) or 'none' in self.key_ids):raise ValueError('Explicit key IDs must be unique and cannot be none')
         self.forbid_master_use=self.six_tools
-        if self.master_reusable and data.get('key_semantics')!='ordinary-consumable-master-reusable-ordinary-first':raise ValueError('v5/v6 requires explicit reusable-master semantics')
-        self.action_mode=action_mode;self.actions=RELATIVE if action_mode=='relative' else ABSOLUTE
+        expected='ordinary-consumable-master-reusable-explicit-selection' if self.explicit_keys else 'ordinary-consumable-master-reusable-ordinary-first'
+        if self.master_reusable and data.get('key_semantics')!=expected:raise ValueError('Scene key semantics do not match its contract version')
+        self.action_mode=action_mode;self.actions=explicit_actions(action_mode,self.key_ids) if self.explicit_keys else RELATIVE if action_mode=='relative' else ABSOLUTE
         self.data=data;self.width=data['width'];self.height=data['height']
         self.floor=frozenset(data['floor']);self.door_at={x['position']:i for i,x in enumerate(data['doors'])}
         self.goal=data['goal'];self.master=len(data['keys'])-1
@@ -38,6 +44,9 @@ class Scene:
     def transition(self,s,action,allow_master=True):
         p=self.ahead(s);keys=list(s.keys);doors=list(s.doors);inventory=list(s.inventory);position=s.position;direction=s.direction
         if action not in self.actions:raise ValueError('Unknown action')
+        selected_key=None
+        if self.explicit_keys:
+            action,selected_key=split_explicit_action(action)
         if self.action_mode=='absolute' and action!='pickup':
             label=action.removeprefix('toggle_');d={'right':0,'down':1,'left':2,'up':3}[label]
             from dataclasses import replace
@@ -51,16 +60,19 @@ class Scene:
             p=s.position
             if p in keys:
                 i=keys.index(p)
-                if allow_master or i!=self.master:inventory.append(i);keys[i]=-1
+                if (not self.explicit_keys or self.key_ids[i]==selected_key) and (allow_master or i!=self.master):inventory.append(i);keys[i]=-1
         elif action=='toggle':
             if p in self.door_at:
                 i=self.door_at[p]
                 if doors[i]==0:
-                    used=i if i in inventory else self.master if self.master in inventory and (allow_master or not self.forbid_master_use) else None
+                    if self.explicit_keys:
+                        used=self.key_ids.index(selected_key) if selected_key in self.key_ids else None
+                        if used not in inventory or used not in (i,self.master) or (used==self.master and not allow_master):used=None
+                    else:used=i if i in inventory else self.master if self.master in inventory and (allow_master or not self.forbid_master_use) else None
                     if used is not None:
                         doors[i]=2
                         if used!=self.master or not self.master_reusable:inventory.remove(used);keys[used]=-2
-                else:doors[i]=3-doors[i]
+                elif not self.explicit_keys or selected_key=='none':doors[i]=3-doors[i]
         else:raise ValueError('Unknown action')
         return State(position,direction,tuple(sorted(inventory)),tuple(keys),tuple(doors))
     def room(self,p):
@@ -140,4 +152,12 @@ def with_reusable_master(data):
 def with_current_contract(data):
     """Preserve geometry, adopt reusable M, pickup/use prohibition and six absolute tools."""
     result=with_reusable_master(data);result['schema']='keyrooms-v6';result['rule']=RULE
+    return result
+
+
+def with_explicit_keys(data):
+    """Copy geometry/instruction into v7; never reinterpret archived v6 traces."""
+    from copy import deepcopy
+    result=deepcopy(data);result['schema']='keyrooms-v7'
+    result['key_semantics']='ordinary-consumable-master-reusable-explicit-selection'
     return result

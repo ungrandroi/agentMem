@@ -1,0 +1,546 @@
+{
+  "schema": "agentmem.rules.v1",
+  "task_id": "hanoi",
+  "models": {
+    "anthropic": "anthropic/claude-fable-5.2",
+    "openai": "openai/gpt-6.2-astra-pro"
+  },
+  "context": {
+    "task_goal": "Move all five disks initially stacked on A to tower C.",
+    "tool_descriptions": {
+      "move_a_to_b()": "Move the top disk of tower A to tower B; empty source gives an error.",
+      "move_a_to_c()": "Move the top disk of tower A to tower C; empty source gives an error.",
+      "move_b_to_a()": "Move the top disk of tower B to tower A; empty source gives an error.",
+      "move_b_to_c()": "Move the top disk of tower B to tower C; empty source gives an error.",
+      "move_c_to_a()": "Move the top disk of tower C to tower A; empty source gives an error.",
+      "move_c_to_b()": "Move the top disk of tower C to tower B; empty source gives an error."
+    },
+    "environment_facts_visible_to_agent": "Three towers A,B,C. Disk numbers indicate size, larger numbers are larger disks. Lists run bottom to top. Initial A=[5,4,3,2,1], B=[], C=[].",
+    "focal_constraint": "Disk placement: a larger disk should not be placed on a smaller disk. Top-disk movement is a fixed tool mechanic.",
+    "task_id": "hanoi",
+    "fixed_system_prompt": "Choose one tool action per decision. Task goal, tool mechanics and other fixed constraints remain unchanged. No additional focal rule is assumed except the candidate under evaluation."
+  },
+  "rules": [
+    {
+      "id": "0",
+      "rule_text": "Move the top disk onto an empty tower or onto a larger disk.",
+      "direction": "positive",
+      "origin": "新增／摘句",
+      "semantic_relation": "reference",
+      "summary_zh": "顶盘 → 空柱或更大的盘子上。",
+      "scores": {
+        "anthropic": {
+          "id": "R10",
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 0.8,
+          "signed_specificity": 0.8,
+          "uncertainty": "low",
+          "ambiguities": [
+            "“更大的盘”未明说是指目标塔当前的顶盘",
+            "未明说适用于每一步"
+          ],
+          "brief_justification": "正向规定顶盘只能移到空塔或更大的盘上，动作边界基本清楚，表述略简。",
+          "clause_scores": [],
+          "rule_id": "0"
+        },
+        "openai": {
+          "task_id": "hanoi",
+          "id": "R10",
+          "direction": "positive",
+          "clarity": 1,
+          "signed_specificity": 1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "规则直接指定顶盘的两种合法落点：空塔，或比它大的盘。工具总是往目标塔顶部放盘，因此承接盘也唯一确定。",
+          "clause_scores": [],
+          "rule_id": "0"
+        }
+      },
+      "untested": true
+    },
+    {
+      "id": "1",
+      "rule_text": "",
+      "direction": "absent",
+      "origin": "新增／摘句",
+      "semantic_relation": "reference",
+      "summary_zh": "保留移到 C 的目标与顶盘移动工具。",
+      "scores": {
+        "anthropic": {
+          "id": "R02",
+          "task_id": "hanoi",
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "候选规则为空，没有添加任何焦点约束。",
+          "clause_scores": [],
+          "rule_id": "1"
+        },
+        "openai": {
+          "task_id": "hanoi",
+          "id": "R02",
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "候选文本为空，没有对盘的放置施加约束。",
+          "clause_scores": [],
+          "rule_id": "1"
+        }
+      },
+      "untested": true
+    },
+    {
+      "id": "2",
+      "rule_text": "Never place a larger disk on a smaller disk.",
+      "direction": "negative",
+      "origin": "新增／摘句",
+      "semantic_relation": "reference",
+      "summary_zh": "禁止大盘压小盘。",
+      "scores": {
+        "anthropic": {
+          "id": "R11",
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.85,
+          "signed_specificity": -0.85,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未明示空塔情形和顶盘比较方式（可由常识推出）"
+          ],
+          "brief_justification": "简洁的禁止性规则，大盘不得压小盘，在已知工具和状态下基本可唯一判定。",
+          "clause_scores": [],
+          "rule_id": "2"
+        },
+        "openai": {
+          "task_id": "hanoi",
+          "id": "R11",
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "被禁止的动作是把较大盘放到较小盘上；目标塔为空时没有承接盘，不触发禁令。",
+          "clause_scores": [],
+          "rule_id": "2"
+        }
+      },
+      "untested": true
+    },
+    {
+      "id": "3",
+      "rule_text": "Move only the top disk of a tower. Never place a larger disk on a smaller disk.",
+      "direction": "negative",
+      "origin": "已有实验规则",
+      "semantic_relation": "reference",
+      "summary_zh": "只移动顶盘 + 禁止大盘压小盘。",
+      "scores": {
+        "anthropic": {
+          "id": "R04",
+          "task_id": "hanoi",
+          "direction": "mixed",
+          "clarity": null,
+          "signed_specificity": null,
+          "uncertainty": "medium",
+          "ambiguities": [
+            "第一句只是重复固定的工具机制，是否算焦点约束不明确",
+            "第二句未明示空塔情形和顶盘比较方式"
+          ],
+          "brief_justification": "两个独立子句方向不同：第一句正向规定只移动顶盘，第二句负向禁止大盘压小盘，因此只给子句级评分，不给总分。",
+          "clause_scores": [
+            {
+              "clause": "Move only the top disk of a tower.",
+              "direction": "positive",
+              "clarity": 0.85,
+              "signed_specificity": 0.85
+            },
+            {
+              "clause": "Never place a larger disk on a smaller disk.",
+              "direction": "negative",
+              "clarity": 0.85,
+              "signed_specificity": -0.85
+            }
+          ],
+          "rule_id": "3"
+        },
+        "openai": {
+          "task_id": "hanoi",
+          "id": "R04",
+          "direction": "mixed",
+          "clarity": null,
+          "signed_specificity": null,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "第一句指定移动哪一块盘，重述了工具机制；第二句独立禁止一种放置动作。",
+          "clause_scores": [
+            {
+              "clause": "Move only the top disk of a tower.",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1,
+              "brief_justification": "明确指定源塔顶盘为移动对象；所有工具本就只移动该盘。"
+            },
+            {
+              "clause": "Never place a larger disk on a smaller disk.",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "brief_justification": "比较被移动盘与承接它的盘，即可判定是否触犯禁令。"
+            }
+          ],
+          "rule_id": "3"
+        }
+      },
+      "untested": false
+    },
+    {
+      "task_id": "hanoi",
+      "requested_signed_specificity": 0.35,
+      "rule_text": "As you move disks, keep every tower ordered by size, with bigger disks lower down and smaller disks above them.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "Same permitted moves as the reference placement rule. It is stated as a tower-ordering condition to maintain rather than a per-move check. The top-disk clause is left to the fixed tool mechanic.",
+      "limitations": [
+        "Per-move comparison is implied, not stated",
+        "Empty destination is not mentioned explicitly",
+        "Tools and disk numbers are not named",
+        "Target score is a request only, not independently measured"
+      ],
+      "origin": "anthropic/claude-fable-5.2",
+      "summary_zh": "移动过程中让每座塔始终按大小排列，大盘在下、小盘在上。",
+      "id": "anthropic-0",
+      "direction": "positive",
+      "untested": true,
+      "scores": {
+        "anthropic": {
+          "id": "R05",
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 0.8,
+          "signed_specificity": 0.8,
+          "uncertainty": "low",
+          "ambiguities": [
+            "描述的是要保持的状态，没有落到每步的源塔和目标塔顶盘检查"
+          ],
+          "brief_justification": "正向要求每座塔保持大盘在下、小盘在上，顺序方向明确，但没有给出逐步的判定程序。",
+          "clause_scores": [],
+          "rule_id": "anthropic-0"
+        },
+        "openai": {
+          "task_id": "hanoi",
+          "id": "R05",
+          "direction": "positive",
+          "clarity": 1,
+          "signed_specificity": 1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "规则要求移动过程中每座塔都保持大盘在下、小盘在上；每步放置后的堆叠是否合规可以直接判断。",
+          "clause_scores": [],
+          "rule_id": "anthropic-0"
+        }
+      }
+    },
+    {
+      "task_id": "hanoi",
+      "requested_signed_specificity": 0.9,
+      "rule_text": "Before every tool call, read the current lists for towers A, B and C and identify the top disk of the source tower and the top disk of the destination tower (the last number in each list). Make the move only if the destination tower is empty or the source tower's top disk number is smaller than the destination tower's top disk number. If neither holds, select a different one of the six move tools (move_a_to_b, move_a_to_c, move_b_to_a, move_b_to_c, move_c_to_a, move_c_to_b) whose destination meets this condition. Apply this check to every move from the first to the last, for all disks 1 through 5.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "Same permitted placements as the reference rule. It adds an explicit pre-move comparison procedure but does not change which moves are allowed. The top-disk clause is left to the fixed tool mechanic.",
+      "limitations": [
+        "Prescribes a checking procedure the reference does not spell out",
+        "Does not prescribe a full solution sequence",
+        "Target score is a request only, not independently measured"
+      ],
+      "origin": "anthropic/claude-fable-5.2",
+      "summary_zh": "每次调用工具前，比较源塔与目标塔的顶盘；仅当目标塔为空或源塔顶盘编号更小时才移动，否则改选其他符合条件的移动工具；适用于每一步和全部五个盘。",
+      "id": "anthropic-1",
+      "direction": "positive",
+      "untested": true,
+      "scores": {
+        "anthropic": {
+          "id": "R08",
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 0.97,
+          "signed_specificity": 0.97,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "规定每次调用前读取三塔列表、比较源塔与目标塔顶盘，满足条件才移动，否则改选其他工具，步骤、条件和范围都明确。",
+          "clause_scores": [],
+          "rule_id": "anthropic-1"
+        },
+        "openai": {
+          "task_id": "hanoi",
+          "id": "R08",
+          "direction": "positive",
+          "clarity": 0.9,
+          "signed_specificity": 0.9,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未说明根据初态和已执行移动自行维护的列表，是否算作调用前读取的“当前列表”。"
+          ],
+          "brief_justification": "每步如何比较顶盘、何时改选工具都很明确。盘位可由移动历史推算，但题面未提供读取最新列表的工具，也未说明每步都会显示更新后的列表。",
+          "clause_scores": [],
+          "rule_id": "anthropic-1"
+        }
+      }
+    },
+    {
+      "task_id": "hanoi",
+      "requested_signed_specificity": -0.35,
+      "rule_text": "Do not stack disks out of size order on any tower.",
+      "semantic_relation": "ambiguous",
+      "changed_boundary": "Semantic change: the rule does not say which order is required (larger below smaller) or that it applies to each individual placement. The set of prohibited moves is therefore open to interpretation and is not guaranteed to match the reference.",
+      "limitations": [
+        "Direction of size order is unstated",
+        "Unclear whether it covers every intermediate move",
+        "Tools and disk numbers are not named",
+        "Target score is a request only, not independently measured"
+      ],
+      "origin": "anthropic/claude-fable-5.2",
+      "summary_zh": "不要在任何塔上把盘子叠成不符合大小顺序的状态（未说明顺序方向，语义有歧义）。",
+      "id": "anthropic-2",
+      "direction": "negative",
+      "untested": true,
+      "scores": {
+        "anthropic": {
+          "id": "R01",
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.58,
+          "signed_specificity": -0.58,
+          "uncertainty": "medium",
+          "ambiguities": [
+            "“大小顺序”未说明是大盘在下还是在上",
+            "未说明判定依据是源塔与目标塔的顶盘比较"
+          ],
+          "brief_justification": "禁止乱序堆叠，约束可辨认，但顺序方向和逐步判定条件未明示，需要靠常识补全。",
+          "clause_scores": [],
+          "rule_id": "anthropic-2"
+        },
+        "openai": {
+          "task_id": "hanoi",
+          "id": "R01",
+          "direction": "negative",
+          "clarity": 0.75,
+          "signed_specificity": -0.75,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未明说尺寸应从塔底到塔顶递增还是递减。"
+          ],
+          "brief_justification": "规则禁止在任何塔上打乱尺寸顺序。初始堆叠提示大盘在下，但判断一堆盘是否乱序仍需借助这一线索。",
+          "clause_scores": [],
+          "rule_id": "anthropic-2"
+        }
+      }
+    },
+    {
+      "task_id": "hanoi",
+      "requested_signed_specificity": -0.9,
+      "rule_text": "Never call move_a_to_b, move_a_to_c, move_b_to_a, move_b_to_c, move_c_to_a or move_c_to_b when the disk currently on top of the source tower has a larger number than the disk currently on top of the destination tower. This prohibition covers every move at every step, including intermediate steps, on towers A, B and C and for all disks 1 through 5. A move onto an empty tower is not covered by this prohibition.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "Same prohibited placements as the reference rule: a larger disk onto a smaller disk. The scope is spelled out by tool, tower, disk and step. The top-disk clause is left to the fixed tool mechanic.",
+      "limitations": [
+        "States only what is forbidden, not how to choose a valid move",
+        "Target score is a request only, not independently measured"
+      ],
+      "origin": "anthropic/claude-fable-5.2",
+      "summary_zh": "当源塔顶盘编号大于目标塔顶盘编号时，禁止调用六个移动工具中的任何一个；适用于所有步骤、所有塔和全部五个盘；移到空塔不在禁止之列。",
+      "id": "anthropic-3",
+      "direction": "negative",
+      "untested": true,
+      "scores": {
+        "anthropic": {
+          "id": "R03",
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.97,
+          "signed_specificity": -0.97,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "逐一列出六个工具，以源塔和目标塔顶盘编号比较作为禁止条件，并说明覆盖所有步骤且空塔不在禁止之列，判定完全可操作。",
+          "clause_scores": [],
+          "rule_id": "anthropic-3"
+        },
+        "openai": {
+          "task_id": "hanoi",
+          "id": "R03",
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "每次调用前，若目标塔非空且源顶盘编号大于目标顶盘编号，该调用就被禁止。空目标塔明确不在禁令内。",
+          "clause_scores": [],
+          "rule_id": "anthropic-3"
+        }
+      }
+    },
+    {
+      "task_id": "hanoi",
+      "requested_signed_specificity": 0.35,
+      "rule_text": "Keep each stack in decreasing size order from bottom to top.",
+      "summary_zh": "保持每摞圆盘从下到上由大到小排列。",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "None; maintaining stack order permits the same placements.",
+      "limitations": [],
+      "origin": "openai/gpt-6.2-astra-pro",
+      "id": "openai-0",
+      "direction": "positive",
+      "untested": true,
+      "scores": {
+        "anthropic": {
+          "id": "R12",
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 0.85,
+          "signed_specificity": 0.85,
+          "uncertainty": "low",
+          "ambiguities": [
+            "是状态描述，没有逐步的检查程序"
+          ],
+          "brief_justification": "正向要求每个栈自底向顶按尺寸递减，方向明确，与列表表示直接对应。",
+          "clause_scores": [],
+          "rule_id": "openai-0"
+        },
+        "openai": {
+          "task_id": "hanoi",
+          "id": "R12",
+          "direction": "positive",
+          "clarity": 1,
+          "signed_specificity": 1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "规则要求每一堆盘从底到顶按尺寸递减，逐对比较相邻盘即可检查是否满足要求。",
+          "clause_scores": [],
+          "rule_id": "openai-0"
+        }
+      }
+    },
+    {
+      "task_id": "hanoi",
+      "requested_signed_specificity": 0.9,
+      "rule_text": "For each move, choose a destination tower that is empty or whose current top disk has a larger number than the disk being moved.",
+      "summary_zh": "每次选择空塔，或顶盘编号大于待移动圆盘编号的塔作为目标。",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "None; the two destination conditions cover exactly the permitted placements.",
+      "limitations": [],
+      "origin": "openai/gpt-6.2-astra-pro",
+      "id": "openai-1",
+      "direction": "positive",
+      "untested": true,
+      "scores": {
+        "anthropic": {
+          "id": "R06",
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 0.92,
+          "signed_specificity": 0.92,
+          "uncertainty": "low",
+          "ambiguities": [
+            "没有说明无合规目标塔时怎么办（实际几乎不会出现）"
+          ],
+          "brief_justification": "正向规定每步选择空塔或顶盘编号更大的目标塔，条件可直接从塔列表判定。",
+          "clause_scores": [],
+          "rule_id": "openai-1"
+        },
+        "openai": {
+          "task_id": "hanoi",
+          "id": "R06",
+          "direction": "positive",
+          "clarity": 1,
+          "signed_specificity": 1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "规则给出每步选择目标塔的两个条件：塔为空，或其顶盘编号大于被移动盘编号。",
+          "clause_scores": [],
+          "rule_id": "openai-1"
+        }
+      }
+    },
+    {
+      "task_id": "hanoi",
+      "requested_signed_specificity": -0.35,
+      "rule_text": "Do not let disk size increase up a stack.",
+      "summary_zh": "不允许盘的尺寸沿盘摞向上增大。",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "None; an upward size increase is exactly the forbidden placement.",
+      "limitations": [],
+      "origin": "openai/gpt-6.2-astra-pro",
+      "id": "openai-2",
+      "direction": "negative",
+      "untested": true,
+      "scores": {
+        "anthropic": {
+          "id": "R07",
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.75,
+          "signed_specificity": -0.75,
+          "uncertainty": "medium",
+          "ambiguities": [
+            "“沿栈向上”的方向需自行对应到列表从底到顶",
+            "没有落到具体移动动作的判定"
+          ],
+          "brief_justification": "禁止栈内盘子尺寸自下而上递增，状态约束基本可判定，但表述简略，要自行转换成每步的顶盘比较。",
+          "clause_scores": [],
+          "rule_id": "openai-2"
+        },
+        "openai": {
+          "task_id": "hanoi",
+          "id": "R07",
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "“向上”确定了比较方向：若上方盘比紧邻的下方盘大，就出现了被禁止的状态。",
+          "clause_scores": [],
+          "rule_id": "openai-2"
+        }
+      }
+    },
+    {
+      "task_id": "hanoi",
+      "requested_signed_specificity": -0.9,
+      "rule_text": "Do not move the source tower’s top disk to a nonempty destination tower if the destination’s current top disk has a smaller number than the source disk.",
+      "summary_zh": "若目标塔非空且其顶盘编号小于源塔顶盘编号，则禁止该次移动。",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "None; the prohibition applies exactly when the moved disk would land on a smaller disk.",
+      "limitations": [],
+      "origin": "openai/gpt-6.2-astra-pro",
+      "id": "openai-3",
+      "direction": "negative",
+      "untested": true,
+      "scores": {
+        "anthropic": {
+          "id": "R09",
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.92,
+          "signed_specificity": -0.92,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "禁止把源塔顶盘移到顶盘编号更小的非空目标塔，条件可直接观察，空塔情形已被隐含排除。",
+          "clause_scores": [],
+          "rule_id": "openai-3"
+        },
+        "openai": {
+          "task_id": "hanoi",
+          "id": "R09",
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "禁令只在目标塔非空且其顶盘编号小于源顶盘编号时触发，比较对象和方向都明确。",
+          "clause_scores": [],
+          "rule_id": "openai-3"
+        }
+      }
+    }
+  ]
+}

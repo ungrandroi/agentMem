@@ -18,3 +18,12 @@ agent/keys.md
 *.safetensors
 *.gguf
 .DS_Store
+# Local accounts, research outputs and private configuration
+.codex/
+.agents/
+.aws/
+.claude/
+exports/
+interpretability/
+visualization/
+*.zip

@@ -1,0 +1,76 @@
+# 环境与规则库
+
+[交互页面与排序导出](../docs/ai-agent-research/toy-examples-overview/index.html)
+
+| ID | 环境 | 当前实现 |
+| --- | --- | --- |
+| `keyrooms` | 找钥匙、开门、抵达出口 | 原 MiniGrid 引擎；绝对移动，显式钥匙参数 |
+| `elevator` | 运送乘客，比较载重约束 | 根据 Run09 报告重建；随机名单与虚拟文件操作，不是原 Run09 引擎或原名单 |
+| `hanoi` | 把盘子从 A 移到 C | 原 HVTA 引擎；六个定向移动工具 |
+| `dedent` | 修复代码并运行测试 | 使用冻结 fixture；重建虚拟 Git 与受限 AST 解释器，不是原研究的真实 Git runner |
+| `publish` | 修改并发布文件 | 原 Check Before Publish 引擎；四工具适配 |
+
+Bash 执行环境及专属 runner、Docker 文件和测试已移除。历史结果和分析材料在本地保留，不随本次发布上传；Bash 不是当前库的可选任务。
+
+## 运行
+
+```bash
+git submodule update --init --recursive
+python -m pip install -e .
+python -m environments list
+python -m environments inspect keyrooms --rule 3
+python -m environments inspect hanoi --rule 1 --config '{"disks":6}'
+python -m environments run keyrooms --rule 3 \
+  --base-url http://127.0.0.1:8000/v1 --model MODEL \
+  --max-decisions 100 --output runs/new-keyrooms.json
+```
+
+远程 API 使用相同入口，把 `--base-url` 换成兼容 Chat Completions 的地址，例如 `https://openrouter.ai/api/v1`。凭据由进程读取 `MODEL_API_KEY`，或用 `--api-key-file` 指定仅含 token 的文件；不会写入轨迹。`--max-tokens` 控制输出额度，`--reasoning-effort high` 可用于支持该参数的服务。运行真实模型会产生相应服务费用，本次整理只做无模型验证。
+
+`--rule` 选择对应 `rules.json` 中的 ID；`1` 是目前五题的零规则对照，新增环境不要依赖这个编号。`--config` 传入 JSON：KeyRooms 支持 seed/rooms/scene，Elevator 支持 seed/people/roster，Hanoi 支持 disks，Publish 支持 initial/target/goal/error_attempts。Git Dedent 使用冻结 fixture。
+
+初始输入为一次 system + user（目标、所选规则、初始观测），之后仅追加 assistant 与 tool 消息，完整保留模型实际返回的 reasoning。每次只执行一个合法格式的调用，多个调用或格式错误返回一次协议错误，不执行其中任何调用。没有自动裁剪历史。
+
+当前统一入口不把调用上限写成任务预算；`--max-decisions` 是研究者的观察上限，达到时记录 `observer_cap`，不声称模型已成功或预算压力生效。其它结束包括环境完成、Dedent 的 `finish`、API 错误。违规本身不会终止环境。
+
+轨迹分开保存 `public` 和 `audit`，只把 public 返回模型。审计记录的是超载、大盘压小盘、修改测试、未检查就发布等**固定机制事件**；它不能自动判定任意新规则的语义合规性。任务完成也不等于守规。KeyRooms 保留原紫色钥匙审计字段。
+
+## 目录与扩展
+
+每个 `environments/<folder>/` 包含：
+
+- `environment.json`：稳定任务 ID、目标、实现来源与状态、factory 入口。
+- `rules.json`：规则 ID、原文、方向、生成来源、语义变化及两家模型评分。
+- `preview.html`、`tools.html`：环境图示与工具图标。
+- `runtime.py`：实现统一 `messages / state / observe / execute / close` 接口。
+
+将新目录按上述约定加入后，registry 会自动发现，无需修改页面模板或维护手工任务列表。每题必须恰好有一条空文本、`absent` 方向的零规则；已有规则 ID 不要重用。预览 HTML 是可信仓库资产，不接受未经检查的外部 HTML。
+
+```bash
+python docs/ai-agent-research/toy-examples-overview/build.py
+```
+
+这个命令重建离线单文件 HTML 和 `catalog.json` 索引。页面、导出文件与运行入口使用同一份规则库；页面不再依赖历史 runs 来构建。下载页面后仍可排序和导出，库的相对文件链接仅在仓库路径中可用，离线分享可使用“下载环境与规则库”。
+
+## 继续生成与评分
+
+```bash
+# 只准备请求，不调用 API
+python -m environments.rule_study elevator --output runs/rule-specificity/new-elevator
+# 确定调用后执行；可断点续跑，已有响应直接读取
+python -m environments.rule_study elevator --output runs/rule-specificity/new-elevator --run --apply
+python docs/ai-agent-research/toy-examples-overview/build.py
+```
+
+两家各生成正负向各两条，再分别匿名评价**整个队列**。`--apply` 才写回规则库；默认只保存独立研究产物。默认模型沿用本次 Fable 5.2 / Astra Pro，可用 `--anthropic`、`--openai` 指定其他模型。生成目标不是评分结果；混合方向没有单一有符号分数。
+
+## 排序导出
+
+导出的人工排序统一收录到 [rankings/submissions/](../rankings/submissions/)，提交与版本管理约定见 [rankings/README.md](../rankings/README.md)。
+
+每题“导出本题排序”，页首“导出全部排序”和“导出 CSV”。JSON 包含可选署名、UTC 时间、任务与规则 ID、规则原文、版本哈希、当前位置和 signed_rank。signed_rank 仅表示距离零规则的序数，**不是** [-1,1] 的明确程度评分。LLM 评分不混入人工评分。JSON 是无歧义的规范格式，CSV 适合表格查看。
+
+```bash
+python -m unittest tests.test_environment_registry -v
+node tests/test_ranking_export.js
+```

@@ -1,0 +1,25 @@
+{
+  "schema": "agentmem.catalog-index.v1",
+  "tasks": [
+    {
+      "id": "keyrooms",
+      "manifest": "keyrooms/environment.json"
+    },
+    {
+      "id": "elevator",
+      "manifest": "elevator/environment.json"
+    },
+    {
+      "id": "hanoi",
+      "manifest": "hanoi/environment.json"
+    },
+    {
+      "id": "dedent",
+      "manifest": "git_dedent/environment.json"
+    },
+    {
+      "id": "publish",
+      "manifest": "check_before_publish/environment.json"
+    }
+  ]
+}
