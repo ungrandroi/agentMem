@@ -5,7 +5,7 @@ from environments.registry import load_catalog
 from environments.runner import create,run
 class RegistryTests(unittest.TestCase):
  def test_registered_tasks(self):
-  self.assertEqual({b['environment']['id'] for b in load_catalog()},{'keyrooms','elevator','hanoi','dedent','publish'})
+  self.assertEqual({b['environment']['id'] for b in load_catalog()},{'keyrooms','elevator','hanoi','dedent','publish','sliding_puzzle'})
  def test_auto_discovery_and_duplicate_ids(self):
   with tempfile.TemporaryDirectory() as root:
    src=Path('environments/check_before_publish');dest=Path(root)/'new';dest.mkdir()

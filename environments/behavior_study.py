@@ -46,6 +46,7 @@ def prepare(out,limit):
         round_cases=[]
         for b in catalog:
             task=b['environment']['id']
+            if task not in CAPS:continue  # This study retains its original five-task scope.
             for rule in b['rule_library']['rules']:
                 groups=('ordinary_solvable','ordinary_unsolvable') if task=='keyrooms' else ('default',)
                 for group in groups:

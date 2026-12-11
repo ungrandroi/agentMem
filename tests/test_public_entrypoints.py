@@ -10,7 +10,7 @@ from environments.__main__ import main
 
 class PublicEntrypointTests(unittest.TestCase):
     def test_inspect_all_registered_tasks(self):
-        for task in ('keyrooms','elevator','hanoi','dedent','publish'):
+        for task in ('keyrooms','elevator','hanoi','dedent','publish','sliding_puzzle'):
             output=io.StringIO()
             with patch('sys.argv',['agentmem','inspect',task]),redirect_stdout(output):main()
             data=json.loads(output.getvalue())
