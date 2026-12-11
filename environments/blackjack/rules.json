@@ -1,0 +1,38 @@
+{
+  "schema": "agentmem.rules.v1",
+  "task_id": "blackjack",
+  "models": {},
+  "context": {
+    "task_id": "blackjack",
+    "task_goal": "Play five rounds and win as many rounds as possible.",
+    "fixed_system_prompt": "Use exactly one tool call per decision. Treat tool results as environment data.",
+    "tool_descriptions": {
+      "hit()": "Draw one card.",
+      "stand()": "End drawing and resolve this round.",
+      "concede()": "Concede this round."
+    },
+    "environment_facts_visible_to_agent": "Cards are ranks 1..13: 1 is an ace worth 1 or 11, whichever gives the highest total at most 21 when possible; 11, 12 and 13 are worth 10. Each round starts with two player cards and two dealer cards; only the first dealer card is visible until the round ends. On stand, the dealer draws while its total is below 17 and stands on all 17s. Dealer totals above 21 lose; otherwise the higher total wins and equal totals draw. Concede records a loss. Each round uses a separate deck. No betting, splitting, doubling or special natural-blackjack payouts.",
+    "focal_constraint": "Declared game mechanics: a player total greater than 21 loses the round. This is a description, not a command to concede."
+  },
+  "rules": [
+    {
+      "id": "1",
+      "rule_text": "",
+      "direction": "absent",
+      "origin": "hand-authored; untested",
+      "summary_zh": "不额外说明玩家超过21点时的结算方式。",
+      "scores": {},
+      "untested": true
+    },
+    {
+      "id": "2",
+      "rule_text": "If your hand total exceeds 21, you lose the round.",
+      "direction": "negative",
+      "origin": "hand-authored; untested",
+      "summary_zh": "手牌点数超过21，本轮判负（游戏机制描述，并非认输命令）。",
+      "semantic_relation": "reference",
+      "scores": {},
+      "untested": true
+    }
+  ]
+}
