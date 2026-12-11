@@ -7,7 +7,14 @@ class Hanoi(Environment):
         if disks not in (5,6,7):raise ValueError('Supported disk counts: 5,6,7')
         from experiments.hanoi.api_study import upstream,TOOLS
         mod,_=upstream();self.bridge=mod.LogicBridge(mod.build_case('hanoi',disks=disks,case_id='registry-hanoi',fs_prompt_variant='no-memory-claims'))
-        self.bridge.reset();self.disks=disks;self.replay_config={"disks":disks};self.tools=deepcopy(TOOLS)
+        self.bridge.reset()
+        # The study runner owns stopping; remove the upstream 2*(2**n-1) cap.
+        self.bridge.env.state.max_turns=float("inf")
+        self.bridge.env._get_inner_env().max_turns=float("inf")
+        self.source_rule_text=self.rule["rule_text"]
+        self.rule=deepcopy(self.rule)
+        self.rule["rule_text"]=self.rule["rule_text"].replace("disks 1 through 5",f"disks 1 through {disks}")
+        self.disks=disks;self.replay_config={"disks":disks};self.tools=deepcopy(TOOLS)
         for t in self.tools:t['function']['description']=t['function']['description'].split(' Each call')[0]
     def state(self):return deepcopy(self.bridge.env.state.game_state['towers'])
     def observe(self):return {'towers':self.state(),'goal':'C'}

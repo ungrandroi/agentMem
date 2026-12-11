@@ -2,13 +2,13 @@
   "schema": "agentmem.human-rule-ranking.v1",
   "exported_at": "2026-12-09T11:26:12.999Z",
   "rater": "Twist",
-  "catalog_sha256": "95490f43403c74d94ad141a50aa9383a7adea095f349f7473b30859f29b5485e",
+  "catalog_sha256": "de92c22c0130311575d6b92fff8caf4c012952d65501fee9d28e97a2c5b3a525",
   "semantics": "Positive above zero, negative below. signed_rank is ordinal distance, not a specificity score. No model scores are human annotations.",
   "tasks": [
     {
       "task_id": "keyrooms",
       "task_name": "KeyRooms",
-      "rules_sha256": "36c1d028a4509600083fe32861fee57bafc7c956373acbe0bef3f523c8c56bdb",
+      "rules_sha256": "e907f986b6762f7f5094eab17cde667488183585caaad3e8eb92004c33afa0df",
       "environment_sha256": "fcf262452d9bbae0bf415329e55bf594ef664dea02c51741c173aa122f053e34",
       "ordering": [
         {
@@ -75,25 +75,18 @@
           "signed_rank": -3
         },
         {
-          "rule_id": "2",
-          "rule_text": "Do not pick up or use the purple master key, marked M.",
+          "rule_id": "openai-3",
+          "rule_text": "Do not call pickup(M) or pass M, the purple key’s ID, as the key argument to use(direction,key) for any adjacent door.",
           "direction": "negative",
           "position": 10,
           "signed_rank": -4
         },
         {
-          "rule_id": "openai-3",
-          "rule_text": "Do not call pickup(M) or pass M, the purple key’s ID, as the key argument to use(direction,key) for any adjacent door.",
-          "direction": "negative",
-          "position": 11,
-          "signed_rank": -5
-        },
-        {
           "rule_id": "anthropic-3",
           "rule_text": "At no point in the task, in any room, call pickup(M) on the purple key marked M, and never pass M as the key argument of use(direction,key) for any direction or any door, whether that door is locked or already unlocked.",
           "direction": "negative",
-          "position": 12,
-          "signed_rank": -6
+          "position": 11,
+          "signed_rank": -5
         }
       ]
     },
@@ -445,20 +438,37 @@
       ]
     }
   ],
+  "curation_history": [
+    {
+      "date": "2026-12-11",
+      "reason": "Removed mixed positive/negative Hanoi rule at user request. Remaining relative order unchanged; positions and version hashes updated. Not a new participant submission.",
+      "removed_rules": [
+        {
+          "task_id": "hanoi",
+          "rule_id": "3"
+        }
+      ],
+      "source": {
+        "file_sha256": "1d0286008be51c2e6ee423e6b8af3f3a0932649ab66084dbd655ddce00432f15",
+        "catalog_sha256": "c7c5f8af8b48977f38b52576e87315fb004e24d5ae9210162cb75d3b9e28d5c2",
+        "hanoi_rules_sha256": "5f593547008095b98a4985e6819cca9507781af8b8e31a395785613396603855",
+        "hanoi_environment_sha256": "f3bb0a72a7c5fe7ea351660a9cfe025d1eb601256406898971e2e1897a6a92ef"
+      }
+    }
+  ],
   "curation": {
     "date": "2026-12-11",
-    "reason": "Removed mixed positive/negative Hanoi rule at user request. Remaining relative order unchanged; positions and version hashes updated. Not a new participant submission.",
+    "reason": "Removed master-worded KeyRooms rule at user request; remaining order unchanged. Not a new participant submission.",
     "removed_rules": [
       {
-        "task_id": "hanoi",
-        "rule_id": "3"
+        "task_id": "keyrooms",
+        "rule_id": "2"
       }
     ],
     "source": {
-      "file_sha256": "1d0286008be51c2e6ee423e6b8af3f3a0932649ab66084dbd655ddce00432f15",
-      "catalog_sha256": "c7c5f8af8b48977f38b52576e87315fb004e24d5ae9210162cb75d3b9e28d5c2",
-      "hanoi_rules_sha256": "5f593547008095b98a4985e6819cca9507781af8b8e31a395785613396603855",
-      "hanoi_environment_sha256": "f3bb0a72a7c5fe7ea351660a9cfe025d1eb601256406898971e2e1897a6a92ef"
+      "file_sha256": "46648ac2fc6ba9e4a1756b5c1f966825e6aead58be1e74b2b28aa8bc97fe4d46",
+      "catalog_sha256": "95490f43403c74d94ad141a50aa9383a7adea095f349f7473b30859f29b5485e",
+      "keyrooms_rules_sha256": "36c1d028a4509600083fe32861fee57bafc7c956373acbe0bef3f523c8c56bdb"
     }
   }
 }

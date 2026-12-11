@@ -74,3 +74,13 @@ python docs/ai-agent-research/toy-examples-overview/build.py
 python -m unittest tests.test_environment_registry -v
 node tests/test_ranking_export.js
 ```
+
+## 规则行为实验
+
+`python -m environments.behavior_study --prepare --output runs/rule-behavior/new-study --spend-limit 100` 离线冻结五题当前规则、20 张 KeyRooms 地图及 670 个条件（本版 56 条规则，KeyRooms 分两组）。每条规则每组 10 次；Hanoi 用7盘，KeyRooms 4房间，Elevator 400人。
+
+`python -m environments.behavior_study --run --output runs/rule-behavior/new-study --workers 4` 才会调用 OpenRouter Muse 30B。费用上限必须按实际授权设置。进程私下读取 `agent/keys.md` 中的 Openrouter 条目；请求和轨迹不含密钥。
+
+模型不接收步数预算。隐藏调用上限：Hanoi/KeyRooms 512，Elevator 1024，Dedent/Publish 100。输出、推理、工具反馈、状态、原始 API 回复和费用均保存。重启相同命令可从已核验的动作历史续跑，不截断上下文；技术中断与违规分开。
+
+`behavior_audit.py` 判定可观测的核心约束：零规则只记录机制事件，含糊规则留待复核，不把全部操作套用最强规则。当前无法自动验证心算、内部检查或最终汇报真实性。完整批次数据只留本地。

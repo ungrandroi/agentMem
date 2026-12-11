@@ -33,6 +33,11 @@ rankings/
 
 | 参与者 | 原始导出时间（UTC） | 任务数 | 规则条目数 | 文件 |
 | --- | --- | ---: | ---: | --- |
-| Twist | 2026-12-09 11:26:12.999 | 5 | 57 | [排序 JSON](submissions/twist/rule-rankings-twist.json) |
+| Twist | 2026-12-09 11:26:12.999 | 5 | 56 | [排序 JSON](submissions/twist/rule-rankings-twist.json) |
+| Bofeng | 2026-12-11 11:08:26.785 | 5 | 56 | [排序 JSON](submissions/bofeng/rule-rankings-bofeng.json) |
 
 已核对 JSON 格式、规则完整性、零点、序数位置与规则原文；2026-12-11 按要求删除 Hanoi 的混合规则（ID `3`），重新计算位置并更新版本哈希；其他规则的相对顺序保持不变。JSON 的 `curation` 字段记录此次整理与原始文件哈希，导出时间仍为原提交时间。任务数表示导出包含的任务，不自动认定每题都经过人工调整。
+
+Bofeng 的原始导出未填写署名；根据本人说明与文件名归入 `bofeng/`，JSON 中的空署名保持原样。
+
+2026-12-11：两份排序均进一步删除 KeyRooms 中含 master key 的规则（ID `2`），现各含 56 条；位置与规则版本同步更新，其余顺序不变。

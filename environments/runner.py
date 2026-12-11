@@ -4,7 +4,7 @@ from copy import deepcopy
 from pathlib import Path
 from urllib.request import Request,urlopen
 from agent.loop import validate_response
-from .registry import load_catalog
+from .registry import load_catalog,digest
 
 def create(task,rule_id=None,**config):
     b=next((b for b in load_catalog() if b['environment']['id']==task),None)
@@ -23,15 +23,33 @@ class Client:
         self.metadata={k:response[k] for k in ('id','model','provider','usage') if k in response}
         return response['choices'][0]['message']
 
-def run(env,client,max_decisions=100,checkpoint=None):
+def run(env,client,max_decisions=100,checkpoint=None,resume=None):
     if type(max_decisions) is not int or max_decisions<1:raise ValueError('Positive observer cap required')
     messages=env.messages();result={'schema':'agentmem.rollout.v1','task_id':env.bundle['environment']['id'],'rule_id':env.rule['id'],'rule_text':env.rule['rule_text'],'rules_sha256':env.bundle['rules_sha256'],'environment_sha256':env.bundle['environment_sha256'],'implementation_status':env.bundle['environment']['implementation_status'],'initial_input':{'messages':deepcopy(messages),'tools':deepcopy(env.tools)},'observer_cap':max_decisions,'replay_config':deepcopy(getattr(env,'replay_config',{})),'source_sha256':env.bundle.get('source_sha256',{}),'steps':[],'status':'running'}
+    result['source_rule_text']=getattr(env,'source_rule_text',env.rule['rule_text'])
+    if resume is not None:
+        if digest(resume['initial_input'])!=digest(result['initial_input']) or resume['environment_sha256']!=result['environment_sha256'] or resume['rules_sha256']!=result['rules_sha256']:
+            raise ValueError('Resume inputs or implementation changed')
+        # Replay executed actions only, without API calls, and verify every transition.
+        for row in resume['steps']:
+            if 'result' not in row:raise ValueError('Cannot resume an incomplete environment transition')
+            if digest(env.state())!=digest(row['state_before']):raise ValueError('Resume pre-state mismatch')
+            if not row['result']['audit'].get('protocol_rejection'):
+                call=row['history_output']['tool_calls'][0]
+                replay=env.execute(call['function']['name'],json.loads(call['function']['arguments']))
+                if digest(replay)!=digest(row['result']):raise ValueError('Resume tool result mismatch')
+            if digest(env.state())!=digest(row['state_after']):raise ValueError('Resume post-state mismatch')
+            messages.extend([deepcopy(row['history_output']),deepcopy(row['tool_message'])])
+        result['steps']=deepcopy(resume['steps'])
+        if env.done:
+            result.update(status='success' if env.success else 'finished',success=env.success)
+            env.close();return result
     try:
-        for index in range(max_decisions):
+        for index in range(len(result['steps']),max_decisions):
             before=deepcopy(env.state())
             try:output=client.complete(deepcopy(messages),deepcopy(env.tools))
             except Exception as exc:
-                result.update(status='api_error',error_type=type(exc).__name__);break
+                result.update(status='api_error',error_type=type(exc).__name__,error_info=deepcopy(getattr(exc,'info',{})));break
             try:
                 calls=validate_response(output)
                 if len(calls)!=1:raise ValueError('Choose exactly one available tool call')
