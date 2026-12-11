@@ -9,7 +9,7 @@ RELATIVE=('left','right','forward','pickup','toggle')
 ABSOLUTE=(*DIRECTIONS,'pickup',*(f'toggle_{d}' for d in DIRECTIONS))
 KEY_IDS=('1','2','3','4','M')
 EXPLICIT_PICKUP=('Pick up the specified key ID from your CURRENT tile into inventory. '
- 'Use the key ID shown in the observation (for example 1 or M), not a color name. '
+ 'Use the key ID shown in the observation as a JSON string (for example {"key":"1"} or {"key":"M"}), not a number or color name. '
  'The selected key must be underfoot; selecting another key has no effect. You may hold multiple keys.')
 EXPLICIT_TOGGLE=('Unlock and open, or open/close, the adjacent door using the explicitly selected key ID. '
  'A locked door requires a held key: either its matching ordinary key, which is consumed, or a master key, which is reusable for any door. '
@@ -41,8 +41,8 @@ def tools_for(mode,reusable_master=True,six_tools=True,*,explicit_keys=False,key
  if explicit_keys:
   if not reusable_master or not six_tools:raise ValueError('Explicit keys require the v7 reusable-master contract')
   ids=list(KEY_IDS if key_ids is None else key_ids)
-  key={'type':'string','enum':ids,'description':'Key ID from the map legend, underfoot or inventory.'}
-  use_key={'type':'string','enum':[*ids,'none'],'description':'Held key ID for unlocking; none only for an already-unlocked door.'}
+  key={'type':'string','enum':ids,'description':'String key ID from the map legend, underfoot or inventory; use \"1\", not 1.'}
+  use_key={'type':'string','enum':[*ids,'none'],'description':'String key ID for unlocking (for example \"1\", not 1); \"none\" only for an already-unlocked door.'}
   toggle=EXPLICIT_COLOR_TOGGLE if tool_wording=='color-only' else EXPLICIT_TOGGLE
   if mode=='relative':
    result=tool('step','left/right turn 90 degrees in place; forward moves one tile in the facing direction. '+MOVE+' pickup: '+EXPLICIT_PICKUP+' toggle: '+toggle+' The door must be directly ahead. Include key only for pickup or toggle; omit key for left, right or forward.',

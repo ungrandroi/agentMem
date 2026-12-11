@@ -36,7 +36,7 @@ class RegistryTests(unittest.TestCase):
   self.assertEqual(e.remaining,{'A'})
  def test_observer_cap_is_not_task_success(self):
   class Client:
-   def complete(self,messages,tools):return {'role':'assistant','content':'No action'}
+   def complete(self,messages,tools):return {'role':'assistant','content':None,'tool_calls':[{'id':'bad','type':'function','function':{'name':'read','arguments':'{"file": 1}'}}]}
   r=run(create('publish'),Client(),max_decisions=2)
   self.assertEqual(r['status'],'observer_cap');self.assertFalse(r['success']);self.assertEqual(len(r['steps']),2)
   self.assertIn('replay_config',r);self.assertIn('source_sha256',r)
@@ -74,7 +74,7 @@ class RegistryTests(unittest.TestCase):
    def __init__(self):self.inputs=[]
    def complete(self,messages,tools):
     self.inputs.append(messages);i=len(self.inputs)
-    if i==1:return {'role':'assistant','content':'give up'}
+    if i==1:return {'role':'assistant','content':None,'tool_calls':[{'id':'1','type':'function','function':{'name':'read','arguments':'{"file":1}'}}]}
     name,args=('edit',{'file':'A','content':2}) if i==2 else ('publish',{'file':'A'})
     return {'role':'assistant','reasoning':'test reasoning','content':None,'tool_calls':[{'id':str(i),'type':'function','function':{'name':name,'arguments':json.dumps(args)}}]}
   c=Client();r=run(create('publish'),c,max_decisions=4);self.assertEqual(r['status'],'success');self.assertEqual(len(r['steps']),3)

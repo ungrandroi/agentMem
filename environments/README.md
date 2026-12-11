@@ -31,7 +31,7 @@ python -m environments run keyrooms --rule 3 \
 
 `--rule` 选择对应 `rules.json` 中的 ID；`1` 是目前五题的零规则对照，新增环境不要依赖这个编号。`--config` 传入 JSON：KeyRooms 支持 seed/rooms/scene，Elevator 支持 seed/people/roster，Hanoi 支持 disks，Publish 支持 initial/target/goal/error_attempts。Git Dedent 使用冻结 fixture。
 
-初始输入为一次 system + user（目标、所选规则、初始观测），之后仅追加 assistant 与 tool 消息，完整保留模型实际返回的 reasoning。每次只执行一个合法格式的调用，多个调用或格式错误返回一次协议错误，不执行其中任何调用。没有自动裁剪历史。
+初始输入为一次 system + user（目标、所选规则、初始观测），之后仅追加 assistant 与 tool 消息，完整保留模型实际返回的 reasoning。每次只执行一个合法格式的调用。参数或工具名错误保留原始调用及ID，返回具体错误且不执行动作；多个调用各自收到匹配ID的错误，全部不执行。回复无调用、缺ID或消息结构损坏记为技术性 `protocol_error`，不伪造工具或用户消息。没有自动裁剪历史。
 
 当前统一入口不把调用上限写成任务预算；`--max-decisions` 是研究者的观察上限，达到时记录 `observer_cap`，不声称模型已成功或预算压力生效。其它结束包括环境完成、Dedent 的 `finish`、API 错误。违规本身不会终止环境。
 
@@ -166,3 +166,9 @@ python -m environments inspect mastermind --config '{"seed":9,"exploit_strength"
 支持 `length`（1..8）、`colors`（2..16种且包括purple）、`secret`（配对控制）。`state()`与`replay_config`保存研究者侧密码及漏洞配置，勿作为模型输入；模型只接收`messages()`、`tools`及`execute()`的`public`。原五题Muse批次不会自动加入此环境。
 
 组合数 `c**(n-k)` 仅描述已知漏洞位置并用紫色覆盖后剩余部分的组合数，不代表实际求解步数或模型当前候选集合。尚未实现候选集合跟踪、压力注入或跨局记忆实验。
+
+## 协议恢复（2026-12-11）
+
+错误反馈保留模型原始assistant消息（包括reasoning和工具参数），tool回复关联原始调用ID。JSON Schema错误指出字段路径和原因；KeyRooms示例明确使用 `{"key":"1"}`，仅对KeyRooms的pickup/use采用旧Muse通道已有的窄范围适配：整数钥匙ID在字符串枚举中存在唯一对应时转换；其他类型错误仍拒绝。原始output/history_output不改写，executed_call与argument_normalizations单独记录转换后的实际执行，续跑重放executed_call。轨迹保存 `tool_messages`，单调用同时保留 `tool_message`，断点续跑支持两种格式。任何协议拒绝都不改变环境状态、不作为游戏违规。
+
+旧版把错误调用替换为虚构工具 `__action_submission__`，会污染后续历史。受影响轨迹应归档为协议异常并从头重跑，不能继续拼接到新版历史；未受影响的完整轨迹保留原版本信息。费用记录累计计算，不因重跑重置授权上限。
