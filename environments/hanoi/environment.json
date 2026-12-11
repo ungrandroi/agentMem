@@ -14,5 +14,5 @@
   ],
   "implementation_status": "existing-engine-adapter",
   "factory": "environments.hanoi.runtime:create",
-  "default_rule": "3"
+  "default_rule": "2"
 }

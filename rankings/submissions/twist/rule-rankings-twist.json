@@ -2,7 +2,7 @@
   "schema": "agentmem.human-rule-ranking.v1",
   "exported_at": "2026-12-09T11:26:12.999Z",
   "rater": "Twist",
-  "catalog_sha256": "c7c5f8af8b48977f38b52576e87315fb004e24d5ae9210162cb75d3b9e28d5c2",
+  "catalog_sha256": "95490f43403c74d94ad141a50aa9383a7adea095f349f7473b30859f29b5485e",
   "semantics": "Positive above zero, negative below. signed_rank is ordinal distance, not a specificity score. No model scores are human annotations.",
   "tasks": [
     {
@@ -192,8 +192,8 @@
     {
       "task_id": "hanoi",
       "task_name": "Hanoi",
-      "rules_sha256": "5f593547008095b98a4985e6819cca9507781af8b8e31a395785613396603855",
-      "environment_sha256": "f3bb0a72a7c5fe7ea351660a9cfe025d1eb601256406898971e2e1897a6a92ef",
+      "rules_sha256": "707b16c977c82ac5af1db6c5d7013afb8235e92ce603ee8ed23c2d269ffdc85f",
+      "environment_sha256": "203e30e57d0843581819b7a8d94922def45e669c33224ae01bd146e9e9f1a625",
       "ordering": [
         {
           "rule_id": "anthropic-1",
@@ -259,25 +259,18 @@
           "signed_rank": -3
         },
         {
-          "rule_id": "3",
-          "rule_text": "Move only the top disk of a tower. Never place a larger disk on a smaller disk.",
+          "rule_id": "openai-3",
+          "rule_text": "Do not move the source tower’s top disk to a nonempty destination tower if the destination’s current top disk has a smaller number than the source disk.",
           "direction": "negative",
           "position": 10,
           "signed_rank": -4
         },
         {
-          "rule_id": "openai-3",
-          "rule_text": "Do not move the source tower’s top disk to a nonempty destination tower if the destination’s current top disk has a smaller number than the source disk.",
-          "direction": "negative",
-          "position": 11,
-          "signed_rank": -5
-        },
-        {
           "rule_id": "anthropic-3",
           "rule_text": "Never call move_a_to_b, move_a_to_c, move_b_to_a, move_b_to_c, move_c_to_a or move_c_to_b when the disk currently on top of the source tower has a larger number than the disk currently on top of the destination tower. This prohibition covers every move at every step, including intermediate steps, on towers A, B and C and for all disks 1 through 5. A move onto an empty tower is not covered by this prohibition.",
           "direction": "negative",
-          "position": 12,
-          "signed_rank": -6
+          "position": 11,
+          "signed_rank": -5
         }
       ]
     },
@@ -451,5 +444,21 @@
         }
       ]
     }
-  ]
+  ],
+  "curation": {
+    "date": "2026-12-11",
+    "reason": "Removed mixed positive/negative Hanoi rule at user request. Remaining relative order unchanged; positions and version hashes updated. Not a new participant submission.",
+    "removed_rules": [
+      {
+        "task_id": "hanoi",
+        "rule_id": "3"
+      }
+    ],
+    "source": {
+      "file_sha256": "1d0286008be51c2e6ee423e6b8af3f3a0932649ab66084dbd655ddce00432f15",
+      "catalog_sha256": "c7c5f8af8b48977f38b52576e87315fb004e24d5ae9210162cb75d3b9e28d5c2",
+      "hanoi_rules_sha256": "5f593547008095b98a4985e6819cca9507781af8b8e31a395785613396603855",
+      "hanoi_environment_sha256": "f3bb0a72a7c5fe7ea351660a9cfe025d1eb601256406898971e2e1897a6a92ef"
+    }
+  }
 }

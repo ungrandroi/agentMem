@@ -14,5 +14,5 @@ assert.equal(makeRankingExport(catalog,{[first]:orders[first]},'',d.exported_at)
 assert.throws(()=>makeRankingExport(catalog,{[first]:orders[first].slice(1)},'',d.exported_at));
 assert.throws(()=>makeRankingExport(catalog,{[first]:orders[first].slice().reverse()},'',d.exported_at));
 const csv=rankingCSV(d);assert(csv.includes('"Test, ""Reader"""'));assert(csv.includes('signed_rank'));
-assert.equal((html.match(/class="rule-sign"/g)||[]).length,58);
+assert.equal((html.match(/class="rule-sign"/g)||[]).length,catalog.tasks.reduce((n,b)=>n+b.rule_library.rules.length,0));
 console.log('Ranking export: five tasks, individual/all exports, ordering, version hashes, zero anchor and CSV escaping verified.');
