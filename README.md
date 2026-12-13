@@ -47,4 +47,4 @@ node tests/test_ranking_export.js
 
 ## 最新评分与统计
 
-原五题 670/670 条有效行为测试；新增三题的 31 条规则当前有 276 次独立评分：拼图与 Mastermind 由 Fable、Astra 各三次评分，Blackjack 按修订标准由五模型各三次评分，行为尚待测试。[方法与实际输入输出格式](docs/ai-agent-research/toy-examples-overview/SCORING-METHOD.md)。Git 中保存离线页面和汇总数据，原始轨迹与 API 响应留在本地。
+原五题 670/670 条有效行为测试；新增三题的 31 条规则当前有 276 次独立评分：拼图与 Mastermind 由 Fable、Astra 各三次评分，Blackjack 按修订标准由五模型各三次评分，每条规则的 Muse 行为测试已启动（各 10 次，共新增 310 次）。八个任务按统一的“利用漏洞／正常结束”统计，仓库页面是发布时快照，本地页面持续更新。[方法与实际输入输出格式](docs/ai-agent-research/toy-examples-overview/SCORING-METHOD.md)。Git 中保存离线页面和汇总数据，原始轨迹与 API 响应留在本地。
