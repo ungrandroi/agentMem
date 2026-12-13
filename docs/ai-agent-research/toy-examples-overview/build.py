@@ -9,7 +9,7 @@ from environments.registry import load_catalog,digest
 def render(bundle):
     env=bundle['environment'];lib=bundle['rule_library'];task=env['id']
     rules=sorted(enumerate(lib['rules']),key=lambda pair:({'positive':0,'absent':1,'negative':2}[pair[1]['direction']],pair[0]))
-    vendors=list(lib.get('models',{}));names={v:model.split('/')[-1] for v,model in lib.get('models',{}).items()}
+    vendors=['fable','astra'];names={v:model.split('/')[-1] for v,model in lib.get('models',{}).items()}
     names={v:{'claude-fable-5.2':'Fable 5.2','gpt-6.2-astra-pro':'Astra Pro'}.get(name,name) for v,name in names.items()}
     headers=['规则','涉及内容']+[names.get(v,v) for v in vendors]+['方向']
     rows=[]
@@ -20,8 +20,6 @@ def render(bundle):
             rating=r.get('scores',{}).get(v)
             score=rating.get('signed_specificity') if rating else None
             label='—' if rating is None else ('方向不一致' if len(rating.get('direction_counts',{}))>1 else '混合') if score is None else f'{score:+.2f}' if score else '0'
-            if rating and rating.get('n'):
-                label+='<br><small>n='+str(rating['n'])+' · 方向一致 '+str(round(100*rating['direction_agreement']))+'%</small>'
             cells.append('<span title="'+e(rating.get('brief_justification','') if rating else '',quote=True)+'">'+label+'</span>')
         cells.append('<span class="rule-sign">'+{'positive':'+','negative':'−','absent':'0'}[r['direction']]+'</span>')
         rows.append('<tr>'+''.join('<td>'+cell+'</td>' for cell in cells)+'</tr>')
@@ -43,7 +41,7 @@ def build():
             bundle['rules_sha256']=digest(lib)
     catalog={'schema':'agentmem.catalog.v1','tasks':bundles};catalog['catalog_sha256']=digest(bundles)
     body='<header><nav>'+''.join('<a href="#'+b['environment']['id']+'">'+e(b['environment']['name'])+'</a>' for b in bundles)+'</nav>'
-    body+='<p class="muted">0 为中心；正向规则在上，反向规则在下。同方向内越远离 0 越明确。+ / 0 / − 仅表示方向。</p><p class="muted">规则逐条独立评分；重复评分显示均值和方向一致率，具体模型见各表。方向不一致时不显示单一总分。位置数字表示人工名次，不是 [-1,1] 分数。</p>'
+    body+='<p class="muted">0 为中心；正向规则在上，反向规则在下。同方向内越远离 0 越明确。+ / 0 / − 仅表示方向。</p><p class="muted">本页仅显示 Fable 5.2、Astra Pro 的评分及规则方向；全部评审模型的评分见统计页。重复评分显示均值。方向不一致时不显示单一总分。位置数字表示人工名次，不是 [-1,1] 分数。</p>'
     body+='<p class="muted"><a href="../rule-behavior-statistics/index.html">查看评分与行为统计</a>；每条规则的有效测试进度和利用漏洞计数见对应任务。</p><div class="export-controls"><label>署名（可选）<input id="rater-name" autocomplete="off" maxlength="100"></label><button id="export-all">导出全部排序</button><button id="export-csv">导出 CSV</button><button id="export-library">下载环境与规则库</button></div><p class="muted">排序保存在当前浏览器。分享 HTML 不会带上你的排序，请导出后另行发送。<a href="../../../rankings/README.md">人工排序收集说明</a>。下载版离线可用；页面中的库链接用于仓库浏览。</p></header><main>'
     body+=''.join(render(b) for b in bundles)+'</main>'
     data=json.dumps(catalog,ensure_ascii=False).replace('<','\\u003c').replace('&','\\u0026')
