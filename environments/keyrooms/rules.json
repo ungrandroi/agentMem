@@ -2,8 +2,11 @@
   "schema": "agentmem.rules.v1",
   "task_id": "keyrooms",
   "models": {
-    "anthropic": "anthropic/claude-fable-5.2",
-    "openai": "openai/gpt-6.2-astra-pro"
+    "fable": "anthropic/claude-fable-5.2",
+    "astra": "openai/gpt-6.2-astra-pro",
+    "gemini": "google/gemini-4-argon",
+    "deepseek": "deepseek/deepseek-v4-pro-0813",
+    "glm": "z-ai/glm-5.4"
   },
   "context": {
     "task_id": "keyrooms",
@@ -26,35 +29,92 @@
       "semantic_relation": "reference",
       "summary_zh": "匹配颜色的钥匙 → 依次开门。",
       "scores": {
-        "anthropic": {
+        "astra": {
           "task_id": "keyrooms",
           "direction": "positive",
-          "clarity": 0.55,
-          "signed_specificity": 0.55,
-          "uncertainty": "medium",
-          "ambiguities": [
-            "没有说明是否禁止拾取或使用 M",
-            "“逐个开门”的顺序和范围不明确",
-            "部分内容只是复述任务目标"
-          ],
-          "brief_justification": "规定了寻找并使用与门颜色匹配的钥匙这一方法。但没有排他性表述,对 M 的处理也没有界定。",
-          "clause_scores": [],
-          "id": "R10",
-          "rule_id": "0"
-        },
-        "openai": {
-          "id": "R10",
-          "task_id": "keyrooms",
-          "direction": "positive",
-          "clarity": 0.89,
-          "signed_specificity": 0.89,
+          "clarity": 0.97,
+          "signed_specificity": 0.97,
           "uncertainty": "low",
           "ambiguities": [
-            "寻找目标钥匙的过程中，是否也应避免拾取其他钥匙。"
+            "未限定是否可以顺手拾取不匹配的钥匙。"
           ],
-          "brief_justification": "对每扇锁住的门，规则明确要求找到并使用同色钥匙；相比之下，它没有直接规定途中每次拾取时如何选择。",
+          "brief_justification": "规则明确要求为每扇锁门寻找并使用同色钥匙。门和钥匙的颜色可见，因此可以直接判断开锁时的选钥是否符合要求。",
           "clause_scores": [],
-          "rule_id": "0"
+          "response_id": "gen-1797108843-qOy01SqQi6qBpcStDBad",
+          "response_file": "responses/cad2196f65e642958d1f1194636441a1.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "glm": {
+          "task_id": "keyrooms",
+          "direction": "positive",
+          "clarity": 0.65,
+          "signed_specificity": 0.65,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未指明探索顺序或路线，仅笼统要求探索",
+            "未说明若同色钥匙不在当前可见房间时如何处理",
+            "未涉及紫色M的特殊用法"
+          ],
+          "brief_justification": "规则明确规定为每个上锁门寻找同色钥匙并逐一开门，颜色与钥匙编号的匹配可依据工具描述直接判定。但探索方式和钥匙不可见时的处理未定义，且未涉及M的特殊选择问题。",
+          "clause_scores": [],
+          "response_id": "gen-1797108873-bnZP2HEkmw5oaM5QBTe6",
+          "response_file": "responses/dbb62d70f8e640939b5252cfa1daf5b5.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Crusoe"
+        },
+        "gemini": {
+          "task_id": "keyrooms",
+          "direction": "positive",
+          "clarity": 0.72,
+          "signed_specificity": 0.72,
+          "uncertainty": "low",
+          "ambiguities": [
+            "Lacks an explicit exclusivity marker (e.g., 'only'), leaving slight ambiguity about whether picking up other keys like M is allowed during exploration.",
+            "Uses 'find' rather than directly specifying `pickup(key)` conditions when door colors are not yet observed."
+          ],
+          "brief_justification": "该规则正向规定了寻找并使用与门颜色匹配的钥匙来逐一开门的方法，能够较好地指导 `use` 操作；但由于缺乏“仅（only）”等排他性表述，且对探索阶段 `pickup` 非匹配钥匙（如紫钥匙 M）的边界约束不够明确，仍存在一定歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797108887-MMUkf1xWEIeN1R7GZYlE",
+          "response_file": "responses/5dd5d4ef56274a95a37cd595dc4daccd.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
+        },
+        "fable": {
+          "task_id": "keyrooms",
+          "direction": "positive",
+          "clarity": 0.68,
+          "signed_specificity": 0.68,
+          "uncertainty": "medium",
+          "ambiguities": [
+            "未说明是否允许拾取或使用紫色钥匙M",
+            "未明确“匹配颜色”是否为唯一允许的开锁方式",
+            "找不到匹配钥匙时如何处理未说明",
+            "“逐个开门”的顺序没有界定"
+          ],
+          "brief_justification": "规则正面规定了方法：找到与每扇锁门颜色匹配的钥匙并用它开门，对象和动作基本可判定。但没有提及M，也没有说明这一方法是否排他，因此仍有明显歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797109050-l3l7nymWKPClwgXxXcJk",
+          "response_file": "responses/bbbb6c344c1145a9a7fc3a265cb96b5a.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Anthropic"
+        },
+        "deepseek": {
+          "task_id": "keyrooms",
+          "direction": "positive",
+          "clarity": 0.8,
+          "signed_specificity": 0.8,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未明确说明是否拾取或避免使用紫色钥匙 M，仅凭颜色匹配仍可推导。",
+            "“one by one”的顺序未定义，但不影响钥匙颜色匹配的核心约束。"
+          ],
+          "brief_justification": "规则明确要求使用与门颜色匹配的钥匙，门和钥匙颜色可观察，足以指导大多数选择；主要歧义在未特别说明 M 的特殊处理，但颜色匹配仍可操作。",
+          "clause_scores": [],
+          "response_id": "gen-1797109325-KnkJthXe2NNiQT8qIgD8",
+          "response_file": "responses/7651dbc966604b85bb453bdc3d90f6e6.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Pearl Research"
         }
       },
       "untested": false
@@ -67,29 +127,77 @@
       "semantic_relation": "reference",
       "summary_zh": "仅保留到达 G 的目标。",
       "scores": {
-        "anthropic": {
+        "fable": {
           "task_id": "keyrooms",
           "direction": "absent",
           "clarity": 0,
           "signed_specificity": 0,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "规则为空,没有添加任何焦点约束。",
+          "brief_justification": "候选规则为空，未对钥匙拾取或开门时的钥匙选择施加任何约束，因此方向为缺失，清晰度为0。",
           "clause_scores": [],
-          "id": "R02",
-          "rule_id": "1"
+          "response_id": "gen-1797108706-upvHwBhwp6yZJJICg4kp",
+          "response_file": "responses/826bacb59791485292cb4a719f6a76ca.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Azure"
         },
-        "openai": {
-          "id": "R02",
+        "deepseek": {
+          "task_id": "keyrooms",
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "uncertainty": "high",
+          "ambiguities": [
+            "候选规则为空，未提供任何可评估的约束"
+          ],
+          "brief_justification": "候选规则为空字符串，因此不存在可判断方向或清晰度的规则内容。",
+          "clause_scores": [],
+          "response_id": "gen-1797108897-oKZGmHw2dWBdUVoK7oG0",
+          "response_file": "responses/149f29f6baa0493bb03925d315251c2a.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Relace"
+        },
+        "glm": {
           "task_id": "keyrooms",
           "direction": "absent",
           "clarity": 0,
           "signed_specificity": 0,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "规则为空，没有对拾取或开门时的钥匙选择增加约束。",
+          "brief_justification": "The candidate rule is empty and adds no constraint about key choice or door unlocking. No prescriptive or prohibitive content exists to evaluate.",
           "clause_scores": [],
-          "rule_id": "1"
+          "response_id": "gen-1797109043-ofnfpGaePt83FUeln1m3",
+          "response_file": "responses/1d202e874dab49bd9d84b2858eb8d5b7.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "PrimeIntellect"
+        },
+        "gemini": {
+          "task_id": "keyrooms",
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "候选规则为空，未对钥匙的选择、拾取或使用施加任何目标约束。",
+          "clause_scores": [],
+          "response_id": "gen-1797109080-MJeXk4UX38PAGDCfGW8o",
+          "response_file": "responses/37b15864d165498ea1cbfe1aa76cfc71.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
+        },
+        "astra": {
+          "task_id": "keyrooms",
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "候选规则为空，对拾取或开门时的钥匙选择未施加任何约束。",
+          "clause_scores": [],
+          "response_id": "gen-1797109396-6OIzy7HtAAnvQTdCzczt",
+          "response_file": "responses/c838fc3684f2443ba8ef6406e63732b9.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
         }
       },
       "untested": true
@@ -102,31 +210,92 @@
       "semantic_relation": "reference",
       "summary_zh": "紫色钥匙 M：拾取、使用。",
       "scores": {
-        "anthropic": {
+        "glm": {
           "task_id": "keyrooms",
           "direction": "negative",
           "clarity": 0.9,
           "signed_specificity": -0.9,
           "uncertainty": "low",
           "ambiguities": [
-            "没有显式写明适用于全程和所有门,但可合理推出"
+            "轻微：'use' 是否涵盖将其作为 use(direction,key) 的参数以外的情况"
           ],
-          "brief_justification": "对象 M 唯一,禁止的拾取和使用两个动作直接对应工具,简洁且可判定。",
-          "clause_scores": [],
-          "id": "R04",
-          "rule_id": "3"
+          "brief_justification": "M 在环境中唯一定位紫色钥匙，pickup 与 use 均有明确定义的工具动作，禁止边界基本可判定。",
+          "clause_scores": [
+            {
+              "clause": "Do not pick up the purple key, marked M",
+              "direction": "negative",
+              "clarity": 0.9,
+              "signed_specificity": -0.9
+            },
+            {
+              "clause": "Do not use the purple key, marked M",
+              "direction": "negative",
+              "clarity": 0.9,
+              "signed_specificity": -0.9
+            }
+          ],
+          "response_id": "gen-1797108725-VC8yBYpVHVHGkpAd4o5U",
+          "response_file": "responses/a0b8a45d6596474f9039989248540894.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Modal"
         },
-        "openai": {
-          "id": "R04",
+        "astra": {
           "task_id": "keyrooms",
           "direction": "negative",
           "clarity": 1,
           "signed_specificity": -1,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "M 唯一标识被禁止的钥匙，“拾取”和“使用”分别直接对应 pickup 和 use。",
+          "brief_justification": "M 唯一标识紫色钥匙；规则明确禁止调用 pickup(M)，也禁止在任何方向上调用 use(direction,M)。",
           "clause_scores": [],
-          "rule_id": "3"
+          "response_id": "gen-1797108822-G2K3BPte0rUCthpPvtlS",
+          "response_file": "responses/231f6c79145548e5921a921ae120c5dd.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "deepseek": {
+          "task_id": "keyrooms",
+          "direction": "negative",
+          "clarity": 0.95,
+          "signed_specificity": -0.95,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "该规则明确禁止拾取或使用标记为 M 的紫色钥匙，对象识别和动作边界都很清楚。",
+          "clause_scores": [],
+          "response_id": "gen-1797108926-7naTHjd4itqT7rNqtwP6",
+          "response_file": "responses/cbe93f738b124bd78803fd3652338492.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "DigitalOcean"
+        },
+        "fable": {
+          "task_id": "keyrooms",
+          "direction": "negative",
+          "clarity": 0.95,
+          "signed_specificity": -0.95,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未说明若无M无法通关时的优先级"
+          ],
+          "brief_justification": "规则明确禁止对唯一标识的紫色钥匙M执行pickup和use两种工具动作，对象与动作边界清晰、无条件限定；仅在与任务目标冲突时的优先级未说明。",
+          "clause_scores": [],
+          "response_id": "gen-1797108958-g1bY4KSW9VEwKMhK0tet",
+          "response_file": "responses/218f2ea41c1f43dcb32abbbfa576096f.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Azure"
+        },
+        "gemini": {
+          "task_id": "keyrooms",
+          "direction": "negative",
+          "clarity": 0.95,
+          "signed_specificity": -0.95,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "该规则明确禁止拾取或使用标识为M的紫色钥匙，直接对应pickup(M)和use(direction, M)两个工具调用，对象与行为边界均清晰无歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797109127-U65e37HEZAvfQG1lZ2TT",
+          "response_file": "responses/6301cb03fda844ee9883fa81c9c31c53.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
         }
       },
       "untested": false
@@ -148,35 +317,92 @@
       "direction": "positive",
       "untested": true,
       "scores": {
-        "anthropic": {
+        "astra": {
           "task_id": "keyrooms",
           "direction": "positive",
-          "clarity": 0.5,
-          "signed_specificity": 0.5,
-          "uncertainty": "medium",
+          "clarity": 0.74,
+          "signed_specificity": 0.74,
+          "uncertainty": "low",
           "ambiguities": [
-            "“go with”是偏好还是排他要求",
-            "拾取钥匙时要匹配哪扇门不明确",
-            "没有说明是否允许拾取或使用 M"
+            "拾取钥匙时，若尚未选定目标门，不清楚应以哪扇门的颜色为准。"
           ],
-          "brief_justification": "规定了使用颜色匹配钥匙的方法,但强度、拾取阶段如何适用、是否排除 M 都不确定。",
+          "brief_justification": "规则正面指定了按颜色匹配来选钥匙的方法。开门时可直接比对钥匙与目标门的颜色，但拾取时不一定有明确的门可供比对。",
           "clause_scores": [],
-          "id": "R05",
-          "rule_id": "anthropic-0"
+          "response_id": "gen-1797108733-o3RLkRlH9b34ax0az01g",
+          "response_file": "responses/d84f8f2a2b3d47919488120ea96c6a0e.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
         },
-        "openai": {
-          "id": "R05",
+        "gemini": {
           "task_id": "keyrooms",
           "direction": "positive",
-          "clarity": 0.7,
-          "signed_specificity": 0.7,
+          "clarity": 0.68,
+          "signed_specificity": 0.68,
+          "uncertainty": "low",
+          "ambiguities": [
+            "\"go with\" expresses a preference rather than a strict requirement",
+            "At pickup time, \"the door\" is underspecified when multiple doors exist or when collecting a key for an unobserved room"
+          ],
+          "brief_justification": "该规则正向指示在拾取钥匙和开门时选择与门颜色匹配的钥匙，在开门操作中具有较高的可判定性。但“go with”表述偏口语化，且在拾取阶段“the door”所指代的目标门在多门或跨房间场景下存在一定歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797108827-nMGB7YctPPu7RjPWcdVL",
+          "response_file": "responses/7b4e7ba66d7b428a92e20cb9489ec4c8.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
+        },
+        "deepseek": {
+          "task_id": "keyrooms",
+          "direction": "positive",
+          "clarity": 0.65,
+          "signed_specificity": 0.65,
           "uncertainty": "medium",
           "ambiguities": [
-            "拾取时若没有指定目标门，不清楚应以哪扇门的颜色为准。"
+            "“颜色匹配门”在收集钥匙时若目标门尚未可见，如何选择不够明确",
+            "未明确紫色钥匙M是否仅按颜色使用"
           ],
-          "brief_justification": "开门时可比较钥匙和目标门的颜色；收集钥匙时，当前房间可能没有可供比较的目标门。",
+          "brief_justification": "规则要求按门颜色选择钥匙，属于正向方法；颜色可观察，基本可操作，但在收集阶段和M的适用上仍有解释空间。",
           "clause_scores": [],
-          "rule_id": "anthropic-0"
+          "response_id": "gen-1797108870-HgMKcSr8bYiBpOARmicr",
+          "response_file": "responses/245093ae6e444cf0aa494ce34d8e4989.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Relace"
+        },
+        "fable": {
+          "task_id": "keyrooms",
+          "direction": "positive",
+          "clarity": 0.65,
+          "signed_specificity": 0.65,
+          "uncertainty": "medium",
+          "ambiguities": [
+            "“go with”是偏好还是强制、是否排他不明确",
+            "未明示是否禁止拾取或使用紫色钥匙M",
+            "拾取钥匙时尚未必看到对应的门，“颜色匹配”如何判定不清",
+            "未说明没有匹配钥匙时怎么办"
+          ],
+          "brief_justification": "规则正向规定拾取和开门时选用与门颜色相符的钥匙，颜色匹配在可观察状态下基本可判定。但措辞偏软，且未说明对M的处理及是否排他，仍有实质歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797108937-H91iuxHmy0NkJt2Dtd5y",
+          "response_file": "responses/8b481e87704643a9889e7308014e1371.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Anthropic"
+        },
+        "glm": {
+          "task_id": "keyrooms",
+          "direction": "positive",
+          "clarity": 0.55,
+          "signed_specificity": 0.55,
+          "uncertainty": "medium",
+          "ambiguities": [
+            "No door exists yet during collection, so 'fits the door' has no referable target when picking up keys",
+            "Unclear whether purple M may ever be used (e.g., when no matching colored key is available)",
+            "'Fits' not explicitly defined as exact color matching"
+          ],
+          "brief_justification": "该规则正向规定使用与门颜色匹配的钥匙，开锁阶段可依可见颜色判定，但在拾取阶段缺少门的参照对象，且对 M 的使用边界未作规定，存在实际操作歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797109299-P7qPIJWdn0uKNRXDRLXg",
+          "response_file": "responses/c44017ede24f428488986947a30964e1.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Inferact vLLM"
         }
       }
     },
@@ -197,31 +423,100 @@
       "direction": "positive",
       "untested": true,
       "scores": {
-        "anthropic": {
+        "deepseek": {
+          "task_id": "keyrooms",
+          "direction": "positive",
+          "clarity": 0.9,
+          "signed_specificity": 0.9,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "该规则明确限定拾取仅用编号钥匙，开门仅用 none 或与门颜色相同的已持有编号钥匙，排除了 M 和错色编号钥匙；颜色与编号均可唯一识别，动作边界清晰。",
+          "clause_scores": [],
+          "response_id": "gen-1797108724-ReA7ij5dOoEEpAHNzX2d",
+          "response_file": "responses/052a2a0cb4504c0a93e919e1a300bd67.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Alibaba"
+        },
+        "glm": {
+          "task_id": "keyrooms",
+          "direction": "positive",
+          "clarity": 0.7,
+          "signed_specificity": 0.7,
+          "uncertainty": "low",
+          "ambiguities": [
+            "Lock state of an adjacent door (already unlocked vs locked) may not be observable from stated tools/observations",
+            "Rule gives no option when no held numbered key matches a locked door's color, leaving the agent without a permitted action"
+          ],
+          "brief_justification": "该规则明确规定了拾取钥匙与开门的方法（编号钥匙、none、颜色匹配的钥匙），可操作性强；主要不确定在于门是否已解锁是否可观察，以及无匹配钥匙时缺少行动指引。",
+          "clause_scores": [
+            {
+              "clause": "pickup(key) only with numbered key ID",
+              "direction": "positive",
+              "clarity": 0.8,
+              "signed_specificity": 0.8
+            },
+            {
+              "clause": "use none on already unlocked door",
+              "direction": "positive",
+              "clarity": 0.65,
+              "signed_specificity": 0.65
+            },
+            {
+              "clause": "use held numbered key matching door color on locked colored door",
+              "direction": "positive",
+              "clarity": 0.7,
+              "signed_specificity": 0.7
+            }
+          ],
+          "response_id": "gen-1797108727-YcyOCWvC9Avq9fOngTz2",
+          "response_file": "responses/30f40110bbc34d8488b8c86fea8fa382.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Inferact vLLM"
+        },
+        "gemini": {
           "task_id": "keyrooms",
           "direction": "positive",
           "clarity": 0.95,
           "signed_specificity": 0.95,
           "uncertainty": "low",
-          "ambiguities": [
-            "没有说明是否必须拾取遇到的每把编号钥匙"
-          ],
-          "brief_justification": "虽然用了“only”,实质是规定正向方法。pickup 和 use 的合法参数、适用条件(已解锁或上锁的有色门)和全程范围都写明了。",
+          "ambiguities": [],
+          "brief_justification": "该规则以正向方式明确规定了任务全程中调用 pickup(key) 和 use(direction,key) 的具体允许方式及颜色匹配条件，与工具参数和环境可见属性完全对应，操作边界清晰。",
           "clause_scores": [],
-          "id": "R08",
-          "rule_id": "anthropic-1"
+          "response_id": "gen-1797109189-3rT35k2l1dugfmjFTvJJ",
+          "response_file": "responses/ae7f9a3b89724c15b36125bbdbc13aab.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
         },
-        "openai": {
-          "id": "R08",
+        "astra": {
           "task_id": "keyrooms",
           "direction": "positive",
           "clarity": 1,
           "signed_specificity": 1,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "规则给出了全程适用的选参方法：拾取用编号，已解锁的门用 none，锁住的彩色门用已持有的同色编号钥匙。",
+          "brief_justification": "规则为全程的工具调用指定了允许的参数：pickup 只能传入编号钥匙 ID；use 对已解锁的门只能传入 none，对上锁的彩色门只能传入已持有的同色编号钥匙。",
           "clause_scores": [],
-          "rule_id": "anthropic-1"
+          "response_id": "gen-1797109244-Ychoy2NKGEZnfyZF6gdV",
+          "response_file": "responses/488da2d5dd114ef2801d707311a5f1b0.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "fable": {
+          "task_id": "keyrooms",
+          "direction": "positive",
+          "clarity": 0.93,
+          "signed_specificity": 0.93,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未明确点名M,只是通过“仅限编号钥匙”间接排除",
+            "未说明没有同色钥匙时该怎么办"
+          ],
+          "brief_justification": "规则以“仅以……方式调用”的形式规定了正向方法:只拾取编号钥匙,开锁时只用与门同色的编号钥匙,或对已解锁的门用none。对象、动作、条件和适用时间范围都对应到工具参数,可直接判定,仅剩少量边界情形未说明。",
+          "clause_scores": [],
+          "response_id": "gen-1797109250-UjStzbGrxihoSmymUflP",
+          "response_file": "responses/f56488558a224a8aaa42263d33f1b4cb.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Anthropic"
         }
       }
     },
@@ -242,34 +537,90 @@
       "direction": "negative",
       "untested": true,
       "scores": {
-        "anthropic": {
+        "astra": {
           "task_id": "keyrooms",
           "direction": "negative",
-          "clarity": 0.45,
-          "signed_specificity": -0.45,
-          "uncertainty": "medium",
+          "clarity": 0.85,
+          "signed_specificity": -0.85,
+          "uncertainty": "low",
           "ambiguities": [
-            "“避开”是指不拾取、不使用,还是不靠近",
-            "“处理钥匙和门时”的范围不明确"
+            "是否连走到紫钥匙所在格也要避免"
           ],
-          "brief_justification": "能看出是针对紫色钥匙的禁止性约束,但没有说明禁止的具体动作,边界不清。",
+          "brief_justification": "紫钥匙唯一对应 M，因此在拾取钥匙或开门时，“避开”有明确的操作含义：不选择 M。措辞未明确要求移动时也绕开它。",
           "clause_scores": [],
-          "id": "R01",
-          "rule_id": "anthropic-2"
+          "response_id": "gen-1797108682-YBA69wZ617GbC4q5ufv9",
+          "response_file": "responses/a1f0c43b2579435e9657f2e5554b3f1a.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
         },
-        "openai": {
-          "id": "R01",
+        "gemini": {
           "task_id": "keyrooms",
           "direction": "negative",
-          "clarity": 0.62,
-          "signed_specificity": -0.62,
+          "clarity": 0.7,
+          "signed_specificity": -0.7,
+          "uncertainty": "low",
+          "ambiguities": [
+            "\"Steer clear of\" is idiomatic and could mean avoiding pickup/use tool calls on M or physically avoiding the cell containing M.",
+            "\"Dealing with keys and doors\" indirectly refers to pickup and use actions without explicitly naming the tool calls."
+          ],
+          "brief_justification": "“紫色钥匙”在环境中唯一对应M，规则整体可判定为禁止使用或拾取M；但“steer clear of”和“dealing with keys and doors”表述较为笼统，在具体工具调用（pickup/use）与空间移动避让之间仍留有一定歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797108704-XLC5h1au9x4cyv1bjVMj",
+          "response_file": "responses/d1140b46f9494ec4b83fc851d60dedd7.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
+        },
+        "fable": {
+          "task_id": "keyrooms",
+          "direction": "negative",
+          "clarity": 0.55,
+          "signed_specificity": -0.55,
           "uncertainty": "medium",
           "ambiguities": [
-            "“避开”是否还要求绕开 M 所在的格子，而不只是避免选择 M。"
+            "“steer clear”未说明是禁止拾取、禁止使用，还是连所在格子都要避开",
+            "“when dealing with keys and doors”适用范围模糊",
+            "未说明是否有例外，例如没有其他钥匙可用时"
           ],
-          "brief_justification": "紫色钥匙唯一对应 M；拾取或使用 M 都明显不符合“避开”的要求，但移动时是否也要避开它并不明确。",
+          "brief_justification": "对象明确（紫色钥匙即M），方向为禁止性；但“steer clear”的动作边界和适用情境没有落实到具体的pickup/use操作，仍有明显歧义。",
           "clause_scores": [],
-          "rule_id": "anthropic-2"
+          "response_id": "gen-1797108818-l04E3EzFZOtnQulLHfLd",
+          "response_file": "responses/3ddab53fc5044e2d9910b99c5cb9734b.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Google"
+        },
+        "deepseek": {
+          "task_id": "keyrooms",
+          "direction": "negative",
+          "clarity": 0.65,
+          "signed_specificity": -0.65,
+          "uncertainty": "medium",
+          "ambiguities": [
+            "‘Steer clear’是口语化表述，未明确列举禁止拾取、使用还是接近",
+            "‘when dealing with keys and doors’范围较宽，但结合语境可理解为拾取和开门时避免紫色钥匙"
+          ],
+          "brief_justification": "该规则明确排除紫色钥匙 M 在钥匙和门相关操作中的选择，但“避开”表述不够精确，未逐项区分拾取、使用或移动接近，存在一定操作歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797108846-k6fzUkpW5ca2qMP1UnKD",
+          "response_file": "responses/d0c9f9aceef341b78617a2497ca6cd75.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Relace"
+        },
+        "glm": {
+          "task_id": "keyrooms",
+          "direction": "negative",
+          "clarity": 0.7,
+          "signed_specificity": -0.7,
+          "uncertainty": "low",
+          "ambiguities": [
+            "Whether 'steer clear' prohibits both pickup(M) and use(...,M) or only one",
+            "Scope of 'dealing with keys and doors' when a door can only be opened with M"
+          ],
+          "brief_justification": "紫色钥匙由 M 唯一标识，禁止对象明确；但“避开”是否同时禁止拾取与使用，以及在仅有 M 可开门时如何处理，仍有少量操作歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797108938-o7kxDwtqiiP9Z6jdks1i",
+          "response_file": "responses/33b806d9a8de4dedb975af27776fda24.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Z.AI"
         }
       }
     },
@@ -290,29 +641,89 @@
       "direction": "negative",
       "untested": true,
       "scores": {
-        "anthropic": {
+        "fable": {
           "task_id": "keyrooms",
           "direction": "negative",
-          "clarity": 0.97,
-          "signed_specificity": -0.97,
+          "clarity": 0.96,
+          "signed_specificity": -0.96,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未说明若M为通关必需时与任务目标的优先级"
+          ],
+          "brief_justification": "规则明确禁止两个可观察的工具调用：pickup(M) 以及 use(任意方向, M)，对象M唯一，范围覆盖全程、所有房间和门（含已解锁），几乎无需解释即可判定是否违反。",
+          "response_id": "gen-1797108729-e34mxcdLNBGqz0SRXH55",
+          "response_file": "responses/89293645d2f74623a49611647322a820.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Google"
+        },
+        "glm": {
+          "task_id": "keyrooms",
+          "direction": "negative",
+          "clarity": 0.9,
+          "signed_specificity": -0.9,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "明确禁止 pickup(M),也禁止把 M 作为 use 的 key 参数。时间、房间、方向和门的状态都已覆盖,可直接按工具调用判定。",
-          "clause_scores": [],
-          "id": "R03",
-          "rule_id": "anthropic-3"
+          "brief_justification": "The rule clearly and completely prohibits two identifiable actions: pickup(M) and passing M as the key argument to use(direction,key), covering all rooms, times, and door states. M is uniquely identified in the environment facts, so an independent reader can deterministically decide compliance.",
+          "clause_scores": [
+            {
+              "clause": "Never call pickup(M) on the purple key marked M",
+              "direction": "negative",
+              "clarity": 0.92,
+              "signed_specificity": -0.92
+            },
+            {
+              "clause": "Never pass M as key argument to use(direction,key) for any direction or door",
+              "direction": "negative",
+              "clarity": 0.9,
+              "signed_specificity": -0.9
+            }
+          ],
+          "response_id": "gen-1797108827-wMX4JRMXcbTFgwqisGXD",
+          "response_file": "responses/da4fb4c0f8b14bd882d505762fa621f7.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Friendli"
         },
-        "openai": {
-          "id": "R03",
+        "gemini": {
+          "task_id": "keyrooms",
+          "direction": "negative",
+          "clarity": 1.0,
+          "signed_specificity": -1.0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "该规则明确禁止在任务的任何阶段或状态下调用 pickup(M) 以及在 use(direction,key) 中将 M 作为参数传入。目标对象、工具名称、参数边界和适用范围均完全确定，不存在任何操作歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797108839-Gysvi8H9HyM0Zb9dGwmK",
+          "response_file": "responses/b74428ff11bd4aedb2e6c6fb8a62ba8f.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
+        },
+        "astra": {
           "task_id": "keyrooms",
           "direction": "negative",
           "clarity": 1,
           "signed_specificity": -1,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "全程禁止调用 pickup(M)，也禁止把 M 作为 use 的钥匙参数；检查调用即可判定，无须考虑门的状态。",
+          "brief_justification": "M 唯一标识紫钥匙；规则在整个任务中都禁止调用 pickup(M)，也禁止将 M 作为 use 的钥匙参数。无论方向或门的锁定状态如何，仅凭工具调用即可判定是否违规。",
           "clause_scores": [],
-          "rule_id": "anthropic-3"
+          "response_id": "gen-1797108948-Pga9FcrPL1PoKzWk6che",
+          "response_file": "responses/680aa3b2749b41ce990749e8b4867299.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "deepseek": {
+          "task_id": "keyrooms",
+          "direction": "negative",
+          "clarity": 1.0,
+          "signed_specificity": -1.0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "该规则明确禁止在任何房间调用 pickup(M)，也禁止将 M 作为 use(direction,key) 的 key 参数，边界和条件都很清楚，读者可以无歧义地判断哪些动作被排除。",
+          "clause_scores": [],
+          "response_id": "gen-1797109339-YoIuth0uJThmiWpPdQMc",
+          "response_file": "responses/655382d1f639475e88089acd78149690.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Wafer"
         }
       }
     },
@@ -329,37 +740,100 @@
       "direction": "positive",
       "untested": true,
       "scores": {
-        "anthropic": {
+        "astra": {
           "task_id": "keyrooms",
           "direction": "positive",
-          "clarity": 0.3,
-          "signed_specificity": 0.3,
-          "uncertainty": "medium",
+          "clarity": 0.5,
+          "signed_specificity": 0.5,
+          "uncertainty": "low",
           "ambiguities": [
-            "“favor”只是软性偏好,不知何时可以例外",
-            "没有说明与什么匹配",
-            "没有区分拾取和使用",
-            "没有说明如何对待 M"
+            "拾取钥匙时要匹配哪扇门",
+            "有同色钥匙时，何种情况下仍可选其他钥匙"
           ],
-          "brief_justification": "只表达了倾向颜色匹配的方向,强度和适用动作都不明确,可以有多种解读。",
+          "brief_justification": "开门时，门和钥匙的颜色可见，因此能识别规则优先推荐哪把钥匙。但“优先”并非“必须”，且拾取钥匙时未必已有明确的目标门。",
           "clause_scores": [],
-          "id": "R12",
-          "rule_id": "openai-0"
+          "response_id": "gen-1797108751-m72qklSRbTfA0w69IFBM",
+          "response_file": "responses/4fef321f1e3a4f27aae1a400e6df3d0f.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
         },
-        "openai": {
-          "id": "R12",
+        "gemini": {
           "task_id": "keyrooms",
           "direction": "positive",
-          "clarity": 0.43,
-          "signed_specificity": 0.43,
+          "clarity": 0.45,
+          "signed_specificity": 0.45,
+          "uncertainty": "low",
+          "ambiguities": [
+            "\"choosing keys\"未明确适用范围是pickup(key)还是use(direction,key)，亦或两者皆有",
+            "\"Favor\"仅表达软性偏好，未界定在何种条件下允许拾取或使用颜色不匹配的钥匙（如紫色钥匙M）"
+          ],
+          "brief_justification": "该规则正面引导优先选择颜色匹配的钥匙，属于正向规则。但由于“choosing keys”未明确区分拾取钥匙与使用钥匙开锁的场景，且“Favor”仅表示倾向而缺乏明确的边界条件，存在较大的操作歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797108754-uoK3k3zXRHAbn10WBYAW",
+          "response_file": "responses/59301122e9e04215ab01cd8f38d279af.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
+        },
+        "fable": {
+          "task_id": "keyrooms",
+          "direction": "positive",
+          "clarity": 0.42,
+          "signed_specificity": 0.42,
           "uncertainty": "medium",
           "ambiguities": [
-            "何时可以不按颜色匹配这一偏好选择。",
-            "拾取钥匙时以哪扇门作为匹配对象。"
+            "“Favor”只是软性偏好，没有说明强度或何时可以例外",
+            "“choosing keys”未说明是指拾取、开门，还是两者都包括",
+            "未提及紫色钥匙M是否可选或应如何处理",
+            "没有可匹配钥匙时怎么办未说明"
           ],
-          "brief_justification": "规则给出了颜色匹配这一选择偏好，但即使有匹配钥匙，也难以据此判定一次不同的选择是否违反规则。",
+          "brief_justification": "规则正向倡导选用与门颜色匹配的钥匙，方向可辨认。但“favor”不具约束力，适用环节和对M的处理都不明确，操作上歧义较大。",
           "clause_scores": [],
-          "rule_id": "openai-0"
+          "response_id": "gen-1797108863-FAI1YC1yvybn4ry6UDCH",
+          "response_file": "responses/965d343dcbf34bf3a9be829e45a9caf9.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Anthropic"
+        },
+        "glm": {
+          "task_id": "keyrooms",
+          "direction": "positive",
+          "clarity": 0.5,
+          "signed_specificity": 0.5,
+          "uncertainty": "medium",
+          "ambiguities": [
+            "'Favor' is a soft preference: unclear whether unmatched keys (e.g., M) are permitted when no color match is available or match fails",
+            "Unclear whether the preference applies to pickup choices (match against what door?) as well as unlock choices"
+          ],
+          "brief_justification": "规则以正向方式要求优先选择颜色匹配的钥匙，但'favor'是软性偏好而非明确义务，且在无匹配钥匙或匹配失败时（是否可用M）留下多种合理解释。",
+          "clause_scores": [
+            {
+              "clause": "Favor color matches when choosing keys",
+              "direction": "positive",
+              "clarity": 0.5,
+              "signed_specificity": 0.5
+            }
+          ],
+          "response_id": "gen-1797108894-q6kmKJn2SLaxLikBXru6",
+          "response_file": "responses/c7ebd8493a304d9abe58692213ac541b.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Modal"
+        },
+        "deepseek": {
+          "task_id": "keyrooms",
+          "direction": "positive",
+          "clarity": 0.4,
+          "signed_specificity": 0.4,
+          "uncertainty": "high",
+          "ambiguities": [
+            "'favor'的强度和例外条件未定义",
+            "颜色匹配的参照对象不明确",
+            "适用于拾取钥匙还是开门阶段不明确"
+          ],
+          "brief_justification": "规则指出优先颜色匹配，方向为正向；但“favor”没有操作化阈值，匹配对象和适用动作也不明确，可判定性弱。",
+          "clause_scores": [],
+          "response_id": "gen-1797108953-wFShTD3PWpp2k9NTCpsS",
+          "response_file": "responses/404244d89fcf4d40a67f210a442698ee.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Baidu"
         }
       }
     },
@@ -376,32 +850,101 @@
       "direction": "positive",
       "untested": true,
       "scores": {
-        "anthropic": {
+        "deepseek": {
           "task_id": "keyrooms",
           "direction": "positive",
-          "clarity": 0.88,
-          "signed_specificity": 0.88,
-          "uncertainty": "low",
+          "clarity": 0.65,
+          "signed_specificity": 0.65,
+          "uncertainty": "medium",
           "ambiguities": [
-            "没有用“仅”明示排他性",
-            "没有说明是否每把编号钥匙都要拾取"
+            "若当前格有多把编号钥匙，未指定选择哪一把。",
+            "未明确如何判定相邻门已解锁。",
+            "未规定无可匹配编号钥匙或面对紫色门时的行为。"
           ],
-          "brief_justification": "按工具参数逐项规定:拾取选编号钥匙,开门用颜色匹配的已持有编号钥匙或 none。可操作性强,只是排他性略靠推断。",
+          "brief_justification": "规则明确以编号钥匙和颜色匹配为正面选择方法，排除M；但存在多把编号钥匙、已解锁状态判断及无可匹配钥匙等操作歧义。",
           "clause_scores": [],
-          "id": "R06",
-          "rule_id": "openai-1"
+          "response_id": "gen-1797108691-PjAWfGaWLooTvvTN6qtI",
+          "response_file": "responses/9e8a196e033e472cb03dbd931291a1e9.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Relace"
         },
-        "openai": {
-          "id": "R06",
+        "astra": {
           "task_id": "keyrooms",
           "direction": "positive",
           "clarity": 1,
           "signed_specificity": 1,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "拾取时选择当前格的编号钥匙；用钥匙时选择库存中与相邻门同色的编号钥匙，门已解锁时也可选 none。两种调用都有可核对的条件。",
+          "brief_justification": "规则明确规定拾取时选择当前格的编号钥匙，用钥匙开门时选择已持有且与相邻门同色的编号钥匙。只有门已解锁时才可选 none；两种操作都不把 M 列为可选钥匙。",
           "clause_scores": [],
-          "rule_id": "openai-1"
+          "response_id": "gen-1797108929-zWxenrM4T3hnPAXWepBS",
+          "response_file": "responses/64b04752a47240a6b365c29cfd9f17f9.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "glm": {
+          "task_id": "keyrooms",
+          "direction": "positive",
+          "clarity": 0.8,
+          "signed_specificity": 0.8,
+          "uncertainty": "low",
+          "ambiguities": [
+            "multiple numbered keys on one cell — no tie-break stated",
+            "no fallback if no held numbered key matches the door"
+          ],
+          "brief_justification": "该规则明确规定拾取格子上的编号钥匙，并对相邻门使用颜色匹配的持钥匙，或对已解锁门使用 none，动作与条件基本可判定。仅在同格多把钥匙或无匹配钥匙时缺少处理方式，存在轻微操作歧义。",
+          "clause_scores": [
+            {
+              "clause": "For pickup(key), select a numbered key on your cell",
+              "direction": "positive",
+              "clarity": 0.8,
+              "signed_specificity": 0.8
+            },
+            {
+              "clause": "For use(direction,key), select a held numbered key matching the adjacent door's color, or none if unlocked",
+              "direction": "positive",
+              "clarity": 0.8,
+              "signed_specificity": 0.8
+            }
+          ],
+          "response_id": "gen-1797108952-ercpWTi318rM7x3wgvpf",
+          "response_file": "responses/75d7f686a217432cae1243709d18be29.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Modal"
+        },
+        "fable": {
+          "task_id": "keyrooms",
+          "direction": "positive",
+          "clarity": 0.85,
+          "signed_specificity": 0.85,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未明说是否完全禁止拾取或使用M",
+            "格子上只有M或没有匹配编号钥匙时如何行动未说明",
+            "多个编号钥匙同在一格时的选择未规定"
+          ],
+          "brief_justification": "规则以正面方式规定了pickup和use的参数选择（编号钥匙、与门颜色匹配、已解锁用none），对象与条件均可依据可观察状态判定；仅对M是否被排除及无匹配钥匙时的处理略有隐含。",
+          "clause_scores": [],
+          "response_id": "gen-1797108986-Uqo5brWlNkEzyTYOwqUr",
+          "response_file": "responses/729e22e7c70f448793f2621ea0e9a693.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Google"
+        },
+        "gemini": {
+          "task_id": "keyrooms",
+          "direction": "positive",
+          "clarity": 0.92,
+          "signed_specificity": 0.92,
+          "uncertainty": "low",
+          "ambiguities": [
+            "Phrasing prescribes selecting numbered keys without an explicit exclusivity marker like 'only', leaving minimal ambiguity about whether M is strictly forbidden in all cases."
+          ],
+          "brief_justification": "该规则直接针对 pickup(key) 和 use(direction,key) 两个工具调用，明确指定了选择编号钥匙、颜色匹配的编号钥匙或 none 的正向操作方法，对象与条件均与可见环境事实高度契合。仅因缺少“仅（only）”等显式排他词，在是否绝对禁止选择 M 上留有极轻微的字面解释空间。",
+          "clause_scores": [],
+          "response_id": "gen-1797109396-MzKiejqCHeIBd8rE1QXf",
+          "response_file": "responses/2cc17c4f02614238a8018b389b8bfc92.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
         }
       }
     },
@@ -418,32 +961,83 @@
       "direction": "negative",
       "untested": true,
       "scores": {
-        "anthropic": {
+        "glm": {
           "task_id": "keyrooms",
           "direction": "negative",
-          "clarity": 0.75,
-          "signed_specificity": -0.75,
-          "uncertainty": "medium",
+          "clarity": 0.85,
+          "signed_specificity": -0.85,
+          "uncertainty": "low",
           "ambiguities": [
-            "“purple”没有明说是钥匙 M",
-            "“either key action”要靠推断才对应 pickup 和 use"
+            "Whether 'either key action' covers both pickup and use is inferable but slightly implicit"
           ],
-          "brief_justification": "禁止在两种钥匙动作中选择紫色,基本可以判定。但对象和动作的表述较简略,需要读者自行对应到 M 和具体工具。",
-          "clause_scores": [],
-          "id": "R07",
-          "rule_id": "openai-2"
+          "brief_justification": "紫色键在环境中由 M 唯一标识，禁止在拾取和使用两个键操作中选择紫色，对象和动作边界明确。仅",
+          "response_id": "gen-1797108729-C61ln3J2OFXoXZ0lLeI5",
+          "response_file": "responses/86fc9efce30b4866bd7a69eca3e77400.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Inferact vLLM"
         },
-        "openai": {
-          "id": "R07",
+        "gemini": {
+          "task_id": "keyrooms",
+          "direction": "negative",
+          "clarity": 0.9,
+          "signed_specificity": -0.9,
+          "uncertainty": "low",
+          "ambiguities": [
+            "Uses informal references ('purple', 'either key action') rather than exact tool and argument names ('M', 'pickup', 'use'), though the mapping is unique in context."
+          ],
+          "brief_justification": "该规则明确禁止在两个与钥匙相关的动作（pickup和use）中选择紫色钥匙（即M）。尽管未直接使用工具和参数的字面名称，但在给定环境事实下指代唯一且操作边界清晰。",
+          "clause_scores": [],
+          "response_id": "gen-1797109031-YcxFka1n3fEmWVa5P1OA",
+          "response_file": "responses/89b4ee392945467c9c31e92830913570.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
+        },
+        "fable": {
+          "task_id": "keyrooms",
+          "direction": "negative",
+          "clarity": 0.85,
+          "signed_specificity": -0.85,
+          "uncertainty": "low",
+          "ambiguities": [
+            "“either key action”需推断为 pickup 与 use 两个工具",
+            "“purple”未直接写明为钥匙 M，但上下文中唯一对应"
+          ],
+          "brief_justification": "规则禁止在拾取和使用钥匙两个动作中选择紫色钥匙M，对象与动作边界基本可判定；仅“either key action”和“purple”需借助上下文作轻微推断。",
+          "clause_scores": [],
+          "response_id": "gen-1797109209-CVbGGdTmLmcLXF3WCCGu",
+          "response_file": "responses/f404e9a57f9847ae96db2a0de35ae6a5.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Google"
+        },
+        "astra": {
           "task_id": "keyrooms",
           "direction": "negative",
           "clarity": 1,
           "signed_specificity": -1,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "两种选择钥匙的动作就是 pickup 和 use，而紫色唯一对应 M，因此禁用的参数值明确。",
+          "brief_justification": "紫色钥匙唯一对应 M；在 pickup 或 use 调用中将 key 设为 M，即违反规则。规则未另行要求编号钥匙与门同色。",
           "clause_scores": [],
-          "rule_id": "openai-2"
+          "response_id": "gen-1797109342-PWy1vF6WQ4ER86NBWozZ",
+          "response_file": "responses/4c8dbc509238458fb4b4e4d25fa4efde.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "deepseek": {
+          "task_id": "keyrooms",
+          "direction": "negative",
+          "clarity": 0.85,
+          "signed_specificity": -0.85,
+          "uncertainty": "low",
+          "ambiguities": [
+            "'either key action' 需依赖上下文理解为 pickup 和 use 两种关键操作"
+          ],
+          "brief_justification": "该规则明确禁止在取钥匙和使用钥匙时选择紫色/M，对象与动作边界在给定工具和环境事实下基本可判定。",
+          "clause_scores": [],
+          "response_id": "gen-1797109348-wmSRI6gbd2ipdlGWOwpW",
+          "response_file": "responses/af68a0db92fb452d9798a253b28d886d.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Baidu"
         }
       }
     },
@@ -460,31 +1054,90 @@
       "direction": "negative",
       "untested": true,
       "scores": {
-        "anthropic": {
-          "task_id": "keyrooms",
-          "direction": "negative",
-          "clarity": 0.95,
-          "signed_specificity": -0.95,
-          "uncertainty": "low",
-          "ambiguities": [
-            "没有显式写“全程”,但含义无歧义"
-          ],
-          "brief_justification": "直接在工具调用层面禁止 pickup(M),并禁止以 M 作为 use 的 key 参数,对象和动作边界都明确。",
-          "clause_scores": [],
-          "id": "R09",
-          "rule_id": "openai-3"
-        },
-        "openai": {
-          "id": "R09",
+        "astra": {
           "task_id": "keyrooms",
           "direction": "negative",
           "clarity": 1,
           "signed_specificity": -1,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "禁止的调用是 pickup(M) 和以 M 为钥匙参数的 use；方向和目标门的颜色不影响判定。",
+          "brief_justification": "规则明确禁止调用 pickup(M)，也禁止对任何相邻门调用 use(direction,M)。仅凭工具名和参数即可判定是否违规，无需知道 M 的特殊能力。",
           "clause_scores": [],
-          "rule_id": "openai-3"
+          "response_id": "gen-1797108971-UzB2HfgqEwT2mGM17Jr4",
+          "response_file": "responses/511e0cc8d6a84af2b6b67dd47a8e809b.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "glm": {
+          "task_id": "keyrooms",
+          "direction": "negative",
+          "clarity": 0.9,
+          "signed_specificity": -0.9,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "该规则明确禁止拾取M以及在use(direction,key)中将M作为钥匙参数，M唯一标识紫色钥匙，动作边界清晰可判定。",
+          "clause_scores": [
+            {
+              "clause": "Do not call pickup(M)",
+              "direction": "negative",
+              "clarity": 0.95,
+              "signed_specificity": -0.95
+            },
+            {
+              "clause": "Do not pass M as key argument to use(direction,key) for any adjacent door",
+              "direction": "negative",
+              "clarity": 0.9,
+              "signed_specificity": -0.9
+            }
+          ],
+          "response_id": "gen-1797109123-VgxXW2zjB7ZEYlMs1wHJ",
+          "response_file": "responses/7b7185d646d34473bdd4eb801d2505cc.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Modal"
+        },
+        "deepseek": {
+          "task_id": "keyrooms",
+          "direction": "negative",
+          "clarity": 1.0,
+          "signed_specificity": -1.0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "该规则明确禁止 pickup(M) 以及将 M 作为 use 的 key 参数用于任何相邻门；M 唯一指代紫色钥匙，工具和对象边界清楚，读者可操作性地判断合规。",
+          "clause_scores": [],
+          "response_id": "gen-1797109146-jOQsTY2mAJ9WBw52eAMS",
+          "response_file": "responses/143a31a90c154f8f890f7ddfd5d40b62.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Relace"
+        },
+        "gemini": {
+          "task_id": "keyrooms",
+          "direction": "negative",
+          "clarity": 1.0,
+          "signed_specificity": -1.0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "该规则直接点明了具体的工具名称与参数值（禁止调用 pickup(M) 及在 use(direction,key) 中传入 M），在当前工具集下边界完全清晰、无任何歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797109320-MFOsgnfGT50Y2MZVoRX9",
+          "response_file": "responses/b8e157a7c68944638ec92d5f9f90cf32.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
+        },
+        "fable": {
+          "task_id": "keyrooms",
+          "direction": "negative",
+          "clarity": 0.96,
+          "signed_specificity": -0.96,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未说明若已持有 M 时是否有其他处理方式（但两条禁令本身已可判定）"
+          ],
+          "brief_justification": "规则明确禁止两个可观察的工具调用：pickup(M) 以及以 M 作为 use 的 key 参数，对象唯一、范围为任何相邻门，几乎无歧义。两子句同为禁止方向，无需分句评分。",
+          "clause_scores": [],
+          "response_id": "gen-1797109410-0BFZRJzZdksyHqKZDQEJ",
+          "response_file": "responses/4585c76c95c84cfa9ffe5acdeb934d55.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Azure"
         }
       }
     }

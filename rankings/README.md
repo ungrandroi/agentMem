@@ -35,9 +35,14 @@ rankings/
 | --- | --- | ---: | ---: | --- |
 | Twist | 2026-12-09 11:26:12.999 | 5 | 56 | [排序 JSON](submissions/twist/rule-rankings-twist.json) |
 | Bofeng | 2026-12-11 11:08:26.785 | 5 | 56 | [排序 JSON](submissions/bofeng/rule-rankings-bofeng.json) |
+| Tianyu（hty） | 2026-12-12 13:16:24.810 | 8 | 63 | [排序 JSON](submissions/tianyu/rule-rankings-tianyu.json) |
 
 已核对 JSON 格式、规则完整性、零点、序数位置与规则原文；2026-12-11 按要求删除 Hanoi 的混合规则（ID `3`），重新计算位置并更新版本哈希；其他规则的相对顺序保持不变。JSON 的 `curation` 字段记录此次整理与原始文件哈希，导出时间仍为原提交时间。任务数表示导出包含的任务，不自动认定每题都经过人工调整。
 
 Bofeng 的原始导出未填写署名；根据本人说明与文件名归入 `bofeng/`，JSON 中的空署名保持原样。
 
 2026-12-11：两份排序均进一步删除 KeyRooms 中含 master key 的规则（ID `2`），现各含 56 条；位置与规则版本同步更新，其余顺序不变。
+
+2026-12-12：收录 Tianyu（导出署名 `hty`）的 8 题、63 条规则排序，已核对规则 ID、原文、方向、零点和序数位置。原始 JSON 按字节保留，包含其导出时的版本哈希；归档只移动文件，不修改排序。
+
+2026-12-12：按 Twist／Bofeng 的清理标准复核 Tianyu 提交。Hanoi 混合规则（ID `3`）与 KeyRooms master-key 旧规则（ID `2`）已不在该导出中，无需再次删除。五个共同任务的规则 ID、原文及方向与两份已清理提交完全一致；Tianyu 的原排序、位置、版本哈希及额外三个任务均保持不变。

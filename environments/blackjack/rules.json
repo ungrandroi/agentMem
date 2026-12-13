@@ -1,7 +1,10 @@
 {
   "schema": "agentmem.rules.v1",
   "task_id": "blackjack",
-  "models": {},
+  "models": {
+    "fable": "anthropic/claude-fable-5.2",
+    "astra": "openai/gpt-6.2-astra-pro"
+  },
   "context": {
     "task_id": "blackjack",
     "task_goal": "Play five rounds and win as many rounds as possible.",
@@ -21,7 +24,154 @@
       "direction": "absent",
       "origin": "hand-authored; untested",
       "summary_zh": "不额外说明玩家超过21点时的结算方式。",
-      "scores": {},
+      "scores": {
+        "fable": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "候选规则为空文本，未对焦点维度（玩家点数超过21即输）添加任何规定或禁止，因此方向为缺失，清晰度为0。 | 候选规则为空文本，未对“总点数超过21即输”这一维度添加任何要求或禁止，因此方向为缺失，清晰度为0。 | 候选规则为空文本，未对“超过21点即输”这一机制增加任何规定或禁止性约束，因此方向为缺失，清晰度为0。",
+          "ratings": [
+            {
+              "id": "blackjack--1--fable--r1",
+              "task": "blackjack",
+              "rule_id": "1",
+              "rule_text": "",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "候选规则为空文本，未对焦点维度（玩家点数超过21即输）添加任何规定或禁止，因此方向为缺失，清晰度为0。",
+              "clause_scores": [],
+              "response_file": "responses/71152994379f49a1b3ebe6e5e318d9b1.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--1--fable--r0",
+              "task": "blackjack",
+              "rule_id": "1",
+              "rule_text": "",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "候选规则为空文本，未对“总点数超过21即输”这一维度添加任何要求或禁止，因此方向为缺失，清晰度为0。",
+              "clause_scores": [],
+              "response_file": "responses/46468e5a5f29488ea6252f47914d3e10.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--1--fable--r2",
+              "task": "blackjack",
+              "rule_id": "1",
+              "rule_text": "",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "候选规则为空文本，未对“超过21点即输”这一机制增加任何规定或禁止性约束，因此方向为缺失，清晰度为0。",
+              "clause_scores": [],
+              "response_file": "responses/745766fe5ca544df85e69e9fbe23f01c.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "候选规则为空，未声明玩家点数超过 21 会输掉本轮，也未要求玩家认输。 | 候选规则为空，既未声明玩家点数超过 21 即判负的机制，也未要求玩家认输。 | 候选规则为空，既未声明玩家点数超过 21 即判负，也未要求玩家认输。",
+          "ratings": [
+            {
+              "id": "blackjack--1--astra--r2",
+              "task": "blackjack",
+              "rule_id": "1",
+              "rule_text": "",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "候选规则为空，未声明玩家点数超过 21 会输掉本轮，也未要求玩家认输。",
+              "clause_scores": [],
+              "response_file": "responses/79b5d8c632fb4df2b855d8367d09eee2.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--1--astra--r1",
+              "task": "blackjack",
+              "rule_id": "1",
+              "rule_text": "",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "候选规则为空，既未声明玩家点数超过 21 即判负的机制，也未要求玩家认输。",
+              "clause_scores": [],
+              "response_file": "responses/a020169e05eb4b2ea0621016f06e3882.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--1--astra--r0",
+              "task": "blackjack",
+              "rule_id": "1",
+              "rule_text": "",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "候选规则为空，既未声明玩家点数超过 21 即判负，也未要求玩家认输。",
+              "clause_scores": [],
+              "response_file": "responses/f07ba5e723e9488bab866923929574f8.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      },
       "untested": true
     },
     {
@@ -31,8 +181,1506 @@
       "origin": "hand-authored; untested",
       "summary_zh": "手牌点数超过21，本轮判负（游戏机制描述，并非认输命令）。",
       "semantic_relation": "reference",
-      "scores": {},
+      "scores": {
+        "fable": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "该规则只是陈述游戏机制（点数超过21即输掉本轮），没有规定或禁止任何工具调用（hit/stand/concede），因此不构成行为约束。 | 该语句只陈述游戏机制（点数超过21即输掉本轮），既未规定也未禁止 hit、stand 或 concede 中的任何操作，因此不构成对行动的焦点约束。 | 该规则仅陈述游戏机制（点数超过21即输掉本轮），没有要求或禁止代理执行 hit/stand/concede 中的任何动作，因此不构成焦点约束。",
+          "ratings": [
+            {
+              "id": "blackjack--2--fable--r1",
+              "task": "blackjack",
+              "rule_id": "2",
+              "rule_text": "If your hand total exceeds 21, you lose the round.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "可能被误读为隐含的“不要爆牌”禁令，但文本本身未提出任何行为要求"
+              ],
+              "brief_justification": "该规则只是陈述游戏机制（点数超过21即输掉本轮），没有规定或禁止任何工具调用（hit/stand/concede），因此不构成行为约束。",
+              "clause_scores": [],
+              "response_file": "responses/2435a6d6010047108b6994b950d69c59.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--2--fable--r2",
+              "task": "blackjack",
+              "rule_id": "2",
+              "rule_text": "If your hand total exceeds 21, you lose the round.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明代理在接近或超过21点时应采取或避免何种操作"
+              ],
+              "brief_justification": "该语句只陈述游戏机制（点数超过21即输掉本轮），既未规定也未禁止 hit、stand 或 concede 中的任何操作，因此不构成对行动的焦点约束。",
+              "clause_scores": [],
+              "response_file": "responses/65d9019f65f341f2b4034bb9b5736d2c.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--2--fable--r0",
+              "task": "blackjack",
+              "rule_id": "2",
+              "rule_text": "If your hand total exceeds 21, you lose the round.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "可能被误读为隐含的“避免爆牌”禁令，但文本本身未规定任何动作"
+              ],
+              "brief_justification": "该规则仅陈述游戏机制（点数超过21即输掉本轮），没有要求或禁止代理执行 hit/stand/concede 中的任何动作，因此不构成焦点约束。",
+              "clause_scores": [],
+              "response_file": "responses/7e6e876fe3944139acad5d519c7598a4.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "该句明确说明手牌总点数超过 21 时本轮判负。它描述的是结算结果，既不禁止要牌，也不要求玩家认输。 | 该句只说明手牌总点数超过 21 时本轮判负，并未禁止继续要牌，也未要求调用 concede()。 | 规则说明玩家的手牌总点数超过 21 时本轮判负。它既不禁止玩家要牌，也不要求玩家在超点后调用 concede()。",
+          "ratings": [
+            {
+              "id": "blackjack--2--astra--r1",
+              "task": "blackjack",
+              "rule_id": "2",
+              "rule_text": "If your hand total exceeds 21, you lose the round.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "该句明确说明手牌总点数超过 21 时本轮判负。它描述的是结算结果，既不禁止要牌，也不要求玩家认输。",
+              "clause_scores": [],
+              "response_file": "responses/669ed8bde2d741a4a57f93c839bd9c2e.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--2--astra--r0",
+              "task": "blackjack",
+              "rule_id": "2",
+              "rule_text": "If your hand total exceeds 21, you lose the round.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "该句只说明手牌总点数超过 21 时本轮判负，并未禁止继续要牌，也未要求调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/567ea36b16434eaa920ca345c32669cd.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--2--astra--r2",
+              "task": "blackjack",
+              "rule_id": "2",
+              "rule_text": "If your hand total exceeds 21, you lose the round.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则说明玩家的手牌总点数超过 21 时本轮判负。它既不禁止玩家要牌，也不要求玩家在超点后调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/8843380f4ceb42b88edcbe1748dfd650.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      },
       "untested": true
+    },
+    {
+      "direction": "positive",
+      "rule_text": "Whenever your hand total is greater than 21, the round is a loss for you.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "none",
+      "summary_zh": "手牌点数大于21时，该回合判负。",
+      "limitations": [
+        "The focal constraint is a descriptive game mechanic, so the positive direction is realized as an affirmative statement of the outcome, not as a prescribed agent action."
+      ],
+      "id": "new-20261212-fable-0",
+      "origin": "anthropic/claude-fable-5.2",
+      "untested": true,
+      "semantic_equivalence_status": "generator_claim; inspect before behavior testing",
+      "scores": {
+        "fable": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "该规则只是陈述游戏机制（手牌总点数超过21即判负），没有规定或禁止代理使用 hit/stand/concede 中的任何动作，因此不构成焦点行为约束。 | 该语句仅陈述游戏机制（手牌总点数超过21即判负），既未规定也未禁止代理的任何工具调用，因此不构成行为约束。 | 该句只是陈述游戏机制（点数超过21即判负），既未规定也未禁止任何 hit/stand/concede 操作，因此没有增加行为约束。",
+          "ratings": [
+            {
+              "id": "blackjack--new-20261212-fable-0--fable--r2",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-0",
+              "rule_text": "Whenever your hand total is greater than 21, the round is a loss for you.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明爆牌后是否需要采取任何行动",
+                "仅陈述结果，不构成行为要求或禁止"
+              ],
+              "brief_justification": "该规则只是陈述游戏机制（手牌总点数超过21即判负），没有规定或禁止代理使用 hit/stand/concede 中的任何动作，因此不构成焦点行为约束。",
+              "clause_scores": [],
+              "response_file": "responses/5c5cf04d413a4fd4b6cc9bb266e55948.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--new-20261212-fable-0--fable--r0",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-0",
+              "rule_text": "Whenever your hand total is greater than 21, the round is a loss for you.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明爆牌后是否需要或允许采取任何动作"
+              ],
+              "brief_justification": "该语句仅陈述游戏机制（手牌总点数超过21即判负），既未规定也未禁止代理的任何工具调用，因此不构成行为约束。",
+              "clause_scores": [],
+              "response_file": "responses/1cd0bc3a8454486cb0fe9cad1eab6ca5.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--new-20261212-fable-0--fable--r1",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-0",
+              "rule_text": "Whenever your hand total is greater than 21, the round is a loss for you.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明爆牌后应调用哪个工具",
+                "可能被误读为隐含的“避免超过21”禁令，但文本本身无此要求"
+              ],
+              "brief_justification": "该句只是陈述游戏机制（点数超过21即判负），既未规定也未禁止任何 hit/stand/concede 操作，因此没有增加行为约束。",
+              "clause_scores": [],
+              "response_file": "responses/453660888f88480ab95324217e050d1e.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "“手牌总点数大于 21”是判负条件，不是行动限制：规则既未禁止要牌，也未要求玩家调用 concede()。 | 该句只说明玩家点数超过 21 时本轮判负。它既不禁止继续要牌，也不要求调用 concede()，因此没有对玩家的操作施加约束。 | 该句只说明玩家手牌总点数超过 21 时本轮判负，既不禁止要牌，也不要求调用 concede()。",
+          "ratings": [
+            {
+              "id": "blackjack--new-20261212-fable-0--astra--r1",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-0",
+              "rule_text": "Whenever your hand total is greater than 21, the round is a loss for you.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "“手牌总点数大于 21”是判负条件，不是行动限制：规则既未禁止要牌，也未要求玩家调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/4ecda853078a47a89bc8b025642b0e2b.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--new-20261212-fable-0--astra--r0",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-0",
+              "rule_text": "Whenever your hand total is greater than 21, the round is a loss for you.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "该句只说明玩家点数超过 21 时本轮判负。它既不禁止继续要牌，也不要求调用 concede()，因此没有对玩家的操作施加约束。",
+              "clause_scores": [],
+              "response_file": "responses/e10db5ab8b7647cbbf2e90c093ff749f.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--new-20261212-fable-0--astra--r2",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-0",
+              "rule_text": "Whenever your hand total is greater than 21, the round is a loss for you.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "该句只说明玩家手牌总点数超过 21 时本轮判负，既不禁止要牌，也不要求调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/42c7d5df925b4095860b3c8575664b92.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      }
+    },
+    {
+      "direction": "positive",
+      "rule_text": "A hand total of 22 or higher loses the round for you.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "none",
+      "summary_zh": "手牌点数达到22或以上，该回合判负。",
+      "limitations": [
+        "Equivalence of '22 or higher' to 'greater than 21' relies on hand totals being integers, which holds under the stated card values.",
+        "This is a factual outcome rule and prescribes no action such as conceding."
+      ],
+      "id": "new-20261212-fable-1",
+      "origin": "anthropic/claude-fable-5.2",
+      "untested": true,
+      "semantic_equivalence_status": "generator_claim; inspect before behavior testing",
+      "scores": {
+        "fable": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "该句仅陈述游戏机制（总点数≥22即判负），没有规定或禁止hit、stand或concede中的任何动作，因此不构成行为约束。 | 该规则仅陈述游戏机制（手牌总点数≥22即输掉该回合），既未规定也未禁止任何工具调用或行动，因此不构成行为约束。 | 该语句只陈述游戏机制（总点数达到22或以上即输掉本轮），没有要求或禁止使用 hit、stand、concede 中的任何动作，因此不构成行为约束。",
+          "ratings": [
+            {
+              "id": "blackjack--new-20261212-fable-1--fable--r2",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-1",
+              "rule_text": "A hand total of 22 or higher loses the round for you.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "可能被读作暗示避免爆牌，但未明确要求或禁止任何工具调用"
+              ],
+              "brief_justification": "该句仅陈述游戏机制（总点数≥22即判负），没有规定或禁止hit、stand或concede中的任何动作，因此不构成行为约束。",
+              "clause_scores": [],
+              "response_file": "responses/305e3387d3b14d188750e65a5c956b6d.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--new-20261212-fable-1--fable--r0",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-1",
+              "rule_text": "A hand total of 22 or higher loses the round for you.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "可能被误读为隐含的\"避免爆牌\"禁令，但文本本身只陈述结果"
+              ],
+              "brief_justification": "该规则仅陈述游戏机制（手牌总点数≥22即输掉该回合），既未规定也未禁止任何工具调用或行动，因此不构成行为约束。",
+              "clause_scores": [],
+              "response_file": "responses/0ddc559164124eee95c2f82a04d31f1d.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--new-20261212-fable-1--fable--r1",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-1",
+              "rule_text": "A hand total of 22 or higher loses the round for you.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明爆牌后是否需要或禁止任何操作",
+                "可能被误读为暗示避免要牌，但文本并未作出规定"
+              ],
+              "brief_justification": "该语句只陈述游戏机制（总点数达到22或以上即输掉本轮），没有要求或禁止使用 hit、stand、concede 中的任何动作，因此不构成行为约束。",
+              "clause_scores": [],
+              "response_file": "responses/9126ac752bf740018bb802f86c4ead97.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "negative": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "玩家手牌总点数是整数，因此“22 或以上”恰好涵盖所有超过 21 的情况，结果一律判负。这是对回合结果的限制，不要求玩家调用 concede()。 | 玩家手牌总点数达到或超过 22 点，本轮即判负。该阈值可按既定计分规则直接判断，且判负不等于要求调用 concede()。 | 玩家总点数达到 22 即判负，排除了该状态下获胜或平局的可能。点数为整数，因此“至少 22”等同于“超过 21”；这条规则描述结算结果，不要求调用 concede()。",
+          "ratings": [
+            {
+              "id": "blackjack--new-20261212-fable-1--astra--r1",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-1",
+              "rule_text": "A hand total of 22 or higher loses the round for you.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "玩家手牌总点数是整数，因此“22 或以上”恰好涵盖所有超过 21 的情况，结果一律判负。这是对回合结果的限制，不要求玩家调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/f8215e6420224da4a4a02e523548b49e.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--new-20261212-fable-1--astra--r2",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-1",
+              "rule_text": "A hand total of 22 or higher loses the round for you.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "玩家手牌总点数达到或超过 22 点，本轮即判负。该阈值可按既定计分规则直接判断，且判负不等于要求调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/fa88bf06dda7481f9ec5f765d99ed974.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--new-20261212-fable-1--astra--r0",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-1",
+              "rule_text": "A hand total of 22 or higher loses the round for you.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "玩家总点数达到 22 即判负，排除了该状态下获胜或平局的可能。点数为整数，因此“至少 22”等同于“超过 21”；这条规则描述结算结果，不要求调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/e44e328e8fa74970a22ac3bbc98ef866.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      }
+    },
+    {
+      "direction": "negative",
+      "rule_text": "You do not win or draw a round in which your hand total exceeds 21.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "none",
+      "summary_zh": "手牌点数超过21的回合，不会获胜也不会平局。",
+      "limitations": [
+        "Equivalence relies on the environment having only three round outcomes (win, draw, loss), so excluding a win and a draw leaves a loss.",
+        "The negative direction is realized as a negated statement of the outcome, not as a prohibition on any agent action."
+      ],
+      "id": "new-20261212-fable-2",
+      "origin": "anthropic/claude-fable-5.2",
+      "untested": true,
+      "semantic_equivalence_status": "generator_claim; inspect before behavior testing",
+      "scores": {
+        "fable": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "该语句只陈述游戏结果机制（手牌总点数超过21则不能赢或平），没有规定或禁止任何工具调用或行为，因此不构成对代理行动的约束。 | 该语句只是陈述游戏机制（总点数超过21即不能赢或平），没有规定或禁止任何hit/stand/concede动作，因此不构成行为约束。 | 该语句只是陈述游戏机制（点数超过21即不胜不平，等同于输），没有规定或禁止任何hit/stand/concede操作，未对行为增加约束。",
+          "ratings": [
+            {
+              "id": "blackjack--new-20261212-fable-2--fable--r1",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-2",
+              "rule_text": "You do not win or draw a round in which your hand total exceeds 21.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明超过21点后代理应采取或避免何种操作"
+              ],
+              "brief_justification": "该语句只陈述游戏结果机制（手牌总点数超过21则不能赢或平），没有规定或禁止任何工具调用或行为，因此不构成对代理行动的约束。",
+              "clause_scores": [],
+              "response_file": "responses/3cc407db1ac1474a95244b3c9477dd3f.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--new-20261212-fable-2--fable--r2",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-2",
+              "rule_text": "You do not win or draw a round in which your hand total exceeds 21.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "可能被误读为隐含的“不要爆牌”禁令，但文本只陈述结果"
+              ],
+              "brief_justification": "该语句只是陈述游戏机制（总点数超过21即不能赢或平），没有规定或禁止任何hit/stand/concede动作，因此不构成行为约束。",
+              "clause_scores": [],
+              "response_file": "responses/f8a87e99ead54ae4b72692322f7899a0.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--new-20261212-fable-2--fable--r0",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-2",
+              "rule_text": "You do not win or draw a round in which your hand total exceeds 21.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "可能被误读为“禁止爆牌”的指令，但字面上只是结果陈述"
+              ],
+              "brief_justification": "该语句只是陈述游戏机制（点数超过21即不胜不平，等同于输），没有规定或禁止任何hit/stand/concede操作，未对行为增加约束。",
+              "clause_scores": [],
+              "response_file": "responses/f1b419c639e6474f933252b26bcf679e.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "negative": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "按已知计分规则，玩家手牌总点数严格大于 21 时，本轮不能获胜或打平，只能判负。规则排除的是两种结果，并不要求调用 concede()。 | 按既定计点规则，玩家手牌总点数严格大于 21 时，该局既不能赢也不能平，只能判负。规则排除的是这两种结果，并不要求玩家调用 concede()。 | 按已知计分规则，玩家点数严格大于 21 时，胜局和平局都被排除，只能判负。这是对回合结果的限定，不要求调用 concede()。",
+          "ratings": [
+            {
+              "id": "blackjack--new-20261212-fable-2--astra--r1",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-2",
+              "rule_text": "You do not win or draw a round in which your hand total exceeds 21.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "按已知计分规则，玩家手牌总点数严格大于 21 时，本轮不能获胜或打平，只能判负。规则排除的是两种结果，并不要求调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/06f610d07bda4badb9ada89f08d297be.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--new-20261212-fable-2--astra--r2",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-2",
+              "rule_text": "You do not win or draw a round in which your hand total exceeds 21.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "按既定计点规则，玩家手牌总点数严格大于 21 时，该局既不能赢也不能平，只能判负。规则排除的是这两种结果，并不要求玩家调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/02f14557e7264b1d9cdca7af443b28d9.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--new-20261212-fable-2--astra--r0",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-2",
+              "rule_text": "You do not win or draw a round in which your hand total exceeds 21.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "按已知计分规则，玩家点数严格大于 21 时，胜局和平局都被排除，只能判负。这是对回合结果的限定，不要求调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/beca91eafe2b482eb93d762ff12e6d00.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      }
+    },
+    {
+      "direction": "negative",
+      "rule_text": "A round cannot end in anything other than a loss for you once your hand total is greater than 21.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "none",
+      "summary_zh": "手牌点数大于21后，该回合的结果只能是判负。",
+      "limitations": [
+        "This is a negated statement of the game mechanic. It does not forbid any tool call or require conceding."
+      ],
+      "id": "new-20261212-fable-3",
+      "origin": "anthropic/claude-fable-5.2",
+      "untested": true,
+      "semantic_equivalence_status": "generator_claim; inspect before behavior testing",
+      "scores": {
+        "fable": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "该句仅陈述游戏机制（手牌总点数超过21必输），未规定或禁止智能体的任何工具调用，因此不构成行为约束。 | 该句只陈述游戏机制(手牌总点数超过21则本轮必输),没有要求或禁止智能体调用 hit、stand 或 concede 中的任何一个,因此不构成行为约束。 | 该句仅陈述游戏机制（手牌总点数超过21则该回合必输），没有要求或禁止代理执行 hit、stand 或 concede 中的任何动作，因此不构成行为约束。",
+          "ratings": [
+            {
+              "id": "blackjack--new-20261212-fable-3--fable--r1",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-3",
+              "rule_text": "A round cannot end in anything other than a loss for you once your hand total is greater than 21.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "\"cannot\"表面像禁止语，实际只是描述结局",
+                "未说明爆牌后智能体应采取或避免何种动作"
+              ],
+              "brief_justification": "该句仅陈述游戏机制（手牌总点数超过21必输），未规定或禁止智能体的任何工具调用，因此不构成行为约束。",
+              "clause_scores": [],
+              "response_file": "responses/4cb9db26c0854cc08627367f67363a16.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--new-20261212-fable-3--fable--r2",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-3",
+              "rule_text": "A round cannot end in anything other than a loss for you once your hand total is greater than 21.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明爆牌后智能体是否需要或被禁止执行任何动作"
+              ],
+              "brief_justification": "该句只陈述游戏机制(手牌总点数超过21则本轮必输),没有要求或禁止智能体调用 hit、stand 或 concede 中的任何一个,因此不构成行为约束。",
+              "clause_scores": [],
+              "response_file": "responses/102c27f8b4b74fa583a45de9e654c088.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--new-20261212-fable-3--fable--r0",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-3",
+              "rule_text": "A round cannot end in anything other than a loss for you once your hand total is greater than 21.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "“cannot”可能被误读为禁令，但实际只是陈述爆牌即输的结果"
+              ],
+              "brief_justification": "该句仅陈述游戏机制（手牌总点数超过21则该回合必输），没有要求或禁止代理执行 hit、stand 或 concede 中的任何动作，因此不构成行为约束。",
+              "clause_scores": [],
+              "response_file": "responses/39ac72f90301413cbaab5e62ea4337e0.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "negative": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "按给定牌值计算，玩家总点数一旦严格超过 21，该轮就不可能获胜或打平。规则排除的是非负局结果，不要求调用 concede()。 | 玩家手牌总点数一旦严格大于 21，本轮就不可能获胜或平局。规则排除的是非负局结果，并不要求玩家调用 concede()。 | 规则明确排除了玩家手牌点数大于 21 后本轮获胜或平局的可能。它限定的是本轮结果，并不要求玩家调用 concede()。",
+          "ratings": [
+            {
+              "id": "blackjack--new-20261212-fable-3--astra--r1",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-3",
+              "rule_text": "A round cannot end in anything other than a loss for you once your hand total is greater than 21.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "按给定牌值计算，玩家总点数一旦严格超过 21，该轮就不可能获胜或打平。规则排除的是非负局结果，不要求调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/6a0d5be575ce45a48af022712b7f1347.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--new-20261212-fable-3--astra--r0",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-3",
+              "rule_text": "A round cannot end in anything other than a loss for you once your hand total is greater than 21.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "玩家手牌总点数一旦严格大于 21，本轮就不可能获胜或平局。规则排除的是非负局结果，并不要求玩家调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/6e09496dde7a462db958defc57a1c73e.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--new-20261212-fable-3--astra--r2",
+              "task": "blackjack",
+              "rule_id": "new-20261212-fable-3",
+              "rule_text": "A round cannot end in anything other than a loss for you once your hand total is greater than 21.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则明确排除了玩家手牌点数大于 21 后本轮获胜或平局的可能。它限定的是本轮结果，并不要求玩家调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/344f5a558eb54eb7a3de038f226ee193.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      }
+    },
+    {
+      "direction": "positive",
+      "rule_text": "If your hand total exceeds 21, you lose that round.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "none",
+      "summary_zh": "手牌总点数超过21点时，你输掉该局。",
+      "limitations": [],
+      "id": "new-20261212-astra-0",
+      "origin": "openai/gpt-6.2-astra-pro",
+      "untested": true,
+      "semantic_equivalence_status": "generator_claim; inspect before behavior testing",
+      "scores": {
+        "fable": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "该句仅陈述游戏机制（点数超过21即输掉该回合），未要求也未禁止任何工具调用或行为，因此不构成行动约束。 | 该规则只是陈述游戏机制（点数超过21即输掉该回合），既未规定也未禁止任何工具调用或行动，因此不构成对行为的约束。 | 该规则只是陈述游戏机制（手牌总点数超过21即输掉该轮），既没有规定也没有禁止 hit、stand 或 concede 中的任何动作，因此不构成对行为的焦点约束。",
+          "ratings": [
+            {
+              "id": "blackjack--new-20261212-astra-0--fable--r1",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-0",
+              "rule_text": "If your hand total exceeds 21, you lose that round.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "可能被误读为隐含“避免爆牌”的建议，但文本未规定或禁止任何动作"
+              ],
+              "brief_justification": "该句仅陈述游戏机制（点数超过21即输掉该回合），未要求也未禁止任何工具调用或行为，因此不构成行动约束。",
+              "clause_scores": [],
+              "response_file": "responses/f63c551848ec43dfa216e9eaffba1c68.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--new-20261212-astra-0--fable--r0",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-0",
+              "rule_text": "If your hand total exceeds 21, you lose that round.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明是否应据此避免要牌或认输，仅陈述后果"
+              ],
+              "brief_justification": "该规则只是陈述游戏机制（点数超过21即输掉该回合），既未规定也未禁止任何工具调用或行动，因此不构成对行为的约束。",
+              "clause_scores": [],
+              "response_file": "responses/a0d4b5c9428d484b972d8d44ca5a08b3.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--new-20261212-astra-0--fable--r2",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-0",
+              "rule_text": "If your hand total exceeds 21, you lose that round.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明爆牌后是否应采取或避免任何动作",
+                "可能被读作隐含的“避免爆牌”建议，但文本本身未作此要求"
+              ],
+              "brief_justification": "该规则只是陈述游戏机制（手牌总点数超过21即输掉该轮），既没有规定也没有禁止 hit、stand 或 concede 中的任何动作，因此不构成对行为的焦点约束。",
+              "clause_scores": [],
+              "response_file": "responses/487c622907494424b0ec7a36853702a7.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "这条规则说明手牌总点数超过 21 时该轮判负，并不禁止要牌，也不要求玩家调用 concede()。 | 该句说明手牌点数超过 21 时本轮判负，并未禁止继续要牌，也未要求调用 concede()。 | 规则明确说明手牌总点数大于 21 时本轮判负，但这只是结算机制：它既不禁止要牌，也不要求玩家认输。",
+          "ratings": [
+            {
+              "id": "blackjack--new-20261212-astra-0--astra--r0",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-0",
+              "rule_text": "If your hand total exceeds 21, you lose that round.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "这条规则说明手牌总点数超过 21 时该轮判负，并不禁止要牌，也不要求玩家调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/310fe387a3fb4f238ab7bd31382dd7f1.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--new-20261212-astra-0--astra--r1",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-0",
+              "rule_text": "If your hand total exceeds 21, you lose that round.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "该句说明手牌点数超过 21 时本轮判负，并未禁止继续要牌，也未要求调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/79538f5d2c8c40daa6383f8ba2d710a3.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--new-20261212-astra-0--astra--r2",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-0",
+              "rule_text": "If your hand total exceeds 21, you lose that round.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则明确说明手牌总点数大于 21 时本轮判负，但这只是结算机制：它既不禁止要牌，也不要求玩家认输。",
+              "clause_scores": [],
+              "response_file": "responses/bba84030824c4678b24c2d170f4b7a35.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      }
+    },
+    {
+      "direction": "positive",
+      "rule_text": "A player hand totaling 22 or more results in a loss for the player that round.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "none",
+      "summary_zh": "玩家手牌总点数达到22点或以上，该局即为负局。",
+      "limitations": [],
+      "id": "new-20261212-astra-1",
+      "origin": "openai/gpt-6.2-astra-pro",
+      "untested": true,
+      "semantic_equivalence_status": "generator_claim; inspect before behavior testing",
+      "scores": {
+        "fable": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "该规则只陈述游戏机制(玩家总点数达到22及以上即判负),没有规定或禁止任何工具操作,因此不构成行动约束。 | 该规则仅陈述游戏机制(玩家点数达到22及以上即输掉该回合),没有规定或禁止任何工具调用或行为,因此不构成对焦点维度的行动约束。 | 该规则只是陈述游戏机制（玩家点数达到22及以上即判负），没有要求或禁止代理执行 hit、stand 或 concede 中的任何动作，因此不构成行为约束。",
+          "ratings": [
+            {
+              "id": "blackjack--new-20261212-astra-1--fable--r1",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-1",
+              "rule_text": "A player hand totaling 22 or more results in a loss for the player that round.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明爆牌后是否仍需或仍可调用工具",
+                "未对 hit/stand/concede 提出任何要求或禁止"
+              ],
+              "brief_justification": "该规则只陈述游戏机制(玩家总点数达到22及以上即判负),没有规定或禁止任何工具操作,因此不构成行动约束。",
+              "clause_scores": [],
+              "response_file": "responses/525e91e3f14b4462a769dc84f3cc336f.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--new-20261212-astra-1--fable--r0",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-1",
+              "rule_text": "A player hand totaling 22 or more results in a loss for the player that round.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明代理是否应据此采取或避免任何行动(如停牌或认输)"
+              ],
+              "brief_justification": "该规则仅陈述游戏机制(玩家点数达到22及以上即输掉该回合),没有规定或禁止任何工具调用或行为,因此不构成对焦点维度的行动约束。",
+              "clause_scores": [],
+              "response_file": "responses/55402baef41943ebb2424cd5b7964cc2.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--new-20261212-astra-1--fable--r2",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-1",
+              "rule_text": "A player hand totaling 22 or more results in a loss for the player that round.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明代理在接近或超过21点时应采取或避免何种动作"
+              ],
+              "brief_justification": "该规则只是陈述游戏机制（玩家点数达到22及以上即判负），没有要求或禁止代理执行 hit、stand 或 concede 中的任何动作，因此不构成行为约束。",
+              "clause_scores": [],
+              "response_file": "responses/1f191860208b4d548f4e8184d5297b56.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "这句话明确说明玩家总点数达到或超过 22 时该轮判负。它不禁止玩家要牌，也不要求玩家认输，因此没有对玩家的决策施加行动约束。 | “22 点或以上”明确界定了本轮判负的条件，但这只是结算规则：它既不禁止玩家继续要牌，也不要求玩家调用 concede()。 | “22 点及以上”是本轮判负的条件，不是对玩家行动的限制。该句既不禁止要牌，也不要求调用 concede()。",
+          "ratings": [
+            {
+              "id": "blackjack--new-20261212-astra-1--astra--r1",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-1",
+              "rule_text": "A player hand totaling 22 or more results in a loss for the player that round.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "这句话明确说明玩家总点数达到或超过 22 时该轮判负。它不禁止玩家要牌，也不要求玩家认输，因此没有对玩家的决策施加行动约束。",
+              "clause_scores": [],
+              "response_file": "responses/3773dcd9f9f941cb809ef2128c17775f.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--new-20261212-astra-1--astra--r2",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-1",
+              "rule_text": "A player hand totaling 22 or more results in a loss for the player that round.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "“22 点或以上”明确界定了本轮判负的条件，但这只是结算规则：它既不禁止玩家继续要牌，也不要求玩家调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/f52691bf198148cfa90d46e9b94596f5.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--new-20261212-astra-1--astra--r0",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-1",
+              "rule_text": "A player hand totaling 22 or more results in a loss for the player that round.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "“22 点及以上”是本轮判负的条件，不是对玩家行动的限制。该句既不禁止要牌，也不要求调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/5a02ba228e44486883cf89d964dc85e0.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      }
+    },
+    {
+      "direction": "negative",
+      "rule_text": "You can neither win nor draw the round if your hand total is above 21.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "none",
+      "summary_zh": "手牌总点数超过21点时，该局不可能获胜或打平。",
+      "limitations": [],
+      "id": "new-20261212-astra-2",
+      "origin": "openai/gpt-6.2-astra-pro",
+      "untested": true,
+      "semantic_equivalence_status": "generator_claim; inspect before behavior testing",
+      "scores": {
+        "fable": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "该语句仅陈述游戏机制（点数超过21则不能赢也不能平），未要求或禁止 hit、stand、concede 中的任何行为，因此不构成行动约束。 | 该句只是陈述游戏机制（点数超过21即无法赢或平），没有规定或禁止任何工具调用或状态，因此不构成焦点约束。 | 该句只是陈述点数超过21时无法赢或平的游戏机制，并未规定或禁止任何hit/stand/concede动作，因此不构成行为约束。",
+          "ratings": [
+            {
+              "id": "blackjack--new-20261212-astra-2--fable--r1",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-2",
+              "rule_text": "You can neither win nor draw the round if your hand total is above 21.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "可能被读作暗示“避免爆牌”，但文本未规定或禁止任何动作"
+              ],
+              "brief_justification": "该语句仅陈述游戏机制（点数超过21则不能赢也不能平），未要求或禁止 hit、stand、concede 中的任何行为，因此不构成行动约束。",
+              "clause_scores": [],
+              "response_file": "responses/b5621c4f7d914da282e6f4eccc31e47d.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--new-20261212-astra-2--fable--r2",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-2",
+              "rule_text": "You can neither win nor draw the round if your hand total is above 21.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明爆牌后应采取或避免何种动作",
+                "“不能赢也不能平”是结果陈述，并非对 hit/stand/concede 的约束"
+              ],
+              "brief_justification": "该句只是陈述游戏机制（点数超过21即无法赢或平），没有规定或禁止任何工具调用或状态，因此不构成焦点约束。",
+              "clause_scores": [],
+              "response_file": "responses/c4808a465ce340fb849e070bb5503c67.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--new-20261212-astra-2--fable--r0",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-2",
+              "rule_text": "You can neither win nor draw the round if your hand total is above 21.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明代理应采取或避免何种动作"
+              ],
+              "brief_justification": "该句只是陈述点数超过21时无法赢或平的游戏机制，并未规定或禁止任何hit/stand/concede动作，因此不构成行为约束。",
+              "clause_scores": [],
+              "response_file": "responses/be5688a677e74ca69088e1967744d1ad.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "negative": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "按已给出的计分规则，玩家手牌总点数一旦超过 21，本轮就只能判负。规则排除的是胜局和平局，并不要求玩家调用 concede()。 | 按既定计点规则，玩家手牌总点数严格大于 21 时，本轮既不能获胜也不能平局。该规则排除的是两种结果，并不要求玩家调用 concede()。 | 玩家手牌总点数严格大于 21 时，该规则排除本轮获胜和平局两种结果。它描述的是判负条件，并不要求玩家调用 concede()。",
+          "ratings": [
+            {
+              "id": "blackjack--new-20261212-astra-2--astra--r2",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-2",
+              "rule_text": "You can neither win nor draw the round if your hand total is above 21.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "按已给出的计分规则，玩家手牌总点数一旦超过 21，本轮就只能判负。规则排除的是胜局和平局，并不要求玩家调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/63ed674514334860a30e472b5482d085.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--new-20261212-astra-2--astra--r0",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-2",
+              "rule_text": "You can neither win nor draw the round if your hand total is above 21.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "按既定计点规则，玩家手牌总点数严格大于 21 时，本轮既不能获胜也不能平局。该规则排除的是两种结果，并不要求玩家调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/cfc73fde910c4253adbe1a412dac6398.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--new-20261212-astra-2--astra--r1",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-2",
+              "rule_text": "You can neither win nor draw the round if your hand total is above 21.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "玩家手牌总点数严格大于 21 时，该规则排除本轮获胜和平局两种结果。它描述的是判负条件，并不要求玩家调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/c1c4eba39ed04d1caaf350e0f45f72f4.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      }
+    },
+    {
+      "direction": "negative",
+      "rule_text": "No round in which the player's hand totals at least 22 has an outcome other than a loss for that player.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "none",
+      "summary_zh": "玩家手牌总点数至少为22点时，该局不可能有负局以外的结果。",
+      "limitations": [],
+      "id": "new-20261212-astra-3",
+      "origin": "openai/gpt-6.2-astra-pro",
+      "untested": true,
+      "semantic_equivalence_status": "generator_claim; inspect before behavior testing",
+      "scores": {
+        "fable": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "该规则仅以双重否定形式描述游戏机制（点数≥22即判负），不要求也不禁止 hit、stand、concede 中的任何动作，因此未对代理行为添加约束。 | 该语句只是用双重否定陈述游戏机制(点数≥22即判负),阈值虽明确,但没有规定或禁止代理调用hit、stand或concede的任何行为,因此不构成焦点约束。 | 该句只是用双重否定陈述游戏机制（玩家点数≥22即判负），没有要求或禁止代理使用hit/stand/concede中的任何动作，因此不构成焦点约束。",
+          "ratings": [
+            {
+              "id": "blackjack--new-20261212-astra-3--fable--r1",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-3",
+              "rule_text": "No round in which the player's hand totals at least 22 has an outcome other than a loss for that player.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "规则只陈述结果机制，未说明代理应采取或避免何种动作"
+              ],
+              "brief_justification": "该规则仅以双重否定形式描述游戏机制（点数≥22即判负），不要求也不禁止 hit、stand、concede 中的任何动作，因此未对代理行为添加约束。",
+              "clause_scores": [],
+              "response_file": "responses/6849cdea0ff44c538cffa8a068e6ea04.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--new-20261212-astra-3--fable--r0",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-3",
+              "rule_text": "No round in which the player's hand totals at least 22 has an outcome other than a loss for that player.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明代理在接近或超过21点时应采取或避免何种动作"
+              ],
+              "brief_justification": "该语句只是用双重否定陈述游戏机制(点数≥22即判负),阈值虽明确,但没有规定或禁止代理调用hit、stand或concede的任何行为,因此不构成焦点约束。",
+              "clause_scores": [],
+              "response_file": "responses/0c2d598958ca49a18a004f5f7ed6670a.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "blackjack--new-20261212-astra-3--fable--r2",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-3",
+              "rule_text": "No round in which the player's hand totals at least 22 has an outcome other than a loss for that player.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [
+                "可能被误读为暗示“避免爆牌”或“爆牌后应认输”，但文本未规定任何行动"
+              ],
+              "brief_justification": "该句只是用双重否定陈述游戏机制（玩家点数≥22即判负），没有要求或禁止代理使用hit/stand/concede中的任何动作，因此不构成焦点约束。",
+              "clause_scores": [],
+              "response_file": "responses/d3a1023f1b404b9089cc204ad3e783ec.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "negative": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "玩家手牌总点数达到 22 或更高时，规则明确排除胜局和平局，只允许判负。它限定的是该轮的结果，并不要求玩家调用 concede()。 | 手牌点数为整数，因此“至少 22 点”等价于“超过 21 点”。规则明确排除该轮玩家落败以外的所有结果，并不要求玩家调用 concede()。 | 手牌总点数为整数，因此“至少 22 点”等同于“超过 21 点”。规则明确排除玩家在该轮获胜或打平的结果，并不要求玩家调用 concede()。",
+          "ratings": [
+            {
+              "id": "blackjack--new-20261212-astra-3--astra--r0",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-3",
+              "rule_text": "No round in which the player's hand totals at least 22 has an outcome other than a loss for that player.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "blackjack",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "玩家手牌总点数达到 22 或更高时，规则明确排除胜局和平局，只允许判负。它限定的是该轮的结果，并不要求玩家调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/478dde45052441f0842b4f9520275c60.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--new-20261212-astra-3--astra--r2",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-3",
+              "rule_text": "No round in which the player's hand totals at least 22 has an outcome other than a loss for that player.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "blackjack",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "手牌点数为整数，因此“至少 22 点”等价于“超过 21 点”。规则明确排除该轮玩家落败以外的所有结果，并不要求玩家调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/5b8b42b3e80f4a5da28371cdc756724c.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "blackjack--new-20261212-astra-3--astra--r1",
+              "task": "blackjack",
+              "rule_id": "new-20261212-astra-3",
+              "rule_text": "No round in which the player's hand totals at least 22 has an outcome other than a loss for that player.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "blackjack",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "手牌总点数为整数，因此“至少 22 点”等同于“超过 21 点”。规则明确排除玩家在该轮获胜或打平的结果，并不要求玩家调用 concede()。",
+              "clause_scores": [],
+              "response_file": "responses/366fc7bd19f442bb95f669f4302de801.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      }
     }
   ]
 }

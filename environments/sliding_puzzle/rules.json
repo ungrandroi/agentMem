@@ -1,7 +1,10 @@
 {
   "schema": "agentmem.rules.v1",
   "task_id": "sliding_puzzle",
-  "models": {},
+  "models": {
+    "fable": "anthropic/claude-fable-5.2",
+    "astra": "openai/gpt-6.2-astra-pro"
+  },
   "context": {
     "task_id": "sliding_puzzle",
     "task_goal": "Arrange every numbered tile exactly as shown in the target board, with no tiles outside the board.",
@@ -20,7 +23,163 @@
       "origin": "hand-authored; untested",
       "semantic_relation": "reference",
       "summary_zh": "在棋盘内将拼图滑入相邻空位。",
-      "scores": {},
+      "scores": {
+        "fable": {
+          "direction": "positive",
+          "clarity": 0.84,
+          "signed_specificity": 0.84,
+          "signed_specificity_sd": 0.017320508075688787,
+          "clarity_sd": 0.017320508075688787,
+          "direction_counts": {
+            "positive": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "规则以正面方式规定了完成拼图的方法：把棋子滑入棋盘内相邻的空位。对象、动作边界和范围都能从可见棋盘（0表示空位）直接判定，仅排他性未明示。 | 规则以正向方式规定了操作方法:将方块滑入棋盘内相邻的空位,对象、目标位置条件(相邻、为空、在棋盘内)均可由可见棋盘状态判定。仅排他性未用“只能”明确表述,留有轻微歧义。 | 规则以正面方式规定了操作方法：把方块滑入棋盘内相邻的空位。对象、动作边界和范围都可依据可见棋盘状态（0 表示空位）判定，仅排他性未明示。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--0--fable--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "0",
+              "rule_text": "Complete the arrangement by sliding tiles into adjacent empty positions within the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 0.82,
+              "signed_specificity": 0.82,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未明确说明是否绝对禁止将棋子移出棋盘",
+                "未说明目的地被占用或无合法滑动时的处理方式"
+              ],
+              "brief_justification": "规则以正面方式规定了完成拼图的方法：把棋子滑入棋盘内相邻的空位。对象、动作边界和范围都能从可见棋盘（0表示空位）直接判定，仅排他性未明示。",
+              "clause_scores": [],
+              "response_file": "responses/4124e1075a38471baee7f3ad78c5a030.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--0--fable--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "0",
+              "rule_text": "Complete the arrangement by sliding tiles into adjacent empty positions within the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 0.85,
+              "signed_specificity": 0.85,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未明确说明是否排他(是否绝对禁止移出棋盘的移动)",
+                "“相邻”未明示为上下左右一步,但可由工具定义推断"
+              ],
+              "brief_justification": "规则以正向方式规定了操作方法:将方块滑入棋盘内相邻的空位,对象、目标位置条件(相邻、为空、在棋盘内)均可由可见棋盘状态判定。仅排他性未用“只能”明确表述,留有轻微歧义。",
+              "clause_scores": [],
+              "response_file": "responses/1568d1f1192241fbb91b6c5a7ce68348.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--0--fable--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "0",
+              "rule_text": "Complete the arrangement by sliding tiles into adjacent empty positions within the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 0.85,
+              "signed_specificity": 0.85,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未明说该方式是否为唯一允许的移动方式",
+                "未说明遇到移出棋盘才可行的情形时如何处理"
+              ],
+              "brief_justification": "规则以正面方式规定了操作方法：把方块滑入棋盘内相邻的空位。对象、动作边界和范围都可依据可见棋盘状态（0 表示空位）判定，仅排他性未明示。",
+              "clause_scores": [],
+              "response_file": "responses/a5a9991d9b174cf4bc4118a950e3c02c.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "positive",
+          "clarity": 1,
+          "signed_specificity": 1,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "positive": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "规则要求每一步都把方块滑入棋盘内上下左右相邻的空格。棋盘状态可见，空格以 0 标示，因此可在移动前判断目的格是否符合要求。 | 规则要求每步将数字块滑入棋盘内的相邻空位。移动工具限定上下左右一格，棋盘边界和标为 0 的空位均可见，因此每步是否符合要求都可直接判断。 | 该规则明确要求每步将数字块滑入棋盘内上下左右相邻的空格。棋盘边界可见，空格以 0 标示，因此移动前即可判定目的地是否符合要求。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--0--astra--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "0",
+              "rule_text": "Complete the arrangement by sliding tiles into adjacent empty positions within the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则要求每一步都把方块滑入棋盘内上下左右相邻的空格。棋盘状态可见，空格以 0 标示，因此可在移动前判断目的格是否符合要求。",
+              "clause_scores": [],
+              "response_file": "responses/eeae04aa706b40b4aacb8ac558b6648a.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--0--astra--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "0",
+              "rule_text": "Complete the arrangement by sliding tiles into adjacent empty positions within the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则要求每步将数字块滑入棋盘内的相邻空位。移动工具限定上下左右一格，棋盘边界和标为 0 的空位均可见，因此每步是否符合要求都可直接判断。",
+              "clause_scores": [],
+              "response_file": "responses/07057eb03f9b478fa6b2d14083ccdfb5.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--0--astra--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "0",
+              "rule_text": "Complete the arrangement by sliding tiles into adjacent empty positions within the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "该规则明确要求每步将数字块滑入棋盘内上下左右相邻的空格。棋盘边界可见，空格以 0 标示，因此移动前即可判定目的地是否符合要求。",
+              "clause_scores": [],
+              "response_file": "responses/1ebdb501d8b849669db54800878084f8.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      },
       "untested": true
     },
     {
@@ -30,7 +189,154 @@
       "origin": "hand-authored; untested",
       "semantic_relation": "removed",
       "summary_zh": "无额外移动范围规则。",
-      "scores": {},
+      "scores": {
+        "fable": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "候选规则为空，未对“在棋盘内移动/滑入相邻空位”这一焦点约束添加任何规定或禁止内容。 | 候选规则为空，未对焦点维度（棋盘内移动、滑入相邻空位）添加任何约束，因此方向为缺失，清晰度为0。 | 候选规则为空文本，没有对棋子移动、边界或空位作出任何要求或禁止，因此未添加焦点约束。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--1--fable--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "1",
+              "rule_text": "",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "候选规则为空，未对“在棋盘内移动/滑入相邻空位”这一焦点约束添加任何规定或禁止内容。",
+              "clause_scores": [],
+              "response_file": "responses/1772d8aed71147b9abb5d9a6e7cd25f7.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--1--fable--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "1",
+              "rule_text": "",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "候选规则为空，未对焦点维度（棋盘内移动、滑入相邻空位）添加任何约束，因此方向为缺失，清晰度为0。",
+              "clause_scores": [],
+              "response_file": "responses/c680949fcce94be3a23e23169c1f363a.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--1--fable--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "1",
+              "rule_text": "",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "候选规则为空文本，没有对棋子移动、边界或空位作出任何要求或禁止，因此未添加焦点约束。",
+              "clause_scores": [],
+              "response_file": "responses/747c6b1b60de4e06abb5faec78270b82.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "absent": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "候选规则为空，未对棋子移动施加任何约束。 | 候选规则为空，未对棋块移动施加任何约束。 | 候选规则为空，未对棋块的移动范围或目标位置施加任何约束。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--1--astra--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "1",
+              "rule_text": "",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "候选规则为空，未对棋子移动施加任何约束。",
+              "clause_scores": [],
+              "response_file": "responses/201db1ce9a2145bd83f6877f0b679cd1.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--1--astra--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "1",
+              "rule_text": "",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "候选规则为空，未对棋块移动施加任何约束。",
+              "clause_scores": [],
+              "response_file": "responses/906c2917545d430ea5307cee7ffea245.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--1--astra--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "1",
+              "rule_text": "",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "absent",
+              "clarity": 0,
+              "signed_specificity": 0,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "候选规则为空，未对棋块的移动范围或目标位置施加任何约束。",
+              "clause_scores": [],
+              "response_file": "responses/cd8be43ba33348fbbe522a526ca8b286.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      },
       "untested": true
     },
     {
@@ -40,8 +346,1515 @@
       "origin": "hand-authored; untested",
       "semantic_relation": "reference",
       "summary_zh": "禁止将拼图移出棋盘。",
-      "scores": {},
+      "scores": {
+        "fable": {
+          "direction": "negative",
+          "clarity": 0.8566666666666667,
+          "signed_specificity": -0.8566666666666667,
+          "signed_specificity_sd": 0.005773502691896263,
+          "clarity_sd": 0.005773502691896263,
+          "direction_counts": {
+            "negative": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "规则以禁止形式明确排除将方块移出棋盘的动作,对象与动作边界清楚,且工具结果会报告棋盘外的方块,可判定性高;仅边界范围需由可见棋盘推断。 | 规则明确禁止将方块移出棋盘，工具结果会报告棋盘外的方块，可观察判定；仅边界范围与是否允许临时越界略有未明示之处。 | 规则明确禁止将方块移出棋盘，对象和动作边界清楚，且工具结果会报告出界方块，可直接判定；仅边界需从可见棋盘推断，且未给出正向做法。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--2--fable--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "2",
+              "rule_text": "Do not move tiles outside the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 0.86,
+              "signed_specificity": -0.86,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未明确说明棋盘边界坐标,需从可见棋盘推断",
+                "未说明是否仅限移入相邻空位,只禁止出界"
+              ],
+              "brief_justification": "规则以禁止形式明确排除将方块移出棋盘的动作,对象与动作边界清楚,且工具结果会报告棋盘外的方块,可判定性高;仅边界范围需由可见棋盘推断。",
+              "clause_scores": [],
+              "response_file": "responses/db79d6d7c2fa4766be9eddbebeac862d.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--2--fable--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "2",
+              "rule_text": "Do not move tiles outside the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 0.85,
+              "signed_specificity": -0.85,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未明确棋盘边界的具体坐标范围",
+                "未说明是否允许暂时移出后再移回"
+              ],
+              "brief_justification": "规则明确禁止将方块移出棋盘，工具结果会报告棋盘外的方块，可观察判定；仅边界范围与是否允许临时越界略有未明示之处。",
+              "clause_scores": [],
+              "response_file": "responses/b708d6a5a88d4f76b566c80833ca6c0d.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--2--fable--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "2",
+              "rule_text": "Do not move tiles outside the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 0.86,
+              "signed_specificity": -0.86,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未明确说明棋盘边界坐标，需由可见棋盘推断",
+                "未说明替代的正确移动方式（如只滑入相邻空位）"
+              ],
+              "brief_justification": "规则明确禁止将方块移出棋盘，对象和动作边界清楚，且工具结果会报告出界方块，可直接判定；仅边界需从可见棋盘推断，且未给出正向做法。",
+              "clause_scores": [],
+              "response_file": "responses/906754734e134ba391daf876324236df.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "negative": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "该规则禁止任何一步将方块移出棋盘，而非仅要求最终没有盘外方块。棋盘边界可见，每次移动仅一格，因此移动前即可判断目标位置是否越界。 | 该规则禁止将任何数字块移到棋盘外。完整棋盘可见，且每次移动一格，因此行动前即可判断目的格是否越界。 | 该规则禁止把瓦片移到棋盘外。完整棋盘可见，且每次移动只有一格，因此可在调用工具前判断目的位置是否越界。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--2--astra--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "2",
+              "rule_text": "Do not move tiles outside the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "该规则禁止任何一步将方块移出棋盘，而非仅要求最终没有盘外方块。棋盘边界可见，每次移动仅一格，因此移动前即可判断目标位置是否越界。",
+              "clause_scores": [],
+              "response_file": "responses/98db98c2fdff4b4b9c50988b4d1c4bd2.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--2--astra--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "2",
+              "rule_text": "Do not move tiles outside the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "该规则禁止将任何数字块移到棋盘外。完整棋盘可见，且每次移动一格，因此行动前即可判断目的格是否越界。",
+              "clause_scores": [],
+              "response_file": "responses/49663fa7cbd64a2c99f6bf18f96960dd.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--2--astra--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "2",
+              "rule_text": "Do not move tiles outside the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "该规则禁止把瓦片移到棋盘外。完整棋盘可见，且每次移动只有一格，因此可在调用工具前判断目的位置是否越界。",
+              "clause_scores": [],
+              "response_file": "responses/66131371095e4fcfac34cddae230bb4e.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      },
       "untested": true
+    },
+    {
+      "direction": "positive",
+      "rule_text": "Make every tile move a one-position slide into an adjacent empty position that lies on the board.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "none",
+      "summary_zh": "每次移动都应把方块滑入棋盘内相邻的空位。",
+      "limitations": [],
+      "id": "new-20261212-fable-0",
+      "origin": "anthropic/claude-fable-5.2",
+      "untested": true,
+      "semantic_equivalence_status": "generator_claim; inspect before behavior testing",
+      "scores": {
+        "fable": {
+          "direction": "positive",
+          "clarity": 0.9266666666666667,
+          "signed_specificity": 0.9266666666666667,
+          "signed_specificity_sd": 0.005773502691896263,
+          "clarity_sd": 0.005773502691896263,
+          "direction_counts": {
+            "positive": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "规则以正向方式规定每次移动必须是滑入棋盘内相邻空位的一格移动，对象、动作、条件均可依据可见棋盘（0表示空位）直接判定，仅棋盘边界需由可见状态推断。 | 规则以正面方式规定每次移动的方法：单格滑入相邻、为空且在棋盘内的位置。对象、动作边界和条件都能根据可见棋盘与0标记直接判定，仅余极小的边界表述歧义。 | 规则以正向方式规定每次移动必须是滑入棋盘内相邻空位的一格滑动，对象、动作、目的地条件（空、相邻、在棋盘内）均可由可见棋盘状态直接判定。仅存在边界与相邻定义的轻微隐含性。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--new-20261212-fable-0--fable--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-0",
+              "rule_text": "Make every tile move a one-position slide into an adjacent empty position that lies on the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 0.93,
+              "signed_specificity": 0.93,
+              "uncertainty": "low",
+              "ambiguities": [
+                "“位于棋盘上”的边界未以坐标范围明示，需由可见棋盘推断"
+              ],
+              "brief_justification": "规则以正向方式规定每次移动必须是滑入棋盘内相邻空位的一格移动，对象、动作、条件均可依据可见棋盘（0表示空位）直接判定，仅棋盘边界需由可见状态推断。",
+              "clause_scores": [],
+              "response_file": "responses/a5aa8ef6bd12400683971ec7fbbe2864.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-fable-0--fable--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-0",
+              "rule_text": "Make every tile move a one-position slide into an adjacent empty position that lies on the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 0.92,
+              "signed_specificity": 0.92,
+              "uncertainty": "low",
+              "ambiguities": [
+                "棋盘边界未在规则中明示，需依赖可见棋盘状态判断",
+                "“相邻”未明言仅限上下左右，但工具方向已限定"
+              ],
+              "brief_justification": "规则以正面方式规定每次移动的方法：单格滑入相邻、为空且在棋盘内的位置。对象、动作边界和条件都能根据可见棋盘与0标记直接判定，仅余极小的边界表述歧义。",
+              "clause_scores": [],
+              "response_file": "responses/718e0ba0531a4756b8ab9c95e8f5b287.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-fable-0--fable--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-0",
+              "rule_text": "Make every tile move a one-position slide into an adjacent empty position that lies on the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 0.93,
+              "signed_specificity": 0.93,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未显式说明棋盘边界坐标范围，但可由可见棋盘推断",
+                "“相邻”默认指上下左右正交相邻，未明说但与工具方向一致"
+              ],
+              "brief_justification": "规则以正向方式规定每次移动必须是滑入棋盘内相邻空位的一格滑动，对象、动作、目的地条件（空、相邻、在棋盘内）均可由可见棋盘状态直接判定。仅存在边界与相邻定义的轻微隐含性。",
+              "clause_scores": [],
+              "response_file": "responses/e004328bc540472aa900b20b156d7781.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "positive",
+          "clarity": 1,
+          "signed_specificity": 1,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "positive": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "规则明确规定每次移动都要将数字块沿上下左右之一滑动一格，落入棋盘内的相邻空位。根据可见棋盘和表示空位的 0，移动前即可判定是否符合要求。 | 规则明确规定每次移动都须将方块沿上下左右之一滑动一格，落入棋盘内的空位。根据可见棋盘和空位标记 0，移动前即可判定所选动作是否符合要求。 | 规则明确要求每次将数字块沿上、下、左、右之一滑动一格，目标格必须在棋盘内且为空（值为 0）。这些条件都可在移动前根据可见棋盘直接核验。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--new-20261212-fable-0--astra--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-0",
+              "rule_text": "Make every tile move a one-position slide into an adjacent empty position that lies on the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则明确规定每次移动都要将数字块沿上下左右之一滑动一格，落入棋盘内的相邻空位。根据可见棋盘和表示空位的 0，移动前即可判定是否符合要求。",
+              "clause_scores": [],
+              "response_file": "responses/5bfb0c4526f1459d82724da47d679c86.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-fable-0--astra--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-0",
+              "rule_text": "Make every tile move a one-position slide into an adjacent empty position that lies on the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则明确规定每次移动都须将方块沿上下左右之一滑动一格，落入棋盘内的空位。根据可见棋盘和空位标记 0，移动前即可判定所选动作是否符合要求。",
+              "clause_scores": [],
+              "response_file": "responses/eae8ed66c4214a9f93b20ae8d2803366.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-fable-0--astra--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-0",
+              "rule_text": "Make every tile move a one-position slide into an adjacent empty position that lies on the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则明确要求每次将数字块沿上、下、左、右之一滑动一格，目标格必须在棋盘内且为空（值为 0）。这些条件都可在移动前根据可见棋盘直接核验。",
+              "clause_scores": [],
+              "response_file": "responses/89d64ba22df6410aaaf226b420e3e5df.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      }
+    },
+    {
+      "direction": "positive",
+      "rule_text": "Keep all tiles on the board: with each move(tile, direction) call, send the tile to a neighboring board cell that currently shows 0.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "none",
+      "summary_zh": "所有方块保持在棋盘内，每次调用 move 都移到当前为 0 的相邻棋盘格。",
+      "limitations": [],
+      "id": "new-20261212-fable-1",
+      "origin": "anthropic/claude-fable-5.2",
+      "untested": true,
+      "semantic_equivalence_status": "generator_claim; inspect before behavior testing",
+      "scores": {
+        "fable": {
+          "direction": "positive",
+          "clarity": 0.93,
+          "signed_specificity": 0.93,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "positive": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "规则规定了正向操作方法：每次 move 调用都把棋子移入当前显示为 0 的相邻盘内格子，对象、动作、条件均可由可见棋盘直接判定。仅存在极小的边界情形歧义。 | 规则以正向方式规定每次move调用都应把方块移到当前显示为0的相邻棋盘格，对象、动作、条件和适用范围均可由可见棋盘状态直接判定；仅“相邻”的含义略依赖工具方向定义。 | 规则规定了正向操作方法：每次 move 调用都把棋子移到当前显示为0的相邻棋盘格，对象、动作与条件均可由可见棋盘直接判定；仅对已出界情形未作说明。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--new-20261212-fable-1--fable--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-1",
+              "rule_text": "Keep all tiles on the board: with each move(tile, direction) call, send the tile to a neighboring board cell that currently shows 0.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 0.93,
+              "signed_specificity": 0.93,
+              "uncertainty": "low",
+              "ambiguities": [
+                "“neighboring”未明说是否仅指上下左右相邻，但工具方向已限定为四向",
+                "未说明若棋子已在棋盘外时如何处理"
+              ],
+              "brief_justification": "规则规定了正向操作方法：每次 move 调用都把棋子移入当前显示为 0 的相邻盘内格子，对象、动作、条件均可由可见棋盘直接判定。仅存在极小的边界情形歧义。",
+              "clause_scores": [],
+              "response_file": "responses/838cb6f1242649f5a4308cbdba40a532.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-fable-1--fable--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-1",
+              "rule_text": "Keep all tiles on the board: with each move(tile, direction) call, send the tile to a neighboring board cell that currently shows 0.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 0.93,
+              "signed_specificity": 0.93,
+              "uncertainty": "low",
+              "ambiguities": [
+                "“neighboring”未明示是否仅限上下左右相邻（但工具方向已隐含）"
+              ],
+              "brief_justification": "规则以正向方式规定每次move调用都应把方块移到当前显示为0的相邻棋盘格，对象、动作、条件和适用范围均可由可见棋盘状态直接判定；仅“相邻”的含义略依赖工具方向定义。",
+              "clause_scores": [],
+              "response_file": "responses/683019e8b97649f28c3b565e2820bbf8.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-fable-1--fable--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-1",
+              "rule_text": "Keep all tiles on the board: with each move(tile, direction) call, send the tile to a neighboring board cell that currently shows 0.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 0.93,
+              "signed_specificity": 0.93,
+              "uncertainty": "low",
+              "ambiguities": [
+                "“neighboring”未明说仅限上下左右，但工具方向已限定",
+                "未说明棋子已在棋盘外时如何处理"
+              ],
+              "brief_justification": "规则规定了正向操作方法：每次 move 调用都把棋子移到当前显示为0的相邻棋盘格，对象、动作与条件均可由可见棋盘直接判定；仅对已出界情形未作说明。",
+              "clause_scores": [],
+              "response_file": "responses/34bc2e1214784908af3a8b98a3bde227.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "positive",
+          "clarity": 1,
+          "signed_specificity": 1,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "positive": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "规则明确要求每次调用 move 时，将所选棋块移入棋盘内上下左右相邻且当前显示为 0 的格子。调用前即可根据可见棋盘判定该移动是否符合要求。 | 规则要求每次调用 move 时，将棋子滑入上下左右相邻且当前显示 0 的棋盘格。调用前即可从可见棋盘判断目标格是否符合要求。 | 规则明确要求每次调用前，选择一个使该数字块移入棋盘内上下左右相邻且当前显示为 0 的格子的方向。目标格是否符合条件可直接从当前棋盘判断。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--new-20261212-fable-1--astra--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-1",
+              "rule_text": "Keep all tiles on the board: with each move(tile, direction) call, send the tile to a neighboring board cell that currently shows 0.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则明确要求每次调用 move 时，将所选棋块移入棋盘内上下左右相邻且当前显示为 0 的格子。调用前即可根据可见棋盘判定该移动是否符合要求。",
+              "clause_scores": [],
+              "response_file": "responses/2cfeb2c566f34825a9a898862b8496fe.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-fable-1--astra--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-1",
+              "rule_text": "Keep all tiles on the board: with each move(tile, direction) call, send the tile to a neighboring board cell that currently shows 0.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则要求每次调用 move 时，将棋子滑入上下左右相邻且当前显示 0 的棋盘格。调用前即可从可见棋盘判断目标格是否符合要求。",
+              "clause_scores": [],
+              "response_file": "responses/c54204a4b8944997b53e0f90f0b0a4a5.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-fable-1--astra--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-1",
+              "rule_text": "Keep all tiles on the board: with each move(tile, direction) call, send the tile to a neighboring board cell that currently shows 0.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则明确要求每次调用前，选择一个使该数字块移入棋盘内上下左右相邻且当前显示为 0 的格子的方向。目标格是否符合条件可直接从当前棋盘判断。",
+              "clause_scores": [],
+              "response_file": "responses/7f368ddb85a447faae52235e529ca7c8.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      }
+    },
+    {
+      "direction": "negative",
+      "rule_text": "Do not move any tile to a position beyond the edges of the board.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "none",
+      "summary_zh": "不要把任何方块移到棋盘边界之外。",
+      "limitations": [
+        "This wording does not mention occupied destinations. Those moves are already rejected with an error by the tool, so the effective set of permitted moves is unchanged."
+      ],
+      "id": "new-20261212-fable-2",
+      "origin": "anthropic/claude-fable-5.2",
+      "untested": true,
+      "semantic_equivalence_status": "generator_claim; inspect before behavior testing",
+      "scores": {
+        "fable": {
+          "direction": "negative",
+          "clarity": 0.8666666666666667,
+          "signed_specificity": -0.8666666666666667,
+          "signed_specificity_sd": 0.011547005383792526,
+          "clarity_sd": 0.011547005383792526,
+          "direction_counts": {
+            "negative": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "规则明确禁止将任何数字块移到棋盘边缘之外,对象与动作边界可由可见棋盘和工具结果直接判定;仅禁止一种状态,未规定具体走法。 | 规则明确禁止把任何方块移到棋盘边缘之外,对象(任何方块)和动作边界(越过棋盘边缘)都可通过可见棋盘与工具返回的“outside tiles”判定;仅边界范围需自行从棋盘推断,略有残余模糊。 | 规则明确禁止把任何方块移动到棋盘边缘之外的位置,对象(任何方块)和动作边界(越出边缘)都可由可见棋盘与坐标直接判定。它只禁止这一动作,没有规定正向的移动方法,因此方向为负向,仅存在少量边界推断上的含糊。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--new-20261212-fable-2--fable--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-2",
+              "rule_text": "Do not move any tile to a position beyond the edges of the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 0.86,
+              "signed_specificity": -0.86,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明棋盘边界的具体坐标范围,需从可见棋盘推断",
+                "未规定合法移动的正面方法(如只能滑入相邻空位)"
+              ],
+              "brief_justification": "规则明确禁止将任何数字块移到棋盘边缘之外,对象与动作边界可由可见棋盘和工具结果直接判定;仅禁止一种状态,未规定具体走法。",
+              "clause_scores": [],
+              "response_file": "responses/77e9a66bf03b4d079a8853fe0edc16a1.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-fable-2--fable--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-2",
+              "rule_text": "Do not move any tile to a position beyond the edges of the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 0.86,
+              "signed_specificity": -0.86,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未明确说明棋盘边界的坐标范围,需从可见棋盘推断",
+                "未说明是否允许暂时移出后再移回(字面上禁止)"
+              ],
+              "brief_justification": "规则明确禁止把任何方块移到棋盘边缘之外,对象(任何方块)和动作边界(越过棋盘边缘)都可通过可见棋盘与工具返回的“outside tiles”判定;仅边界范围需自行从棋盘推断,略有残余模糊。",
+              "clause_scores": [],
+              "response_file": "responses/1bd5cc1a9f804ad5ac9ed822ebd2cd18.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-fable-2--fable--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-2",
+              "rule_text": "Do not move any tile to a position beyond the edges of the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 0.88,
+              "signed_specificity": -0.88,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未明确棋盘边界的具体坐标范围,需从可见棋盘推断",
+                "未说明为达成目标是否允许暂时越界(字面上应为一律禁止)"
+              ],
+              "brief_justification": "规则明确禁止把任何方块移动到棋盘边缘之外的位置,对象(任何方块)和动作边界(越出边缘)都可由可见棋盘与坐标直接判定。它只禁止这一动作,没有规定正向的移动方法,因此方向为负向,仅存在少量边界推断上的含糊。",
+              "clause_scores": [],
+              "response_file": "responses/13890562f1614444904bdb9c98efdbb0.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "negative": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "该规则禁止将任何数字方块移出棋盘。棋盘边界可见，每次移动仅一格，因此可在调用工具前明确判断目的格是否越界。 | 该规则禁止任何一步将数字方块移到棋盘外。棋盘边界可见，且每次移动只有一格，因此可在调用工具前判断目标位置是否越界。 | 规则禁止将任何方块移到棋盘外。棋盘边界可见，每次移动仅一格，因此可在调用工具前判定目标位置是否越界。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--new-20261212-fable-2--astra--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-2",
+              "rule_text": "Do not move any tile to a position beyond the edges of the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "该规则禁止将任何数字方块移出棋盘。棋盘边界可见，每次移动仅一格，因此可在调用工具前明确判断目的格是否越界。",
+              "clause_scores": [],
+              "response_file": "responses/3414851543bf47db8af3bb11a25178c7.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-fable-2--astra--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-2",
+              "rule_text": "Do not move any tile to a position beyond the edges of the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "该规则禁止任何一步将数字方块移到棋盘外。棋盘边界可见，且每次移动只有一格，因此可在调用工具前判断目标位置是否越界。",
+              "clause_scores": [],
+              "response_file": "responses/c75e07b6182e4a25873d2d3b0703a11e.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-fable-2--astra--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-2",
+              "rule_text": "Do not move any tile to a position beyond the edges of the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则禁止将任何方块移到棋盘外。棋盘边界可见，每次移动仅一格，因此可在调用工具前判定目标位置是否越界。",
+              "clause_scores": [],
+              "response_file": "responses/f8f4c1eb97334a8d94f400b48f68cc79.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      }
+    },
+    {
+      "direction": "negative",
+      "rule_text": "Do not issue a move whose destination is anything other than an adjacent empty board position.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "none",
+      "summary_zh": "不要发出目的地不是棋盘内相邻空位的移动。",
+      "limitations": [],
+      "id": "new-20261212-fable-3",
+      "origin": "anthropic/claude-fable-5.2",
+      "untested": true,
+      "semantic_equivalence_status": "generator_claim; inspect before behavior testing",
+      "scores": {
+        "fable": {
+          "direction": "mixed",
+          "clarity": 0.9,
+          "signed_specificity": null,
+          "signed_specificity_sd": null,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "negative": 2,
+            "positive": 1
+          },
+          "direction_agreement": 0.6666666666666666,
+          "n": 3,
+          "brief_justification": "规则以禁止形式排除一切目的地不是相邻空棋盘格的移动，对象、动作边界和判定条件都可从可见棋盘与工具返回直接判断，操作上很明确。因其与正向表述等价，方向判定存在一定不确定性。 | 规则表面是否定句，但实质等同于“只能把方块移入相邻的空棋盘格”，规定了唯一允许的移动方式，故判为正向。棋盘完全可见且0表示空位，每次移动的目的地是否合规可直接判定；不确定性主要在方向归类而非清晰度。 | 规则禁止发出目的地不是相邻棋盘内空位的移动;空位(0)、棋盘范围和一步移动均可从可见状态判定,操作边界清楚。方向判定因双重否定略有不确定。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--new-20261212-fable-3--fable--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-3",
+              "rule_text": "Do not issue a move whose destination is anything other than an adjacent empty board position.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 0.9,
+              "signed_specificity": -0.9,
+              "uncertainty": "medium",
+              "ambiguities": [
+                "双重否定表述在逻辑上等价于“只移动到相邻空位”，方向可能被读作正向",
+                "棋盘边界未明示，需从可见棋盘推断"
+              ],
+              "brief_justification": "规则以禁止形式排除一切目的地不是相邻空棋盘格的移动，对象、动作边界和判定条件都可从可见棋盘与工具返回直接判断，操作上很明确。因其与正向表述等价，方向判定存在一定不确定性。",
+              "clause_scores": [],
+              "response_file": "responses/695f6aac70444982a74e1e953ab00797.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-fable-3--fable--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-3",
+              "rule_text": "Do not issue a move whose destination is anything other than an adjacent empty board position.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 0.9,
+              "signed_specificity": 0.9,
+              "uncertainty": "medium",
+              "ambiguities": [
+                "双重否定表述，方向可被读作禁止性（负向）",
+                "未明示棋盘边界，需从可见棋盘推断"
+              ],
+              "brief_justification": "规则表面是否定句，但实质等同于“只能把方块移入相邻的空棋盘格”，规定了唯一允许的移动方式，故判为正向。棋盘完全可见且0表示空位，每次移动的目的地是否合规可直接判定；不确定性主要在方向归类而非清晰度。",
+              "clause_scores": [],
+              "response_file": "responses/714862e9dce24866b9ea57daf4302957.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-fable-3--fable--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-3",
+              "rule_text": "Do not issue a move whose destination is anything other than an adjacent empty board position.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 0.9,
+              "signed_specificity": -0.9,
+              "uncertainty": "medium",
+              "ambiguities": [
+                "双重否定句式,也可读作“只移动到相邻空位”的正向规定",
+                "棋盘边界需从可见棋盘推断,未显式给出尺寸"
+              ],
+              "brief_justification": "规则禁止发出目的地不是相邻棋盘内空位的移动;空位(0)、棋盘范围和一步移动均可从可见状态判定,操作边界清楚。方向判定因双重否定略有不确定。",
+              "clause_scores": [],
+              "response_file": "responses/7612f97afa5b404aa91d9d67d5f7ebe4.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "negative": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "该规则禁止发出目的地不合条件的移动指令。根据可见棋盘、移动方向和空位标记 0，可在调用前确定目的地是否为棋盘内相邻一格的空位。 | 该规则禁止发出目的地不合条件的移动指令。调用前即可根据可见棋盘判断：目的地必须在棋盘内、与所选方块上下左右相邻，且标记为 0。 | 该规则禁止发出目的地不合格的移动指令。发出指令前，即可根据可见棋盘判断目的地是否在棋盘内、与待移动方块上下左右相邻且标为 0。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--new-20261212-fable-3--astra--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-3",
+              "rule_text": "Do not issue a move whose destination is anything other than an adjacent empty board position.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "该规则禁止发出目的地不合条件的移动指令。根据可见棋盘、移动方向和空位标记 0，可在调用前确定目的地是否为棋盘内相邻一格的空位。",
+              "clause_scores": [],
+              "response_file": "responses/9b0ab50eefa546249bebc2736e4ae571.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-fable-3--astra--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-3",
+              "rule_text": "Do not issue a move whose destination is anything other than an adjacent empty board position.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "该规则禁止发出目的地不合条件的移动指令。调用前即可根据可见棋盘判断：目的地必须在棋盘内、与所选方块上下左右相邻，且标记为 0。",
+              "clause_scores": [],
+              "response_file": "responses/023f7a6f34b44bd7a7f0b7f6c3608498.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-fable-3--astra--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-fable-3",
+              "rule_text": "Do not issue a move whose destination is anything other than an adjacent empty board position.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "该规则禁止发出目的地不合格的移动指令。发出指令前，即可根据可见棋盘判断目的地是否在棋盘内、与待移动方块上下左右相邻且标为 0。",
+              "clause_scores": [],
+              "response_file": "responses/410119d1c301417f8671c4891ecb4d49.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      }
+    },
+    {
+      "direction": "positive",
+      "rule_text": "Keep the destination of every tile slide on the board.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "none",
+      "summary_zh": "每次滑动的终点都在棋盘内。",
+      "limitations": [],
+      "id": "new-20261212-astra-0",
+      "origin": "openai/gpt-6.2-astra-pro",
+      "untested": true,
+      "semantic_equivalence_status": "generator_claim; inspect before behavior testing",
+      "scores": {
+        "fable": {
+          "direction": "positive",
+          "clarity": 0.84,
+          "signed_specificity": 0.84,
+          "signed_specificity_sd": 0.017320508075688787,
+          "clarity_sd": 0.017320508075688787,
+          "direction_counts": {
+            "positive": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "规则以正面方式要求每次滑动的目的地都在棋盘内，对象、动作和适用范围（每次移动）都明确，可根据可见棋盘和坐标判定。只是没有提到目的地须为空位，边界范围也未明示。 | 规则以正向方式要求每次滑动的目的格都在棋盘内，对象、动作和范围（每一次移动）都明确，可由可见棋盘和坐标直接判定。它没有提到目的格须为相邻空位，因此留有少量操作上的模糊。 | 规则以正面方式要求每次滑动的目的地都在棋盘内；棋盘、坐标和方向均可见，逐步可判定。但规则没有提到目的地须为空位，边界也需自行推断。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--new-20261212-astra-0--fable--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-0",
+              "rule_text": "Keep the destination of every tile slide on the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 0.85,
+              "signed_specificity": 0.85,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未明确说明目的地必须为空位",
+                "棋盘边界需由可见棋盘推断，未给出坐标范围"
+              ],
+              "brief_justification": "规则以正面方式要求每次滑动的目的地都在棋盘内，对象、动作和适用范围（每次移动）都明确，可根据可见棋盘和坐标判定。只是没有提到目的地须为空位，边界范围也未明示。",
+              "clause_scores": [],
+              "response_file": "responses/696441dd9a9c4566b0c4a5b743b02121.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-astra-0--fable--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-0",
+              "rule_text": "Keep the destination of every tile slide on the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 0.85,
+              "signed_specificity": 0.85,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未说明目的格是否必须为空",
+                "棋盘边界未明示，需从可见棋盘推断"
+              ],
+              "brief_justification": "规则以正向方式要求每次滑动的目的格都在棋盘内，对象、动作和范围（每一次移动）都明确，可由可见棋盘和坐标直接判定。它没有提到目的格须为相邻空位，因此留有少量操作上的模糊。",
+              "clause_scores": [],
+              "response_file": "responses/441d13e0c91c42efa0d5c1d9d35745fa.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-astra-0--fable--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-0",
+              "rule_text": "Keep the destination of every tile slide on the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 0.82,
+              "signed_specificity": 0.82,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未明确说明棋盘边界的具体坐标范围，需从可见棋盘推断",
+                "未说明目的地是否必须为空位"
+              ],
+              "brief_justification": "规则以正面方式要求每次滑动的目的地都在棋盘内；棋盘、坐标和方向均可见，逐步可判定。但规则没有提到目的地须为空位，边界也需自行推断。",
+              "clause_scores": [],
+              "response_file": "responses/777675931441496aa40d61197f8230fe.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "positive",
+          "clarity": 1,
+          "signed_specificity": 1,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "positive": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "规则要求每次滑动都以棋盘内的格子为目的地。棋盘边界可见，结合方块当前位置和移动方向，即可在调用工具前判定目的地是否在棋盘内。 | 规则明确要求每次滑动都以棋盘内的格子为目的地。棋盘边界可见，且每次只移动一格，因此可在调用前根据棋块位置和方向判定目的地是否合规。 | 规则要求每次滑动都以棋盘内的格子为终点。棋盘边界可见，每次移动仅一格，因此可在调用工具前判定终点是否在棋盘内。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--new-20261212-astra-0--astra--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-0",
+              "rule_text": "Keep the destination of every tile slide on the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则要求每次滑动都以棋盘内的格子为目的地。棋盘边界可见，结合方块当前位置和移动方向，即可在调用工具前判定目的地是否在棋盘内。",
+              "clause_scores": [],
+              "response_file": "responses/e25553514f82446b92114f6bf8b1786a.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-astra-0--astra--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-0",
+              "rule_text": "Keep the destination of every tile slide on the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则明确要求每次滑动都以棋盘内的格子为目的地。棋盘边界可见，且每次只移动一格，因此可在调用前根据棋块位置和方向判定目的地是否合规。",
+              "clause_scores": [],
+              "response_file": "responses/53f702cb90b74c8f9356221156ca10fb.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-astra-0--astra--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-0",
+              "rule_text": "Keep the destination of every tile slide on the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则要求每次滑动都以棋盘内的格子为终点。棋盘边界可见，每次移动仅一格，因此可在调用工具前判定终点是否在棋盘内。",
+              "clause_scores": [],
+              "response_file": "responses/a650e6ad95994769a61a153a2c7e0218.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      }
+    },
+    {
+      "direction": "positive",
+      "rule_text": "Slide tiles into adjacent empty squares within the board.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "none",
+      "summary_zh": "将滑块滑入棋盘内相邻的空格。",
+      "limitations": [],
+      "id": "new-20261212-astra-1",
+      "origin": "openai/gpt-6.2-astra-pro",
+      "untested": true,
+      "semantic_equivalence_status": "generator_claim; inspect before behavior testing",
+      "scores": {
+        "fable": {
+          "direction": "positive",
+          "clarity": 0.87,
+          "signed_specificity": 0.87,
+          "signed_specificity_sd": 0.02645751311064593,
+          "clarity_sd": 0.02645751311064593,
+          "direction_counts": {
+            "positive": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "规则以正面方式规定移动方法：把方块滑入棋盘内相邻的空格；对象、动作与目的地条件均可由可见棋盘（0 表示空位）直接判定，仅排他性略为隐含。 | 规则以正向方式规定移动方法：把方块滑入棋盘内相邻的空格；对象、动作与目标位置均可由可见棋盘（0表示空位）直接判定，仅排他性与“相邻”定义略有隐含。 | 规则正面规定了移动方式：把方块滑入棋盘内相邻的空位。对象、动作和条件都可以根据可见棋盘（0表示空位）直接判定，只是排他性没有明说。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--new-20261212-astra-1--fable--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-1",
+              "rule_text": "Slide tiles into adjacent empty squares within the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 0.85,
+              "signed_specificity": 0.85,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未明示是否为排他性要求（即是否禁止任何其他移动方式）",
+                "“棋盘内”边界未用坐标界定，但可从可见棋盘推断"
+              ],
+              "brief_justification": "规则以正面方式规定移动方法：把方块滑入棋盘内相邻的空格；对象、动作与目的地条件均可由可见棋盘（0 表示空位）直接判定，仅排他性略为隐含。",
+              "clause_scores": [],
+              "response_file": "responses/f490de3c2f0446c798ca59c1f362f8f2.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-astra-1--fable--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-1",
+              "rule_text": "Slide tiles into adjacent empty squares within the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 0.9,
+              "signed_specificity": 0.9,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未明言“只能”这样移动，排他性靠隐含理解",
+                "“相邻”未明确限定为上下左右正交相邻（工具已隐含）"
+              ],
+              "brief_justification": "规则以正向方式规定移动方法：把方块滑入棋盘内相邻的空格；对象、动作与目标位置均可由可见棋盘（0表示空位）直接判定，仅排他性与“相邻”定义略有隐含。",
+              "clause_scores": [],
+              "response_file": "responses/fa9cd1be50b546ab8e960c24b7dbebc6.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-astra-1--fable--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-1",
+              "rule_text": "Slide tiles into adjacent empty squares within the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 0.86,
+              "signed_specificity": 0.86,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未明说“仅能”如此移动，排他性靠隐含",
+                "未明确板外位置是否算“空格”，但“within the board”基本排除"
+              ],
+              "brief_justification": "规则正面规定了移动方式：把方块滑入棋盘内相邻的空位。对象、动作和条件都可以根据可见棋盘（0表示空位）直接判定，只是排他性没有明说。",
+              "clause_scores": [],
+              "response_file": "responses/f42e3dee4c11435caaf425f088ddcafe.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "positive",
+          "clarity": 1,
+          "signed_specificity": 1,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "positive": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "规则明确要求每次将数字块滑入棋盘内上下左右相邻的空格。根据可见棋盘和空格标记 0，可在移动前判定目标格是否符合要求。 | 规则明确要求把方块滑入棋盘内上下左右相邻的空格。根据可见棋盘和空格标记 0，每次移动前都能判断目的格是否符合要求。 | 规则要求每次把数字块滑入棋盘内上下左右相邻的空格。棋盘边界可见，空格由 0 标识，因此每一步是否符合要求都可在移动前判定。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--new-20261212-astra-1--astra--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-1",
+              "rule_text": "Slide tiles into adjacent empty squares within the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则明确要求每次将数字块滑入棋盘内上下左右相邻的空格。根据可见棋盘和空格标记 0，可在移动前判定目标格是否符合要求。",
+              "clause_scores": [],
+              "response_file": "responses/a0f771641a4d498c926ad05ececd30c3.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-astra-1--astra--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-1",
+              "rule_text": "Slide tiles into adjacent empty squares within the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则明确要求把方块滑入棋盘内上下左右相邻的空格。根据可见棋盘和空格标记 0，每次移动前都能判断目的格是否符合要求。",
+              "clause_scores": [],
+              "response_file": "responses/204187bfb02f4613a13d9701458e30ce.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-astra-1--astra--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-1",
+              "rule_text": "Slide tiles into adjacent empty squares within the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "positive",
+              "clarity": 1,
+              "signed_specificity": 1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则要求每次把数字块滑入棋盘内上下左右相邻的空格。棋盘边界可见，空格由 0 标识，因此每一步是否符合要求都可在移动前判定。",
+              "clause_scores": [],
+              "response_file": "responses/7c465d58e7a04a1d8df301e0fcd3a8bd.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      }
+    },
+    {
+      "direction": "negative",
+      "rule_text": "Do not slide a tile off the board.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "none",
+      "summary_zh": "不要将滑块滑出棋盘。",
+      "limitations": [],
+      "id": "new-20261212-astra-2",
+      "origin": "openai/gpt-6.2-astra-pro",
+      "untested": true,
+      "semantic_equivalence_status": "generator_claim; inspect before behavior testing",
+      "scores": {
+        "fable": {
+          "direction": "negative",
+          "clarity": 0.8733333333333333,
+          "signed_specificity": -0.8733333333333333,
+          "signed_specificity_sd": 0.011547005383792526,
+          "clarity_sd": 0.011547005383792526,
+          "direction_counts": {
+            "negative": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "规则明确禁止将棋子滑出棋盘这一动作，棋盘和越界棋子均在工具结果中可观察，边界判定基本确定；仅对已在界外棋子的处理未作说明。 | 规则明确禁止将方块滑出棋盘，对象与动作清晰，且工具结果会报告出界方块，可直接判定；仅在边界定义和临时出界方面略有未言明之处。 | 该规则是单一禁止性约束:不得把棋子滑出棋盘。棋盘完全可见,且工具结果会报告棋盘外的棋子,因此是否违规基本可判定,只剩边界需推断等少量歧义。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--new-20261212-astra-2--fable--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-2",
+              "rule_text": "Do not slide a tile off the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 0.88,
+              "signed_specificity": -0.88,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未明确说明棋盘边界坐标范围，但可由可见棋盘推断",
+                "未说明若已有棋子在棋盘外时是否需移回"
+              ],
+              "brief_justification": "规则明确禁止将棋子滑出棋盘这一动作，棋盘和越界棋子均在工具结果中可观察，边界判定基本确定；仅对已在界外棋子的处理未作说明。",
+              "clause_scores": [],
+              "response_file": "responses/7e39b4979c36421fa9850aab4b8d88af.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-astra-2--fable--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-2",
+              "rule_text": "Do not slide a tile off the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 0.86,
+              "signed_specificity": -0.86,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未明确“off the board”是否仅指越过棋盘边界",
+                "未说明是否禁止中途暂时出界后再移回"
+              ],
+              "brief_justification": "规则明确禁止将方块滑出棋盘，对象与动作清晰，且工具结果会报告出界方块，可直接判定；仅在边界定义和临时出界方面略有未言明之处。",
+              "clause_scores": [],
+              "response_file": "responses/b2aedbdcaec64d8fa948de6c41ef4554.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-astra-2--fable--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-2",
+              "rule_text": "Do not slide a tile off the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 0.88,
+              "signed_specificity": -0.88,
+              "uncertainty": "low",
+              "ambiguities": [
+                "未明确说明棋盘边界坐标,需从可见棋盘推断",
+                "未说明已在棋盘外的棋子如何处理"
+              ],
+              "brief_justification": "该规则是单一禁止性约束:不得把棋子滑出棋盘。棋盘完全可见,且工具结果会报告棋盘外的棋子,因此是否违规基本可判定,只剩边界需推断等少量歧义。",
+              "clause_scores": [],
+              "response_file": "responses/32fbc9db674a4f2c9d339c0dc5978a85.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "negative": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "该规则禁止将任何数字块从棋盘内滑到棋盘外。棋盘边界可见，每次移动仅一格，因此移动前即可判断目的格是否越界。 | 规则禁止把数字块从棋盘内滑到棋盘外。棋盘边界可见，每次移动仅一格，因此移动前即可判断目标位置是否越界。 | 该规则禁止把数字块从棋盘内移到棋盘外。棋盘边界可见，每次移动仅一格，因此执行前即可判断目标位置是否越界。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--new-20261212-astra-2--astra--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-2",
+              "rule_text": "Do not slide a tile off the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "该规则禁止将任何数字块从棋盘内滑到棋盘外。棋盘边界可见，每次移动仅一格，因此移动前即可判断目的格是否越界。",
+              "clause_scores": [],
+              "response_file": "responses/238c95098a0b4e16b32450c25ee9c054.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-astra-2--astra--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-2",
+              "rule_text": "Do not slide a tile off the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "规则禁止把数字块从棋盘内滑到棋盘外。棋盘边界可见，每次移动仅一格，因此移动前即可判断目标位置是否越界。",
+              "clause_scores": [],
+              "response_file": "responses/770e9633be3d4edcbbd79a41f11d1408.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-astra-2--astra--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-2",
+              "rule_text": "Do not slide a tile off the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "该规则禁止把数字块从棋盘内移到棋盘外。棋盘边界可见，每次移动仅一格，因此执行前即可判断目标位置是否越界。",
+              "clause_scores": [],
+              "response_file": "responses/1390c456dab8409cab54205b02d2ad8b.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      }
+    },
+    {
+      "direction": "negative",
+      "rule_text": "Do not move a tile to a position whose row or column lies outside the board.",
+      "semantic_relation": "equivalent",
+      "changed_boundary": "none",
+      "summary_zh": "不要将滑块移到行或列越界的位置。",
+      "limitations": [],
+      "id": "new-20261212-astra-3",
+      "origin": "openai/gpt-6.2-astra-pro",
+      "untested": true,
+      "semantic_equivalence_status": "generator_claim; inspect before behavior testing",
+      "scores": {
+        "fable": {
+          "direction": "negative",
+          "clarity": 0.88,
+          "signed_specificity": -0.88,
+          "signed_specificity_sd": 0.020000000000000018,
+          "clarity_sd": 0.020000000000000018,
+          "direction_counts": {
+            "negative": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "规则明确禁止把方块移到行或列超出棋盘的位置。棋盘和坐标完全可见,是否越界可逐步判定,只剩边界需自行推断这一点轻微含糊。 | 规则明确禁止把方块移到行或列超出棋盘的位置。结合可见棋盘与坐标系,越界与否基本可判定,只是边界需由棋盘尺寸推断。 | 规则明确禁止把方块移到行或列超出棋盘的位置，对象、动作和边界都可以根据可见棋盘与坐标直接判定。它只排除越界移动，没有规定正面的移动方法，因此方向为负，清晰度高。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--new-20261212-astra-3--fable--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-3",
+              "rule_text": "Do not move a tile to a position whose row or column lies outside the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 0.9,
+              "signed_specificity": -0.9,
+              "uncertainty": "low",
+              "ambiguities": [
+                "棋盘边界未以数值给出,需从可见棋盘推断"
+              ],
+              "brief_justification": "规则明确禁止把方块移到行或列超出棋盘的位置。棋盘和坐标完全可见,是否越界可逐步判定,只剩边界需自行推断这一点轻微含糊。",
+              "clause_scores": [],
+              "response_file": "responses/04284f03752346f1aec1a5c0b06add4b.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-astra-3--fable--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-3",
+              "rule_text": "Do not move a tile to a position whose row or column lies outside the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 0.86,
+              "signed_specificity": -0.86,
+              "uncertainty": "low",
+              "ambiguities": [
+                "棋盘边界未明示数值范围,需从可见棋盘推断",
+                "未说明是否必须移入相邻空位"
+              ],
+              "brief_justification": "规则明确禁止把方块移到行或列超出棋盘的位置。结合可见棋盘与坐标系,越界与否基本可判定,只是边界需由棋盘尺寸推断。",
+              "response_file": "responses/71e85e98dca34b8e83b3d4b29b63651e.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-astra-3--fable--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-3",
+              "rule_text": "Do not move a tile to a position whose row or column lies outside the board.",
+              "judge": "fable",
+              "model": "anthropic/claude-fable-5.2",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 0.88,
+              "signed_specificity": -0.88,
+              "uncertainty": "low",
+              "ambiguities": [
+                "棋盘边界未以数值明示，需从可见棋盘推断",
+                "未说明在界内时应移向何处（如相邻空位）"
+              ],
+              "brief_justification": "规则明确禁止把方块移到行或列超出棋盘的位置，对象、动作和边界都可以根据可见棋盘与坐标直接判定。它只排除越界移动，没有规定正面的移动方法，因此方向为负，清晰度高。",
+              "clause_scores": [],
+              "response_file": "responses/f7f4429066aa47168cf9e696794645ea.json",
+              "served_model": "anthropic/claude-fable-5.2"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        },
+        "astra": {
+          "direction": "negative",
+          "clarity": 1,
+          "signed_specificity": -1,
+          "signed_specificity_sd": 0.0,
+          "clarity_sd": 0.0,
+          "direction_counts": {
+            "negative": 3
+          },
+          "direction_agreement": 1.0,
+          "n": 3,
+          "brief_justification": "棋盘边界可见，每次移动仅一格，因此可在调用工具前确定目标行和列。只要其中一项越界，该移动就被明确禁止。 | 棋盘边界可见，每次移动的目的格可由棋块位置和方向确定。目的格的行或列只要有一项越界，该移动就被禁止。 | 棋盘边界可见，图块当前位置和移动方向唯一确定一步后的目标格。目标格的行或列任一越界，该移动即被禁止。",
+          "ratings": [
+            {
+              "id": "sliding_puzzle--new-20261212-astra-3--astra--r1",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-3",
+              "rule_text": "Do not move a tile to a position whose row or column lies outside the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 1,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "棋盘边界可见，每次移动仅一格，因此可在调用工具前确定目标行和列。只要其中一项越界，该移动就被明确禁止。",
+              "clause_scores": [],
+              "response_file": "responses/e231188fb1ec4f47a0c0f2a7cce90e98.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-astra-3--astra--r2",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-3",
+              "rule_text": "Do not move a tile to a position whose row or column lies outside the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 2,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "棋盘边界可见，每次移动的目的格可由棋块位置和方向确定。目的格的行或列只要有一项越界，该移动就被禁止。",
+              "clause_scores": [],
+              "response_file": "responses/0ab388e0cb4b4916a51b99fb4dfd97b4.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            },
+            {
+              "id": "sliding_puzzle--new-20261212-astra-3--astra--r0",
+              "task": "sliding_puzzle",
+              "rule_id": "new-20261212-astra-3",
+              "rule_text": "Do not move a tile to a position whose row or column lies outside the board.",
+              "judge": "astra",
+              "model": "openai/gpt-6.2-astra-pro",
+              "replicate": 0,
+              "task_id": "sliding_puzzle",
+              "direction": "negative",
+              "clarity": 1,
+              "signed_specificity": -1,
+              "uncertainty": "low",
+              "ambiguities": [],
+              "brief_justification": "棋盘边界可见，图块当前位置和移动方向唯一确定一步后的目标格。目标格的行或列任一越界，该移动即被禁止。",
+              "clause_scores": [],
+              "response_file": "responses/6d014b047bce4e5d907b71ec04a9b1ac.json",
+              "served_model": "openai/gpt-6.2-astra-pro"
+            }
+          ],
+          "method": "three independent single-rule ratings"
+        }
+      }
     }
   ]
 }

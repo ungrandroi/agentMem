@@ -1,8 +1,8 @@
 # AgentMem: Toy Environments and Rule Rankings
 
-[环境与规则库](environments/README.md) · [交互页面](docs/ai-agent-research/toy-examples-overview/index.html) · [人工排序收集](rankings/README.md)
+[环境与规则库](environments/README.md) · [交互页面](docs/ai-agent-research/toy-examples-overview/index.html) · [人工排序收集](rankings/README.md) · [行为与评分统计](docs/ai-agent-research/rule-behavior-statistics/index.html)
 
-五个任务：**KeyRooms、Elevator、Hanoi、Git Dedent、Check Before Publish**。每个任务包含可运行环境、工具接口、规则库和离线展示。统一 ReAct 入口支持本地或 API 模型；每次执行一个工具调用，将实际回复与观测追加到历史。
+八个任务：**KeyRooms、Elevator、Hanoi、Git Dedent、Check Before Publish、15 数码拼图、Blackjack、Mastermind**。每个任务包含可运行环境、工具接口、规则库和离线展示。统一 ReAct 入口支持本地或 API 模型；每次执行一个工具调用，将实际回复与观测追加到历史。
 
 ## 安装与运行
 
@@ -43,4 +43,8 @@ python -m unittest discover -s experiments/tests -v
 node tests/test_ranking_export.js
 ```
 
-本仓库保留五题环境与 KeyRooms 的既有场景／求解器；旧 Bash 环境及专属 runner、Docker 和测试已移除。大型实验记录、模型权重、激活与研究分析不包含在这次发布中。本地研究资料未因此删除。
+本仓库保留八题环境与 KeyRooms 的既有场景／求解器；旧 Bash 环境及专属 runner、Docker 和测试已移除。大型实验记录、模型权重、激活与研究分析不包含在这次发布中。本地研究资料未因此删除。
+
+## 最新评分与统计
+
+原五题 670/670 条有效行为测试；新增三题的 31 条规则已经完成 Fable、Astra 各三次独立评分（186 次），行为尚待测试。[方法与实际输入输出格式](docs/ai-agent-research/toy-examples-overview/SCORING-METHOD.md)。Git 中保存离线页面和汇总数据，原始轨迹与 API 响应留在本地。

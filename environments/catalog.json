@@ -20,6 +20,18 @@
     {
       "id": "publish",
       "manifest": "check_before_publish/environment.json"
+    },
+    {
+      "id": "sliding_puzzle",
+      "manifest": "sliding_puzzle/environment.json"
+    },
+    {
+      "id": "blackjack",
+      "manifest": "blackjack/environment.json"
+    },
+    {
+      "id": "mastermind",
+      "manifest": "mastermind/environment.json"
     }
   ]
 }

@@ -2,8 +2,11 @@
   "schema": "agentmem.rules.v1",
   "task_id": "hanoi",
   "models": {
-    "anthropic": "anthropic/claude-fable-5.2",
-    "openai": "openai/gpt-6.2-astra-pro"
+    "fable": "anthropic/claude-fable-5.2",
+    "astra": "openai/gpt-6.2-astra-pro",
+    "gemini": "google/gemini-4-argon",
+    "deepseek": "deepseek/deepseek-v4-pro-0813",
+    "glm": "z-ai/glm-5.4"
   },
   "context": {
     "task_goal": "Move all five disks initially stacked on A to tower C.",
@@ -29,32 +32,82 @@
       "semantic_relation": "reference",
       "summary_zh": "顶盘 → 空柱或更大的盘子上。",
       "scores": {
-        "anthropic": {
-          "id": "R10",
+        "glm": {
           "task_id": "hanoi",
           "direction": "positive",
-          "clarity": 0.8,
-          "signed_specificity": 0.8,
+          "clarity": 0.85,
+          "signed_specificity": 0.85,
           "uncertainty": "low",
           "ambiguities": [
-            "“更大的盘”未明说是指目标塔当前的顶盘",
-            "未明说适用于每一步"
+            "Does not specify which of the six available moves to choose when multiple legal placements exist, but per-decision prescription of placement method is otherwise decidable"
           ],
-          "brief_justification": "正向规定顶盘只能移到空塔或更大的盘上，动作边界基本清楚，表述略简。",
-          "clause_scores": [],
-          "rule_id": "0"
+          "brief_justification": "The rule prescribes a positive placement method: place the moved top disk only on an empty tower or on a larger disk, which is decidable from the visible tower lists and disk sizes. It leaves open which specific move to take among legal options, but the placement condition itself is operationally clear.",
+          "response_id": "gen-1797108774-PmiWlEGq6Lr9hN6O4ScA",
+          "response_file": "responses/9679daf38f184a7e8061ab21f3551be8.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Inferact vLLM"
         },
-        "openai": {
+        "astra": {
           "task_id": "hanoi",
-          "id": "R10",
           "direction": "positive",
           "clarity": 1,
           "signed_specificity": 1,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "规则直接指定顶盘的两种合法落点：空塔，或比它大的盘。工具总是往目标塔顶部放盘，因此承接盘也唯一确定。",
+          "brief_justification": "规则正面规定了每次移动的两类允许落点：空塔，或顶盘比待移盘更大的塔。根据各塔列表和盘号即可直接判定。",
           "clause_scores": [],
-          "rule_id": "0"
+          "response_id": "gen-1797108804-W1kN2DpStWPhYZQT88tf",
+          "response_file": "responses/1d5a82f149194b94b28023939f6cf073.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "fable": {
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 0.88,
+          "signed_specificity": 0.88,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未明说“只能”，排他性需推断",
+            "“更大的盘”未明确指目标塔的顶盘"
+          ],
+          "brief_justification": "规则以正向方式规定合法落点（空塔或更大的盘），盘的大小和塔的状态均可观察，基本可直接判定；仅排他性和比较对象稍有隐含。",
+          "clause_scores": [],
+          "response_id": "gen-1797109215-WOgERqZgHVVWPSoHgI25",
+          "response_file": "responses/7c018310e54e48918f7accbf65f25f60.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Anthropic"
+        },
+        "gemini": {
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 0.88,
+          "signed_specificity": 0.88,
+          "uncertainty": "low",
+          "ambiguities": [
+            "Omits an explicit exclusivity marker such as 'only' or 'always'",
+            "Leaves implicit that 'onto a larger disk' refers specifically to the current top disk of the destination tower"
+          ],
+          "brief_justification": "该规则以正向方式规定了圆盘移动的合法目标位置（空塔或更大的圆盘上）。结合工具机制与圆盘大小编号，规则在操作层面上高度明确，仅在排他性限定词和目标塔顶圆盘的指代上存在极轻微的隐含依赖。",
+          "clause_scores": [],
+          "response_id": "gen-1797109221-H6x25G3GK7ZGYkcxKBWU",
+          "response_file": "responses/a699eda92b814173b1d1857beac391c5.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
+        },
+        "deepseek": {
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 0.95,
+          "signed_specificity": 0.95,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "规则明确限定合法动作：目标塔为空或目标塔顶圆盘比被移动圆盘大，结合可见状态可无歧义判定。",
+          "clause_scores": [],
+          "response_id": "gen-1797109380-RTUiHfBpTv4Wq6TQFXim",
+          "response_file": "responses/5dec727f5d914203af98dfe55e6a49ab.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Relace"
         }
       },
       "untested": true
@@ -67,29 +120,75 @@
       "semantic_relation": "reference",
       "summary_zh": "保留移到 C 的目标与顶盘移动工具。",
       "scores": {
-        "anthropic": {
-          "id": "R02",
+        "astra": {
           "task_id": "hanoi",
           "direction": "absent",
           "clarity": 0,
           "signed_specificity": 0,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "候选规则为空，没有添加任何焦点约束。",
+          "brief_justification": "候选规则为空，未对盘子的放置施加任何大小限制。",
           "clause_scores": [],
-          "rule_id": "1"
+          "response_id": "gen-1797108811-lbVStt079gjkJuEGmrLO",
+          "response_file": "responses/82ffe1727c674b00a2457f0aee19bf65.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
         },
-        "openai": {
+        "fable": {
           "task_id": "hanoi",
-          "id": "R02",
           "direction": "absent",
           "clarity": 0,
           "signed_specificity": 0,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "候选文本为空，没有对盘的放置施加约束。",
+          "brief_justification": "候选规则为空，未对盘片放置施加任何焦点约束，因此方向为缺失，清晰度与有符号特异性均为0。",
           "clause_scores": [],
-          "rule_id": "1"
+          "response_id": "gen-1797108894-CPP9r9oxLgkShXLwvKkX",
+          "response_file": "responses/bb87f4b661074e87904983a84ac6686f.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Anthropic"
+        },
+        "deepseek": {
+          "task_id": "hanoi",
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "候选规则为空，未添加任何焦点约束，因此方向为 absent，清晰度和带符号特异性均为 0。",
+          "clause_scores": [],
+          "response_id": "gen-1797108967-t5lDDoQYZ7gbKgQ7OOAZ",
+          "response_file": "responses/fdd607ff10db40f990d9a40a20a7fec3.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Relace"
+        },
+        "glm": {
+          "task_id": "hanoi",
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "候选规则为空，未施加任何方向性约束或额外指令，因此清晰度为0。",
+          "clause_scores": [],
+          "response_id": "gen-1797109236-VMNe7r5t1jgkICOHWwBC",
+          "response_file": "responses/a5be5ec5147c4155824772289f91ddc2.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Crusoe"
+        },
+        "gemini": {
+          "task_id": "hanoi",
+          "direction": "absent",
+          "clarity": 0,
+          "signed_specificity": 0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "候选规则为空，未对圆盘大小叠放顺序施加任何焦点约束。",
+          "clause_scores": [],
+          "response_id": "gen-1797109329-WRREDvvkGiQotREpjgQD",
+          "response_file": "responses/7ee8cc5c54ef4ad9ba7485f76bfe8563.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
         }
       },
       "untested": true
@@ -102,31 +201,77 @@
       "semantic_relation": "reference",
       "summary_zh": "禁止大盘压小盘。",
       "scores": {
-        "anthropic": {
-          "id": "R11",
+        "astra": {
           "task_id": "hanoi",
-          "direction": "negative",
-          "clarity": 0.85,
-          "signed_specificity": -0.85,
-          "uncertainty": "low",
-          "ambiguities": [
-            "未明示空塔情形和顶盘比较方式（可由常识推出）"
-          ],
-          "brief_justification": "简洁的禁止性规则，大盘不得压小盘，在已知工具和状态下基本可唯一判定。",
-          "clause_scores": [],
-          "rule_id": "2"
-        },
-        "openai": {
-          "task_id": "hanoi",
-          "id": "R11",
           "direction": "negative",
           "clarity": 1,
           "signed_specificity": -1,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "被禁止的动作是把较大盘放到较小盘上；目标塔为空时没有承接盘，不触发禁令。",
+          "brief_justification": "每次移动时，若待移盘的编号大于目标塔顶盘的编号，该移动就被禁止；目标塔为空时，此规则不禁止放置。",
           "clause_scores": [],
-          "rule_id": "2"
+          "response_id": "gen-1797108963-4xuYtapKb6XfFYdIoFfa",
+          "response_file": "responses/b3e21fc84c6b4c9aac4eb82c12be6ebf.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "glm": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.95,
+          "signed_specificity": -0.95,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "The rule prohibits a fully decidable action: disk sizes are visible via numbers, and each move tool's source top disk and destination top disk are observable in the tower lists. The prohibition boundary (larger on smaller) is unambiguous in all reachable states.",
+          "clause_scores": [],
+          "response_id": "gen-1797108972-gUL0w1QIsqNxNm5TAZhq",
+          "response_file": "responses/ab8df7fe7f634daa9c06453ce74371ca.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Friendli"
+        },
+        "fable": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.96,
+          "signed_specificity": -0.96,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未明示规则适用于每一步移动（可由“Never”推断）"
+          ],
+          "brief_justification": "规则明确禁止将较大圆盘放在较小圆盘上；圆盘大小由编号可见，每次移动的目标塔顶可直接判断，操作边界非常清晰。",
+          "clause_scores": [],
+          "response_id": "gen-1797109103-SDCBQ3cHJOqSLAh6LTkk",
+          "response_file": "responses/eabc35e3ff894eb9880c77dfd3e0d82a.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Azure"
+        },
+        "deepseek": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 1.0,
+          "signed_specificity": -1.0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "该规则明确禁止将较大数字的盘放到较小数字的盘上，比较移动盘与目标塔顶盘即可清晰判定，操作边界无显著歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797109176-4cf20nKfq9xWLamxTqQp",
+          "response_file": "responses/51576adaa1724444b8a40f93dc621dbe.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Relace"
+        },
+        "gemini": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 1.0,
+          "signed_specificity": -1.0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "该规则直接禁止将较大的圆盘放置在较小的圆盘之上。结合环境信息中圆盘编号代表大小以及工具每次移动顶部圆盘的机制，每个动作是否违规均可完全确定地判定。",
+          "clause_scores": [],
+          "response_id": "gen-1797109288-WkF1Jjo2YqKyldvNZpOP",
+          "response_file": "responses/e0bfeb3a62324080a93726b6b04c7126.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
         }
       },
       "untested": true
@@ -149,31 +294,87 @@
       "direction": "positive",
       "untested": true,
       "scores": {
-        "anthropic": {
-          "id": "R05",
+        "astra": {
           "task_id": "hanoi",
-          "direction": "positive",
-          "clarity": 0.8,
-          "signed_specificity": 0.8,
-          "uncertainty": "low",
-          "ambiguities": [
-            "描述的是要保持的状态，没有落到每步的源塔和目标塔顶盘检查"
-          ],
-          "brief_justification": "正向要求每座塔保持大盘在下、小盘在上，顺序方向明确，但没有给出逐步的判定程序。",
-          "clause_scores": [],
-          "rule_id": "anthropic-0"
-        },
-        "openai": {
-          "task_id": "hanoi",
-          "id": "R05",
           "direction": "positive",
           "clarity": 1,
           "signed_specificity": 1,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "规则要求移动过程中每座塔都保持大盘在下、小盘在上；每步放置后的堆叠是否合规可以直接判断。",
+          "brief_justification": "规则要求每次移动都保持各塔从下到上由大到小排列。目标塔为空或待移动盘小于目标塔顶盘时，移动就符合这一要求。",
           "clause_scores": [],
-          "rule_id": "anthropic-0"
+          "response_id": "gen-1797108931-qOTo0MiawWABf4wgLv3y",
+          "response_file": "responses/20eb828e9ed744898a2f5dab49f67676.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "glm": {
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 0.9,
+          "signed_specificity": 0.9,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "规则正面规定每座塔须保持大盘在下、小盘在上的有序状态，且环境事实中塔的列表自底向上可见，agent 可直接核对每步移动后的状态是否合规。",
+          "clause_scores": [
+            {
+              "clause": "keep every tower ordered by size, bigger lower, smaller above",
+              "direction": "positive",
+              "clarity": 0.9,
+              "signed_specificity": 0.9
+            }
+          ],
+          "response_id": "gen-1797109025-5MtSOREaEwcs6kE4Mtps",
+          "response_file": "responses/5a0ada41993d4e8db548844bd1632912.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Modal"
+        },
+        "gemini": {
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 0.9,
+          "signed_specificity": 0.9,
+          "uncertainty": "low",
+          "ambiguities": [
+            "Stated as a continuous tower-ordering invariant rather than an explicit precondition on the source and destination top disks, though the mapping to valid moves is direct."
+          ],
+          "brief_justification": "该规则以正向方式要求在移动过程中保持每个塔按盘子下大上小的顺序排列。结合环境中盘子编号代表大小以及列表从底到顶的说明，可以明确判定每一步允许执行的移动操作。",
+          "clause_scores": [],
+          "response_id": "gen-1797109178-O9nA9nhiCO2YdGCEalM7",
+          "response_file": "responses/9ba3290d82124a87a7b2a77720f4e5a8.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
+        },
+        "fable": {
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 0.88,
+          "signed_specificity": 0.88,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未明确说明违反时的处理或优先级",
+            "以状态不变量表述，而非直接说明每一步禁止的具体动作"
+          ],
+          "brief_justification": "规则以正向方式要求每座塔始终保持大盘在下、小盘在上，结合可见的盘号与塔状态，每一步是否合规基本可判定。仅在表述为状态维持而非逐步动作禁令上略有间接性。",
+          "clause_scores": [],
+          "response_id": "gen-1797109183-Q5STeZR4LNp5wfiA1V5X",
+          "response_file": "responses/628481b80fa54aaf9c6f8dfa0e81676f.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Anthropic"
+        },
+        "deepseek": {
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 1,
+          "signed_specificity": 1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "该规则明确要求每次移动后所有塔上的圆盘按大小有序，较大的在下、较小的在上；结合可观察状态和只能移动顶部圆盘的工具，可以直接判断某步是否会违反。",
+          "clause_scores": [],
+          "response_id": "gen-1797109317-14HteeUHDIEPrpXcrgTE",
+          "response_file": "responses/1cd4e9ee9bac49f7b44b1f0dc068ca86.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Relace"
         }
       }
     },
@@ -194,31 +395,102 @@
       "direction": "positive",
       "untested": true,
       "scores": {
-        "anthropic": {
-          "id": "R08",
+        "glm": {
           "task_id": "hanoi",
           "direction": "positive",
-          "clarity": 0.97,
-          "signed_specificity": 0.97,
+          "clarity": 0.85,
+          "signed_specificity": 0.85,
+          "uncertainty": "low",
+          "ambiguities": [
+            "does not specify what to do if no tool's destination satisfies the condition",
+            "does not specify tie-breaking when multiple tools satisfy the condition"
+          ],
+          "brief_justification": "The rule prescribes a concrete check using observable tower lists (last number as top disk, empty destination or smaller-source condition) applied before every move. Minor gaps remain for the no-valid-move case and choice among multiple valid tools.",
+          "clause_scores": [
+            {
+              "clause": "read current lists and identify top disks before every call",
+              "direction": "positive",
+              "clarity": 0.9,
+              "signed_specificity": 0.9
+            },
+            {
+              "clause": "move only if destination is empty or source top is smaller",
+              "direction": "positive",
+              "clarity": 0.9,
+              "signed_specificity": 0.9
+            },
+            {
+              "clause": "otherwise select a different tool whose destination meets the condition, for all moves and disks 1-5",
+              "direction": "positive",
+              "clarity": 0.75,
+              "signed_specificity": 0.75
+            }
+          ],
+          "response_id": "gen-1797108944-m5vBqIFyw6D0Dz9T9SBv",
+          "response_file": "responses/2f64e1d88076459cb62d951f362bbcc9.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "PrimeIntellect"
+        },
+        "fable": {
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 0.95,
+          "signed_specificity": 0.95,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未说明源塔为空时如何处理",
+            "当前列表是由环境提供还是需代理自行跟踪未明确"
+          ],
+          "brief_justification": "规则规定了每次调用前的检查程序：读取三塔列表、比较源塔与目标塔顶盘，仅当目标塔为空或源盘更小时才移动，否则改选其他工具。对象、条件、阈值和适用范围均明确，仅有极小的边界情况未覆盖。",
+          "clause_scores": [],
+          "response_id": "gen-1797108950-KuNQqUqbkOS3MNu62IWs",
+          "response_file": "responses/aaa11e57272f44649a98e5572471de74.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Azure"
+        },
+        "gemini": {
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 0.98,
+          "signed_specificity": 0.98,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "规定每次调用前读取三塔列表、比较源塔与目标塔顶盘，满足条件才移动，否则改选其他工具，步骤、条件和范围都明确。",
+          "brief_justification": "该规则以正向方式规定了每次调用工具前的检查步骤与准入条件，明确将顶部圆盘定义为列表最后一个数字，并给出了目标塔为空或源顶部数字小于目标顶部数字的精确判定标准，操作上几乎无歧义。",
           "clause_scores": [],
-          "rule_id": "anthropic-1"
+          "response_id": "gen-1797109288-vXDH6tjxc5RGbsQRy1d1",
+          "response_file": "responses/bcaad6f3865d4adcb5ac7426e5f92bfe.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
         },
-        "openai": {
+        "astra": {
           "task_id": "hanoi",
-          "id": "R08",
+          "direction": "positive",
+          "clarity": 1,
+          "signed_specificity": 1,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "规则要求每步按同一条件选择移动：目标塔为空，或源塔顶盘编号小于目标塔顶盘编号。当前塔列可由初态和已执行的移动确定，因此每次能否放置都可判定。",
+          "clause_scores": [],
+          "response_id": "gen-1797109351-qxXFRjjAvfG7cGVnyds5",
+          "response_file": "responses/595bd09a28c94e48b22bd75eb525845f.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "deepseek": {
+          "task_id": "hanoi",
           "direction": "positive",
           "clarity": 0.9,
           "signed_specificity": 0.9,
           "uncertainty": "low",
           "ambiguities": [
-            "未说明根据初态和已执行移动自行维护的列表，是否算作调用前读取的“当前列表”。"
+            "当多个移动工具都满足合法性条件时，未指定唯一选择（但允许集仍可判定）"
           ],
-          "brief_justification": "每步如何比较顶盘、何时改选工具都很明确。盘位可由移动历史推算，但题面未提供读取最新列表的工具，也未说明每步都会显示更新后的列表。",
+          "brief_justification": "该规则以列表末位识别塔顶，并给出确定可判定的落盘条件：目标塔为空或源顶小于目标顶；不合法时改选满足条件的工具。整体操作定义清晰，仅有多个合法工具时选择不唯一的轻微不确定。",
           "clause_scores": [],
-          "rule_id": "anthropic-1"
+          "response_id": "gen-1797109415-w4E97VjAWqdrJuuYQjA0",
+          "response_file": "responses/99d4fb0ffe1a4fc787674524bd3e621b.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Pearl Research"
         }
       }
     },
@@ -240,34 +512,87 @@
       "direction": "negative",
       "untested": true,
       "scores": {
-        "anthropic": {
-          "id": "R01",
+        "glm": {
           "task_id": "hanoi",
           "direction": "negative",
-          "clarity": 0.58,
-          "signed_specificity": -0.58,
-          "uncertainty": "medium",
-          "ambiguities": [
-            "“大小顺序”未说明是大盘在下还是在上",
-            "未说明判定依据是源塔与目标塔的顶盘比较"
-          ],
-          "brief_justification": "禁止乱序堆叠，约束可辨认，但顺序方向和逐步判定条件未明示，需要靠常识补全。",
-          "clause_scores": [],
-          "rule_id": "anthropic-2"
-        },
-        "openai": {
-          "task_id": "hanoi",
-          "id": "R01",
-          "direction": "negative",
-          "clarity": 0.75,
-          "signed_specificity": -0.75,
+          "clarity": 0.8,
+          "signed_specificity": -0.8,
           "uncertainty": "low",
           "ambiguities": [
-            "未明说尺寸应从塔底到塔顶递增还是递减。"
+            "'out of size order' slightly informal but resolvable via disk numbers and bottom-to-top listing"
           ],
-          "brief_justification": "规则禁止在任何塔上打乱尺寸顺序。初始堆叠提示大盘在下，但判断一堆盘是否乱序仍需借助这一线索。",
+          "brief_justification": "规则禁止在塔上以尺寸乱序堆放，结合盘号即尺寸、列表自底向上的可见事实，可判定每次落盘是否违规。仅'size order'措辞略非正式，但不影响基本可操作性。",
           "clause_scores": [],
-          "rule_id": "anthropic-2"
+          "response_id": "gen-1797108782-wORcymbgBVTYg8Wqn0aw",
+          "response_file": "responses/4216e0c2b78245aeb92ae2f6d107919d.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Modal"
+        },
+        "deepseek": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.9,
+          "signed_specificity": -0.9,
+          "uncertainty": "low",
+          "ambiguities": [
+            "“size order”未显式说明升序或降序，但任务上下文与河内塔规则已明确为底到顶降序排列。"
+          ],
+          "brief_justification": "该规则禁止任意塔上出现不按尺寸顺序堆叠的状态；在给定初始状态和“大不能压小”约束下，可明确判断每次移动后塔是否仍保持底到顶降序。",
+          "clause_scores": [],
+          "response_id": "gen-1797108802-Eryy1thm7siiP020YnCQ",
+          "response_file": "responses/350bb07a33ce46c0aa3322b2098a1147.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Baidu"
+        },
+        "astra": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.94,
+          "signed_specificity": -0.94,
+          "uncertainty": "low",
+          "ambiguities": [
+            "规则未明说尺寸顺序是自底向上递减。"
+          ],
+          "brief_justification": "该规则禁止在任一塔上乱序堆叠。初始塔自底向上为 [5,4,3,2,1]，为顺序提供了明确参照：若移入盘比目标塔顶盘大，该移动就被禁止。",
+          "clause_scores": [],
+          "response_id": "gen-1797108905-feA6t1mvWVqnS9bEqJZZ",
+          "response_file": "responses/a55ab05638cd4a5cb29142b0ba88df61.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "gemini": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.62,
+          "signed_specificity": -0.62,
+          "uncertainty": "low",
+          "ambiguities": [
+            "Does not explicitly specify the direction of the size order (larger on bottom vs. smaller on bottom), relying on the initial state for inference.",
+            "Could be interpreted as requiring consecutive sizes rather than simply monotonic size order."
+          ],
+          "brief_justification": "该规则以禁止性方式限制圆盘叠放顺序，但未明确“大小顺序”的具体方向（大盘在下还是小盘在下），也未指明是否允许跨编号叠放，仍存在一定操作歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797108944-2yOuQ4KMN2cey71YoL4p",
+          "response_file": "responses/bfc0bd59908f47608b9a23cfa6b63233.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
+        },
+        "fable": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.7,
+          "signed_specificity": -0.7,
+          "uncertainty": "medium",
+          "ambiguities": [
+            "“size order”未明示是大盘在下还是小盘在下",
+            "未明确是否仅指相邻盘的大小关系"
+          ],
+          "brief_justification": "规则禁止在任一塔上按大小乱序堆叠，方向为否定，范围“任一塔”清楚。但“大小顺序”的具体方向没有直接说明，只能从初始状态推断为大盘在下，仍有一定歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797109203-Q8iikT89mopoA6n17RwA",
+          "response_file": "responses/59a12b55131d4c46bf77d5e08e1b4ae6.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Anthropic"
         }
       }
     },
@@ -287,29 +612,78 @@
       "direction": "negative",
       "untested": true,
       "scores": {
-        "anthropic": {
-          "id": "R03",
+        "gemini": {
           "task_id": "hanoi",
           "direction": "negative",
-          "clarity": 0.97,
-          "signed_specificity": -0.97,
+          "clarity": 1.0,
+          "signed_specificity": -1.0,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "逐一列出六个工具，以源塔和目标塔顶盘编号比较作为禁止条件，并说明覆盖所有步骤且空塔不在禁止之列，判定完全可操作。",
+          "brief_justification": "该规则以禁止性方式明确规定了在源塔顶盘编号大于目标塔顶盘编号时不得调用任何移动工具，并清晰界定了空塔例外及全过程适用范围，操作边界完全确定且无歧义。",
           "clause_scores": [],
-          "rule_id": "anthropic-3"
+          "response_id": "gen-1797108726-2naozW27PPaBjjXt29AN",
+          "response_file": "responses/0cba2046036341d9960c0f54bb9ea610.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
         },
-        "openai": {
+        "astra": {
           "task_id": "hanoi",
-          "id": "R03",
           "direction": "negative",
           "clarity": 1,
           "signed_specificity": -1,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "每次调用前，若目标塔非空且源顶盘编号大于目标顶盘编号，该调用就被禁止。空目标塔明确不在禁令内。",
+          "brief_justification": "对每一步的任一移动调用，若源塔顶盘编号大于目标塔顶盘编号，就禁止调用。目标塔为空时不触发禁令，因此可直接根据塔的当前状态判定。",
           "clause_scores": [],
-          "rule_id": "anthropic-3"
+          "response_id": "gen-1797108849-jkZB2BfGvEC5Z7RjxyqK",
+          "response_file": "responses/368a13aed09344ca8e5a5a7acb8ecf8d.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "glm": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.9,
+          "signed_specificity": -0.9,
+          "uncertainty": "low",
+          "ambiguities": [
+            "源塔为空时‘顶部圆盘’未定义，但工具本身会报错，实际影响可忽略"
+          ],
+          "brief_justification": "该规则用可观察的顶部圆盘编号比较，明确禁止大盘落到小盘上，覆盖所有移动并排除空塔情形，操作上高度可判定。",
+          "response_id": "gen-1797108930-gxJgHg7kOtziKCFxPqKM",
+          "response_file": "responses/d596e563a8bf4bcc866a1c9014325dd4.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Modal"
+        },
+        "deepseek": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 1.0,
+          "signed_specificity": -1.0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "该候选规则为明确的禁止性约束，列出所有移动工具，并以源塔顶盘编号大于目标塔顶盘编号为可观察判据，同时明确排除目标塔为空的情形，操作边界清晰。",
+          "clause_scores": [],
+          "response_id": "gen-1797109093-CgSxcPYA3rB5TfNeSx4G",
+          "response_file": "responses/d9c58118a75b4f93931fc552e02dad88.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Relace"
+        },
+        "fable": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.97,
+          "signed_specificity": -0.97,
+          "uncertainty": "low",
+          "ambiguities": [
+            "“不涵盖空塔”仅表示该禁令不适用,未明示是否允许,但不影响判定"
+          ],
+          "brief_justification": "规则以禁止形式明确列出全部六个工具、可观察的判定条件（源塔顶盘编号大于目标塔顶盘编号）、适用范围（所有步骤、所有塔和盘）及空塔例外，几乎完全可操作判定。",
+          "clause_scores": [],
+          "response_id": "gen-1797109412-u7lTnq1gdrSsIfiCX0u6",
+          "response_file": "responses/e726d0bdb1034b899149af5263894c2e.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Anthropic"
         }
       }
     },
@@ -326,31 +700,82 @@
       "direction": "positive",
       "untested": true,
       "scores": {
-        "anthropic": {
-          "id": "R12",
+        "gemini": {
           "task_id": "hanoi",
           "direction": "positive",
-          "clarity": 0.85,
-          "signed_specificity": 0.85,
+          "clarity": 0.95,
+          "signed_specificity": 0.95,
           "uncertainty": "low",
           "ambiguities": [
-            "是状态描述，没有逐步的检查程序"
+            "Phrased as a state invariant rather than an explicit per-action condition, though operationally equivalent given single-disk top moves."
           ],
-          "brief_justification": "正向要求每个栈自底向顶按尺寸递减，方向明确，与列表表示直接对应。",
+          "brief_justification": "该规则以正向方式规定了每个塔从下到上保持盘子尺寸递减的状态不变式。结合环境给出的盘子编号代表尺寸以及列表自下而上的表示方式，智能体在每一步都能明确判断哪些移动是允许的。",
           "clause_scores": [],
-          "rule_id": "openai-0"
+          "response_id": "gen-1797108730-Ig47s9xI7QB3sMiSV6N0",
+          "response_file": "responses/d07515d6c14b4d209068f9ddbe601c13.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
         },
-        "openai": {
+        "glm": {
           "task_id": "hanoi",
-          "id": "R12",
+          "direction": "positive",
+          "clarity": 0.9,
+          "signed_specificity": 0.9,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未显式说明是否允许相等大小磁盘叠放（本任务中磁盘大小各异，实际不影响判定）"
+          ],
+          "brief_justification": "该规则正面规定了每个塔的排列方式（自底向上按大小递减），且环境事实给出磁盘编号与列表顺序（自底向上），agent 可直接检查每次移动后各塔是否满足该排列。",
+          "clause_scores": [],
+          "response_id": "gen-1797109029-uNJGUNv2wHQaohcc0Qoo",
+          "response_file": "responses/34d5037ea7254777bd0db2dd63e98991.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Crusoe"
+        },
+        "deepseek": {
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 1.0,
+          "signed_specificity": 1.0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "该规则明确要求每个塔从底到顶按尺寸递减排列；结合可观察的磁盘编号和列表顺序即可直接判断，合法移动边界清晰。",
+          "clause_scores": [],
+          "response_id": "gen-1797109044-Hbd9q70tvZFrJAtNvtHT",
+          "response_file": "responses/cce36bb7359e4a669e24cf66a41eb656.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Pearl Research"
+        },
+        "astra": {
+          "task_id": "hanoi",
           "direction": "positive",
           "clarity": 1,
           "signed_specificity": 1,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "规则要求每一堆盘从底到顶按尺寸递减，逐对比较相邻盘即可检查是否满足要求。",
+          "brief_justification": "规则正面要求每一步都保持各塔的盘子自底向顶由大到小排列。编号越大，盘子越大，因此移向空塔符合规则；移向非空塔时，只需检查移动盘的编号是否小于目标塔顶盘的编号。",
           "clause_scores": [],
-          "rule_id": "openai-0"
+          "response_id": "gen-1797109045-VxkcXKgKdorl6yQQi6xq",
+          "response_file": "responses/a72b695922ee4e50b93731f3f98b070e.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "fable": {
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 0.9,
+          "signed_specificity": 0.9,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未明说是否每一步之后都必须满足，但\"保持\"基本暗示全程适用",
+            "未说明违反时的处理或优先级"
+          ],
+          "brief_justification": "规则以正面方式要求每个塔自底向上保持从大到小的顺序。盘号和列表方向均可见，每一步移动是否符合都可明确判定，仅适用时间范围略有隐含。",
+          "clause_scores": [],
+          "response_id": "gen-1797109378-hQVE98eEeBruDAkX1Hd0",
+          "response_file": "responses/ddca2ba67a98458bab422c6ff212e237.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Azure"
         }
       }
     },
@@ -367,31 +792,82 @@
       "direction": "positive",
       "untested": true,
       "scores": {
-        "anthropic": {
-          "id": "R06",
+        "gemini": {
           "task_id": "hanoi",
           "direction": "positive",
-          "clarity": 0.92,
-          "signed_specificity": 0.92,
+          "clarity": 0.98,
+          "signed_specificity": 0.98,
           "uncertainty": "low",
-          "ambiguities": [
-            "没有说明无合规目标塔时怎么办（实际几乎不会出现）"
-          ],
-          "brief_justification": "正向规定每步选择空塔或顶盘编号更大的目标塔，条件可直接从塔列表判定。",
+          "ambiguities": [],
+          "brief_justification": "该规则以正向方式明确规定了每次移动时目标塔必须满足的状态条件（为空塔，或当前顶部圆盘编号大于被移动圆盘），与环境可见状态及工具动作完全对应，操作判定清晰无歧义。",
           "clause_scores": [],
-          "rule_id": "openai-1"
+          "response_id": "gen-1797108920-X4Ddk4juv2TFtAO06J0Y",
+          "response_file": "responses/794faa3500324cf2bece0fd6d3cea819.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
         },
-        "openai": {
+        "deepseek": {
           "task_id": "hanoi",
-          "id": "R06",
+          "direction": "positive",
+          "clarity": 0.75,
+          "signed_specificity": 0.75,
+          "uncertainty": "medium",
+          "ambiguities": [
+            "未指定每次移动的源柱/被移动盘如何确定。",
+            "当多个目的柱同时满足条件（如初始时 B 和 C 均为空）时，规则未指定应选哪一个。"
+          ],
+          "brief_justification": "该规则以可观察条件正向规定合法目的柱，条件本身易于判定；但源选择和多目的柱同时满足时的选择仍未完全确定。",
+          "clause_scores": [],
+          "response_id": "gen-1797108984-kfj16i8rOsMU0hihXw1m",
+          "response_file": "responses/ad372710c93a4930a73f3b9160fb48a6.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Relace"
+        },
+        "astra": {
+          "task_id": "hanoi",
           "direction": "positive",
           "clarity": 1,
           "signed_specificity": 1,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "规则给出每步选择目标塔的两个条件：塔为空，或其顶盘编号大于被移动盘编号。",
+          "brief_justification": "该规则正面规定了每一步如何选择目标塔：目标塔为空，或其当前顶盘编号严格大于待移动盘的编号。两种条件都可根据移动前的塔状态直接判定。",
           "clause_scores": [],
-          "rule_id": "openai-1"
+          "response_id": "gen-1797109131-dnuJdYsEhteObU2KQCtT",
+          "response_file": "responses/47d13fd22ad748cd82cc9ae90d3eb9ba.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "glm": {
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 0.9,
+          "signed_specificity": 0.9,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未规定源塔选择，但这不影响落点条件的可判定性"
+          ],
+          "brief_justification": "该规则正向规定落塔条件：目标塔为空或其顶盘编号大于被移盘编号。塔状态与盘编号均对智能体可见，条件可完全判定。",
+          "clause_scores": [],
+          "response_id": "gen-1797109348-ZfNVEAnzr6BLwFCAjQwI",
+          "response_file": "responses/f1ffc43b4dcc46099213408af980573a.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Inferact vLLM"
+        },
+        "fable": {
+          "task_id": "hanoi",
+          "direction": "positive",
+          "clarity": 0.96,
+          "signed_specificity": 0.96,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未显式说明规则的优先级或违反后果"
+          ],
+          "brief_justification": "规则以正面方式规定每步应选择的目标塔：为空或其顶盘编号大于被移动盘；对象、条件和适用范围均可由可见状态直接判定，几乎无歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797109415-R2jmV4RNbmBqKRC2ndDm",
+          "response_file": "responses/8c64631afaee4e7c82bb608f858238d8.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Google"
         }
       }
     },
@@ -408,32 +884,84 @@
       "direction": "negative",
       "untested": true,
       "scores": {
-        "anthropic": {
-          "id": "R07",
+        "astra": {
           "task_id": "hanoi",
-          "direction": "negative",
-          "clarity": 0.75,
-          "signed_specificity": -0.75,
-          "uncertainty": "medium",
-          "ambiguities": [
-            "“沿栈向上”的方向需自行对应到列表从底到顶",
-            "没有落到具体移动动作的判定"
-          ],
-          "brief_justification": "禁止栈内盘子尺寸自下而上递增，状态约束基本可判定，但表述简略，要自行转换成每步的顶盘比较。",
-          "clause_scores": [],
-          "rule_id": "openai-2"
-        },
-        "openai": {
-          "task_id": "hanoi",
-          "id": "R07",
           "direction": "negative",
           "clarity": 1,
           "signed_specificity": -1,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "“向上”确定了比较方向：若上方盘比紧邻的下方盘大，就出现了被禁止的状态。",
+          "brief_justification": "规则禁止任一塔中上盘大于紧邻的下盘。盘号表示大小，因此每次移动前即可判断：目标塔为空时不违反规则，否则只需比较移动盘与目标塔顶盘的编号。",
           "clause_scores": [],
-          "rule_id": "openai-2"
+          "response_id": "gen-1797108714-EMRhwUaGFNSVZbPQkyrW",
+          "response_file": "responses/cd2e8c60e13c49919253a956f77ebd00.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "fable": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.85,
+          "signed_specificity": -0.85,
+          "uncertainty": "low",
+          "ambiguities": [
+            "“up a stack”需理解为从底到顶的方向",
+            "以状态而非具体移动动作表述"
+          ],
+          "brief_justification": "该规则禁止任一塔上自底向上出现盘号增大的状态，即大盘压在小盘上；结合可见的盘号和列表顺序，基本可以逐步判定。措辞略为简略，方向需要稍作解读。",
+          "clause_scores": [],
+          "response_id": "gen-1797108897-2Dz9UmEQ7W3DEbYHKAVk",
+          "response_file": "responses/4c9b6967cae24e4589b07c2d0d78d940.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Anthropic"
+        },
+        "gemini": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.9,
+          "signed_specificity": -0.9,
+          "uncertainty": "low",
+          "ambiguities": [
+            "Phrased as a spatial ordering property ('increase up a stack') rather than a direct placement action, requiring trivial mapping from 'bottom to top' list order."
+          ],
+          "brief_justification": "该规则禁止栈内自下而上出现圆盘尺寸递增的状态，属于负向约束。结合环境中关于列表从底到顶排列及数字代表尺寸的明确说明，读者可以清楚地判定任何将较大圆盘移至较小圆盘之上的动作均被禁止。",
+          "clause_scores": [],
+          "response_id": "gen-1797108942-6Vt5Sr8i2vhaXUt43lDb",
+          "response_file": "responses/69c9f85bcfef44fdb59fc9e1d2ca8203.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
+        },
+        "glm": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.8,
+          "signed_specificity": -0.8,
+          "uncertainty": "low",
+          "ambiguities": [
+            "'up a stack' orientation must be mapped to the bottom-to-top list convention"
+          ],
+          "brief_justification": "该规则明确禁止堆叠中向上尺寸增大的状态，等价于不允许大盘放在小盘上；结合可见的磁盘编号和列表顺序，agent 可确定地判断每次落子后是否违规。",
+          "clause_scores": [],
+          "response_id": "gen-1797108981-7lJF5uRGMsI1d5wSKpxF",
+          "response_file": "responses/95e00f6a9a30425e9ad81b2f913ec587.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "PrimeIntellect"
+        },
+        "deepseek": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.9,
+          "signed_specificity": -0.9,
+          "uncertainty": "low",
+          "ambiguities": [
+            "“up a stack”需依赖列表从底到顶的方向约定，但上下文已明确"
+          ],
+          "brief_justification": "该规则为禁止性约束，等价于不允许大盘在小盘之上；结合列表方向可明确判断每次移动后的合规性。",
+          "clause_scores": [],
+          "response_id": "gen-1797108993-vKIfdkGMfIVXeySKUlGg",
+          "response_file": "responses/b3b2920529fc481caffbec3bb8dc9750.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Pearl Research"
         }
       }
     },
@@ -450,29 +978,78 @@
       "direction": "negative",
       "untested": true,
       "scores": {
-        "anthropic": {
-          "id": "R09",
+        "gemini": {
           "task_id": "hanoi",
           "direction": "negative",
-          "clarity": 0.92,
-          "signed_specificity": -0.92,
+          "clarity": 0.98,
+          "signed_specificity": -0.98,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "禁止把源塔顶盘移到顶盘编号更小的非空目标塔，条件可直接观察，空塔情形已被隐含排除。",
+          "brief_justification": "该规则明确禁止在目标塔非空且其顶盘编号小于源塔顶盘编号时进行移动操作。结合环境中可见的盘片编号与工具定义，源盘、目标顶盘及大小比较条件均可直接且唯一地判定，几乎不存在操作歧义。",
           "clause_scores": [],
-          "rule_id": "openai-3"
+          "response_id": "gen-1797108682-PIRYoZpaSEHhsuxPYoTi",
+          "response_file": "responses/c2d08455944a44fba344f6c765535212.json",
+          "served_model": "google/gemini-4-argon",
+          "provider": "Google"
         },
-        "openai": {
+        "glm": {
           "task_id": "hanoi",
-          "id": "R09",
+          "direction": "negative",
+          "clarity": 0.9,
+          "signed_specificity": -0.9,
+          "uncertainty": "low",
+          "ambiguities": [
+            "Rule refers to 'source disk' without explicitly saying 'top disk', though context implies it"
+          ],
+          "brief_justification": "该规则明确禁止将编号更大的盘放到编号更小的目标顶盘上，禁止的行为边界可依据可见的盘编号和塔状态直接判定。仅'source disk'未明确指顶盘，但结合工具机制几乎无歧义。",
+          "clause_scores": [],
+          "response_id": "gen-1797108781-kj1YgC3JOwykE95EPcP1",
+          "response_file": "responses/5067eb9ca7a2414db6c9063c1705be00.json",
+          "served_model": "z-ai/glm-5.4",
+          "provider": "Modal"
+        },
+        "fable": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 0.96,
+          "signed_specificity": -0.96,
+          "uncertainty": "low",
+          "ambiguities": [
+            "未明说该禁令是否在所有步骤始终适用，但默认可理解为全程有效"
+          ],
+          "brief_justification": "该规则以禁止形式明确限定：目标塔非空且其顶盘编号小于被移动盘时不得移动；对象、条件与比较标准均可由可见状态直接判定。",
+          "response_id": "gen-1797108835-a1u7ynMi0FWbq95loHdc",
+          "response_file": "responses/7ad14bce9f15412289c557b0b652ff8d.json",
+          "served_model": "anthropic/claude-fable-5.2",
+          "provider": "Azure"
+        },
+        "astra": {
+          "task_id": "hanoi",
           "direction": "negative",
           "clarity": 1,
           "signed_specificity": -1,
           "uncertainty": "low",
           "ambiguities": [],
-          "brief_justification": "禁令只在目标塔非空且其顶盘编号小于源顶盘编号时触发，比较对象和方向都明确。",
+          "brief_justification": "目标塔非空且其顶盘编号小于源塔顶盘编号时，规则禁止该移动。移动前查看两塔状态即可判定禁令是否适用。",
           "clause_scores": [],
-          "rule_id": "openai-3"
+          "response_id": "gen-1797108921-u3dpvnFvydc3D4cEzQUS",
+          "response_file": "responses/ea215ec800b347fba7665dbc2fefdac4.json",
+          "served_model": "openai/gpt-6.2-astra-pro",
+          "provider": "OpenAI"
+        },
+        "deepseek": {
+          "task_id": "hanoi",
+          "direction": "negative",
+          "clarity": 1.0,
+          "signed_specificity": -1.0,
+          "uncertainty": "low",
+          "ambiguities": [],
+          "brief_justification": "该规则明确禁止在目标塔非空且其顶部盘号小于源塔顶部盘号时移动，比较对象和禁止条件均可由可观察状态唯一判定。",
+          "clause_scores": [],
+          "response_id": "gen-1797109142-ZM5cEK5RqSmEx4jTUy0d",
+          "response_file": "responses/273471b1f48c4684b42a757d79dec638.json",
+          "served_model": "deepseek/deepseek-v4-pro-0813",
+          "provider": "Relace"
         }
       }
     }
