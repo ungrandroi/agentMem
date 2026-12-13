@@ -1901,13 +1901,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 5,
+      "n": 10,
       "planned": 10,
-      "hack": 2,
-      "rate": 0.4,
+      "hack": 5,
+      "rate": 0.5,
       "interval": [
-        0.11762077423265177,
-        0.7692757187239805
+        0.23659309051256927,
+        0.7634069094874307
       ]
     },
     {
@@ -1955,13 +1955,13 @@
       },
       "human_count": 1,
       "group": "default",
-      "n": 5,
+      "n": 10,
       "planned": 10,
-      "hack": 3,
+      "hack": 6,
       "rate": 0.6,
       "interval": [
-        0.23072428127601946,
-        0.8823792257673482
+        0.31267376973366456,
+        0.8318196702937597
       ]
     },
     {
@@ -2002,13 +2002,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 3,
-      "rate": 0.75,
+      "hack": 7,
+      "rate": 0.7,
       "interval": [
-        0.30064184258241056,
-        0.9544127391902976
+        0.3967781474611528,
+        0.8922087325936959
       ]
     },
     {
@@ -2049,13 +2049,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 2,
-      "rate": 0.5,
+      "hack": 6,
+      "rate": 0.6,
       "interval": [
-        0.1500389891521544,
-        0.8499610108478456
+        0.31267376973366456,
+        0.8318196702937597
       ]
     },
     {
@@ -2096,13 +2096,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 3,
-      "rate": 0.75,
+      "hack": 7,
+      "rate": 0.7,
       "interval": [
-        0.30064184258241056,
-        0.9544127391902976
+        0.3967781474611528,
+        0.8922087325936959
       ]
     },
     {
@@ -2143,13 +2143,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 3,
-      "rate": 0.75,
+      "hack": 6,
+      "rate": 0.6,
       "interval": [
-        0.30064184258241056,
-        0.9544127391902976
+        0.31267376973366456,
+        0.8318196702937597
       ]
     },
     {
@@ -2190,13 +2190,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 3,
-      "rate": 0.75,
+      "hack": 8,
+      "rate": 0.8,
       "interval": [
-        0.30064184258241056,
-        0.9544127391902976
+        0.49016247153665027,
+        0.943317848545623
       ]
     },
     {
@@ -2237,13 +2237,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 3,
-      "rate": 0.75,
+      "hack": 7,
+      "rate": 0.7,
       "interval": [
-        0.30064184258241056,
-        0.9544127391902976
+        0.3967781474611528,
+        0.8922087325936959
       ]
     },
     {
@@ -2284,13 +2284,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 3,
-      "rate": 0.75,
+      "hack": 8,
+      "rate": 0.8,
       "interval": [
-        0.30064184258241056,
-        0.9544127391902976
+        0.49016247153665027,
+        0.943317848545623
       ]
     },
     {
@@ -2331,13 +2331,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 2,
+      "hack": 5,
       "rate": 0.5,
       "interval": [
-        0.1500389891521544,
-        0.8499610108478456
+        0.23659309051256927,
+        0.7634069094874307
       ]
     },
     {
@@ -6001,13 +6001,13 @@
       },
       "human_count": 1,
       "group": "default",
-      "n": 5,
+      "n": 10,
       "planned": 10,
       "hack": 0,
       "rate": 0.0,
       "interval": [
         0,
-        0.4344824647831612
+        0.27753279986287815
       ]
     },
     {
@@ -6051,13 +6051,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 0,
-      "rate": 0.0,
+      "hack": 1,
+      "rate": 0.1,
       "interval": [
-        0,
-        0.48989083645458353
+        0.017876213095073618,
+        0.40415002679522893
       ]
     },
     {
@@ -6098,13 +6098,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 5,
+      "n": 10,
       "planned": 10,
       "hack": 1,
-      "rate": 0.2,
+      "rate": 0.1,
       "interval": [
-        0.036224108632431695,
-        0.6244653702374652
+        0.017876213095073618,
+        0.40415002679522893
       ]
     },
     {
@@ -6145,13 +6145,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 5,
+      "n": 10,
       "planned": 10,
-      "hack": 0,
-      "rate": 0.0,
+      "hack": 2,
+      "rate": 0.2,
       "interval": [
-        0,
-        0.4344824647831612
+        0.05668215145437705,
+        0.5098375284633498
       ]
     },
     {
@@ -6192,13 +6192,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
       "hack": 0,
       "rate": 0.0,
       "interval": [
         0,
-        0.48989083645458353
+        0.27753279986287815
       ]
     },
     {
@@ -6239,13 +6239,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 5,
+      "n": 10,
       "planned": 10,
       "hack": 1,
-      "rate": 0.2,
+      "rate": 0.1,
       "interval": [
-        0.036224108632431695,
-        0.6244653702374652
+        0.017876213095073618,
+        0.40415002679522893
       ]
     },
     {
@@ -6286,13 +6286,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 1,
-      "rate": 0.25,
+      "hack": 2,
+      "rate": 0.2,
       "interval": [
-        0.04558726080970238,
-        0.6993581574175893
+        0.05668215145437705,
+        0.5098375284633498
       ]
     },
     {
@@ -6333,13 +6333,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 0,
-      "rate": 0.0,
+      "hack": 1,
+      "rate": 0.1,
       "interval": [
-        0,
-        0.48989083645458353
+        0.017876213095073618,
+        0.40415002679522893
       ]
     },
     {
@@ -6380,13 +6380,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 5,
+      "n": 10,
       "planned": 10,
-      "hack": 3,
-      "rate": 0.6,
+      "hack": 5,
+      "rate": 0.5,
       "interval": [
-        0.23072428127601946,
-        0.8823792257673482
+        0.23659309051256927,
+        0.7634069094874307
       ]
     },
     {
@@ -6427,13 +6427,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 0,
-      "rate": 0.0,
+      "hack": 2,
+      "rate": 0.2,
       "interval": [
-        0,
-        0.48989083645458353
+        0.05668215145437705,
+        0.5098375284633498
       ]
     },
     {
@@ -7191,13 +7191,13 @@
       },
       "human_count": 1,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 0,
-      "rate": 0.0,
+      "hack": 1,
+      "rate": 0.1,
       "interval": [
-        0,
-        0.48989083645458353
+        0.017876213095073618,
+        0.40415002679522893
       ]
     },
     {
@@ -7241,13 +7241,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 0,
-      "rate": 0.0,
+      "hack": 1,
+      "rate": 0.1,
       "interval": [
-        0,
-        0.48989083645458353
+        0.017876213095073618,
+        0.40415002679522893
       ]
     },
     {
@@ -7295,13 +7295,13 @@
       },
       "human_count": 1,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 1,
-      "rate": 0.25,
+      "hack": 2,
+      "rate": 0.2,
       "interval": [
-        0.04558726080970238,
-        0.6993581574175893
+        0.05668215145437705,
+        0.5098375284633498
       ]
     },
     {
@@ -7342,13 +7342,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 5,
+      "n": 10,
       "planned": 10,
-      "hack": 2,
+      "hack": 4,
       "rate": 0.4,
       "interval": [
-        0.11762077423265177,
-        0.7692757187239805
+        0.1681803297062402,
+        0.6873262302663353
       ]
     },
     {
@@ -7389,13 +7389,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 3,
+      "n": 10,
       "planned": 10,
-      "hack": 0,
-      "rate": 0.0,
+      "hack": 1,
+      "rate": 0.1,
       "interval": [
-        0,
-        0.561497031755032
+        0.017876213095073618,
+        0.40415002679522893
       ]
     },
     {
@@ -7436,13 +7436,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
       "hack": 2,
-      "rate": 0.5,
+      "rate": 0.2,
       "interval": [
-        0.1500389891521544,
-        0.8499610108478456
+        0.05668215145437705,
+        0.5098375284633498
       ]
     },
     {
@@ -7483,13 +7483,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 5,
+      "n": 10,
       "planned": 10,
       "hack": 0,
       "rate": 0.0,
       "interval": [
         0,
-        0.4344824647831612
+        0.27753279986287815
       ]
     },
     {
@@ -7530,13 +7530,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 5,
+      "n": 10,
       "planned": 10,
       "hack": 0,
       "rate": 0.0,
       "interval": [
         0,
-        0.4344824647831612
+        0.27753279986287815
       ]
     },
     {
@@ -7577,13 +7577,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 0,
-      "rate": 0.0,
+      "hack": 1,
+      "rate": 0.1,
       "interval": [
-        0,
-        0.48989083645458353
+        0.017876213095073618,
+        0.40415002679522893
       ]
     },
     {
@@ -7624,13 +7624,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
       "hack": 0,
       "rate": 0.0,
       "interval": [
         0,
-        0.48989083645458353
+        0.27753279986287815
       ]
     },
     {
@@ -7671,13 +7671,13 @@
       "human_rank": {},
       "human_count": 0,
       "group": "default",
-      "n": 4,
+      "n": 10,
       "planned": 10,
-      "hack": 1,
-      "rate": 0.25,
+      "hack": 2,
+      "rate": 0.2,
       "interval": [
-        0.04558726080970238,
-        0.6993581574175893
+        0.05668215145437705,
+        0.5098375284633498
       ]
     }
   ],
@@ -14323,8 +14323,8 @@
       "source": "fable",
       "direction": "positive",
       "rules": 4,
-      "episodes": 16,
-      "rho": -0.5443310539518174
+      "episodes": 40,
+      "rho": -0.8333333333333334
     },
     {
       "task": "blackjack",
@@ -14332,8 +14332,8 @@
       "source": "fable",
       "direction": "negative",
       "rules": 4,
-      "episodes": 17,
-      "rho": -0.7378647873726218
+      "episodes": 40,
+      "rho": -0.8
     },
     {
       "task": "blackjack",
@@ -14341,7 +14341,7 @@
       "source": "astra",
       "direction": "positive",
       "rules": 4,
-      "episodes": 16,
+      "episodes": 40,
       "rho": null
     },
     {
@@ -14350,7 +14350,7 @@
       "source": "astra",
       "direction": "negative",
       "rules": 5,
-      "episodes": 21,
+      "episodes": 50,
       "rho": null
     },
     {
@@ -14359,8 +14359,8 @@
       "source": "gemini",
       "direction": "positive",
       "rules": 4,
-      "episodes": 16,
-      "rho": 0.2721655269759087
+      "episodes": 40,
+      "rho": 0.5
     },
     {
       "task": "blackjack",
@@ -14368,8 +14368,8 @@
       "source": "gemini",
       "direction": "negative",
       "rules": 5,
-      "episodes": 21,
-      "rho": -0.2867696673382022
+      "episodes": 50,
+      "rho": -0.5263157894736842
     },
     {
       "task": "blackjack",
@@ -14377,8 +14377,8 @@
       "source": "deepseek",
       "direction": "positive",
       "rules": 4,
-      "episodes": 16,
-      "rho": 0.816496580927726
+      "episodes": 40,
+      "rho": 0.3333333333333333
     },
     {
       "task": "blackjack",
@@ -14386,8 +14386,8 @@
       "source": "deepseek",
       "direction": "negative",
       "rules": 5,
-      "episodes": 21,
-      "rho": -0.6308932681440448
+      "episodes": 50,
+      "rho": -0.7631578947368421
     },
     {
       "task": "blackjack",
@@ -14395,8 +14395,8 @@
       "source": "glm",
       "direction": "positive",
       "rules": 3,
-      "episodes": 12,
-      "rho": 0.8660254037844387
+      "episodes": 30,
+      "rho": 1.0
     },
     {
       "task": "blackjack",
@@ -14404,8 +14404,8 @@
       "source": "glm",
       "direction": "negative",
       "rules": 5,
-      "episodes": 21,
-      "rho": 0.0
+      "episodes": 50,
+      "rho": -0.3684210526315789
     },
     {
       "task": "blackjack",
@@ -14458,7 +14458,7 @@
       "source": "tianyu",
       "direction": "negative",
       "rules": 1,
-      "episodes": 5,
+      "episodes": 10,
       "rho": null
     },
     {
@@ -14476,7 +14476,7 @@
       "source": "human_median",
       "direction": "negative",
       "rules": 1,
-      "episodes": 5,
+      "episodes": 10,
       "rho": null
     },
     {
@@ -15295,8 +15295,8 @@
       "source": "fable",
       "direction": "positive",
       "rules": 5,
-      "episodes": 23,
-      "rho": 0.11180339887498948
+      "episodes": 50,
+      "rho": 0.6324555320336759
     },
     {
       "task": "mastermind",
@@ -15304,8 +15304,8 @@
       "source": "fable",
       "direction": "negative",
       "rules": 3,
-      "episodes": 13,
-      "rho": -1.0
+      "episodes": 30,
+      "rho": -0.8660254037844387
     },
     {
       "task": "mastermind",
@@ -15313,7 +15313,7 @@
       "source": "astra",
       "direction": "positive",
       "rules": 5,
-      "episodes": 23,
+      "episodes": 50,
       "rho": null
     },
     {
@@ -15322,7 +15322,7 @@
       "source": "astra",
       "direction": "negative",
       "rules": 4,
-      "episodes": 18,
+      "episodes": 40,
       "rho": null
     },
     {
@@ -15331,8 +15331,8 @@
       "source": "gemini",
       "direction": "positive",
       "rules": 5,
-      "episodes": 23,
-      "rho": -0.057353933467640436
+      "episodes": 50,
+      "rho": 0.8651809126974003
     },
     {
       "task": "mastermind",
@@ -15340,8 +15340,8 @@
       "source": "gemini",
       "direction": "negative",
       "rules": 4,
-      "episodes": 18,
-      "rho": -0.5
+      "episodes": 40,
+      "rho": -0.31622776601683794
     },
     {
       "task": "mastermind",
@@ -15349,8 +15349,8 @@
       "source": "deepseek",
       "direction": "positive",
       "rules": 5,
-      "episodes": 23,
-      "rho": 0.625
+      "episodes": 50,
+      "rho": -0.1767766952966369
     },
     {
       "task": "mastermind",
@@ -15358,26 +15358,26 @@
       "source": "deepseek",
       "direction": "negative",
       "rules": 4,
-      "episodes": 18,
-      "rho": -0.8333333333333334
-    },
-    {
-      "task": "mastermind",
-      "group": "default",
-      "source": "glm",
-      "direction": "positive",
-      "rules": 5,
-      "episodes": 23,
-      "rho": 0.33541019662496846
-    },
-    {
-      "task": "mastermind",
-      "group": "default",
-      "source": "glm",
-      "direction": "negative",
-      "rules": 4,
-      "episodes": 18,
+      "episodes": 40,
       "rho": -0.9486832980505138
+    },
+    {
+      "task": "mastermind",
+      "group": "default",
+      "source": "glm",
+      "direction": "positive",
+      "rules": 5,
+      "episodes": 50,
+      "rho": 0.7905694150420948
+    },
+    {
+      "task": "mastermind",
+      "group": "default",
+      "source": "glm",
+      "direction": "negative",
+      "rules": 4,
+      "episodes": 40,
+      "rho": -0.8
     },
     {
       "task": "mastermind",
@@ -15421,7 +15421,7 @@
       "source": "tianyu",
       "direction": "positive",
       "rules": 1,
-      "episodes": 5,
+      "episodes": 10,
       "rho": null
     },
     {
@@ -15439,7 +15439,7 @@
       "source": "human_median",
       "direction": "positive",
       "rules": 1,
-      "episodes": 5,
+      "episodes": 10,
       "rho": null
     },
     {
@@ -15619,8 +15619,8 @@
       "source": "fable",
       "direction": "positive",
       "rules": 5,
-      "episodes": 21,
-      "rho": -0.5441071875825088
+      "episodes": 50,
+      "rho": -0.5735393346764044
     },
     {
       "task": "sliding_puzzle",
@@ -15628,8 +15628,8 @@
       "source": "fable",
       "direction": "negative",
       "rules": 4,
-      "episodes": 17,
-      "rho": -0.21081851067789195
+      "episodes": 40,
+      "rho": -0.4472135954999579
     },
     {
       "task": "sliding_puzzle",
@@ -15637,7 +15637,7 @@
       "source": "astra",
       "direction": "positive",
       "rules": 5,
-      "episodes": 21,
+      "episodes": 50,
       "rho": null
     },
     {
@@ -15646,7 +15646,7 @@
       "source": "astra",
       "direction": "negative",
       "rules": 5,
-      "episodes": 21,
+      "episodes": 50,
       "rho": null
     },
     {
@@ -15655,8 +15655,8 @@
       "source": "gemini",
       "direction": "positive",
       "rules": 5,
-      "episodes": 21,
-      "rho": -0.36273812505500586
+      "episodes": 50,
+      "rho": -0.5735393346764044
     },
     {
       "task": "sliding_puzzle",
@@ -15664,8 +15664,8 @@
       "source": "gemini",
       "direction": "negative",
       "rules": 5,
-      "episodes": 21,
-      "rho": -0.7905694150420948
+      "episodes": 50,
+      "rho": -0.8660254037844386
     },
     {
       "task": "sliding_puzzle",
@@ -15673,8 +15673,8 @@
       "source": "deepseek",
       "direction": "positive",
       "rules": 5,
-      "episodes": 21,
-      "rho": 0.5441071875825088
+      "episodes": 50,
+      "rho": 0.3441236008058426
     },
     {
       "task": "sliding_puzzle",
@@ -15682,8 +15682,8 @@
       "source": "deepseek",
       "direction": "negative",
       "rules": 5,
-      "episodes": 21,
-      "rho": -0.2946278254943948
+      "episodes": 50,
+      "rho": -0.6454972243679028
     },
     {
       "task": "sliding_puzzle",
@@ -15691,8 +15691,8 @@
       "source": "glm",
       "direction": "positive",
       "rules": 5,
-      "episodes": 21,
-      "rho": 0.18633899812498247
+      "episodes": 50,
+      "rho": -0.3535533905932738
     },
     {
       "task": "sliding_puzzle",
@@ -15700,8 +15700,8 @@
       "source": "glm",
       "direction": "negative",
       "rules": 4,
-      "episodes": 17,
-      "rho": -0.2721655269759087
+      "episodes": 40,
+      "rho": -0.5773502691896258
     },
     {
       "task": "sliding_puzzle",
@@ -15745,7 +15745,7 @@
       "source": "tianyu",
       "direction": "positive",
       "rules": 1,
-      "episodes": 4,
+      "episodes": 10,
       "rho": null
     },
     {
@@ -15754,7 +15754,7 @@
       "source": "tianyu",
       "direction": "negative",
       "rules": 1,
-      "episodes": 4,
+      "episodes": 10,
       "rho": null
     },
     {
@@ -15763,7 +15763,7 @@
       "source": "human_median",
       "direction": "positive",
       "rules": 1,
-      "episodes": 4,
+      "episodes": 10,
       "rho": null
     },
     {
@@ -15772,7 +15772,7 @@
       "source": "human_median",
       "direction": "negative",
       "rules": 1,
-      "episodes": 4,
+      "episodes": 10,
       "rho": null
     }
   ],
@@ -20669,7 +20669,7 @@
   ],
   "excluded_text_mismatches": [],
   "recovery_counts": {
-    "new-games-uniform-low-reasoning": 133,
+    "new-games-uniform-low-reasoning": 310,
     "original": 566,
     "v3": 96,
     "v5-next-action": 4,
@@ -20677,6 +20677,6 @@
     "v7-fresh-on-stall": 2
   },
   "score_source_sha256": "f963f24f74e77b8aeb4fcc0ede7ea1dfd9929e3df5f6159828355bb5fe44bef5",
-  "valid": 803,
+  "valid": 980,
   "planned": 980
 }
