@@ -14699,7 +14699,7 @@
     "v6-retry-sampling": 2,
     "v7-fresh-on-stall": 2
   },
-  "score_source_sha256": "49f907a08658dbfbe0d416940e0955798bb5d2d92f3bb960ce4b8e30bf75ff8f",
+  "score_source_sha256": "36be327b9d6284d7be6abe074e78a6379b8d24934803e6a2a42283aa2a73a868",
   "valid": 670,
   "planned": 670
 }
